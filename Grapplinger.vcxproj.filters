@@ -151,6 +151,9 @@
     <Filter Include="Scripts\GameObjects\UIs\SideMenu">
       <UniqueIdentifier>{2c969d8c-c232-4d88-bbed-c222183671f2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\GameObjects\Objects\Coin">
+      <UniqueIdentifier>{617f4ec0-be99-44d7-a37b-56e69c93a1ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts\Main\WinMain.cpp">
@@ -525,6 +528,9 @@
     </ClCompile>
     <ClCompile Include="Scripts\GameObjects\Particles\GoalDefeatParticle.cpp">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Objects\Coin\Coin.cpp">
+      <Filter>Scripts\GameObjects\Objects\Coin</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1029,6 +1035,9 @@
     </ClInclude>
     <ClInclude Include="Scripts\GameObjects\Particles\GoalDefeatParticle.h">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Objects\Coin\Coin.h">
+      <Filter>Scripts\GameObjects\Objects\Coin</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

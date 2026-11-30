@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentsRegisterer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/11/30
  *
  * コンポーネント登録者
  */
@@ -22,6 +22,7 @@
 #include "../GameObjects/Objects/CheckPoint/CheckPoint.h"
 #include "../GameObjects/Objects/CheckPoint/CheckPointManager.h"
 #include "../GameObjects/Objects/Goal/Goal.h"
+#include "../GameObjects/Objects/Coin/Coin.h"
 #include "../GameObjects/UIs/SelectMenu/SelectMenu.h"
 #include "../GameObjects/UIs/InteractCursor/InteractCursor.h"
 #include "../GameObjects/UIs/Z2Talk/Z2Talk.h"
@@ -211,6 +212,8 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER(CheckPointManager, "CheckPointManager");
 	// ゴール
 	REGISTER(Goal, "Goal");
+	// コイン
+	REGISTER(Coin, "Coin");
 	// 選択メニュー
 	REGISTER(SelectMenu, "SelectMenu");
 	// カーソル

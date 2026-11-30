@@ -204,6 +204,7 @@
     <ClCompile Include="Scripts\Commons\Systems\WindowController.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Coin\Coin.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\DebugCamera\DebugCameraInternals.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Goal\Goal.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\NPC\NPC.cpp" />
@@ -272,6 +273,7 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeManager.cpp" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Coin\Coin.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Goal\Goal.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateDefeat.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateFreeze.h" />
