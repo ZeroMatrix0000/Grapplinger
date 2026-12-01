@@ -205,6 +205,7 @@
     <ClCompile Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Coin\Coin.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Coin\CoinManager.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\DebugCamera\DebugCameraInternals.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Goal\Goal.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\NPC\NPC.cpp" />
@@ -275,6 +276,7 @@
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Coin\Coin.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Coin\CoinManager.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Goal\Goal.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateDefeat.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateFreeze.h" />
@@ -297,6 +299,7 @@
     <None Include="Resources\Jsons\Events\Event_TestStage_Talk5.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_BlackBeltImage.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_CheckPoint.json" />
+    <None Include="Resources\Jsons\Prefabs\Prefab_Coin.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_InteractCursor.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_MessageWindowBackGround.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_MessageWindowCharacter.json" />

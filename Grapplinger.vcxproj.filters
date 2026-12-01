@@ -538,6 +538,7 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.cpp">
       <Filter>Scripts\GameObjects\Objects\Shadow</Filter>
     </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Objects\Coin\CoinManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Pch.h" />
@@ -1051,6 +1052,9 @@
     <ClInclude Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.h">
       <Filter>Scripts\GameObjects\Objects\Shadow</Filter>
     </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Objects\Coin\CoinManager.h">
+      <Filter>Scripts\GameObjects\Objects\Coin</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -1179,6 +1183,9 @@
     </None>
     <None Include="Resources\Jsons\Events\Event_TestStage_Talk5.json">
       <Filter>Jsons\Events</Filter>
+    </None>
+    <None Include="Resources\Jsons\Prefabs\Prefab_Coin.json">
+      <Filter>Jsons\Prefabs</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

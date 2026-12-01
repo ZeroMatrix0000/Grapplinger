@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentManager.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/28
+ * Last Updated: 2026/12/01
  *
  * コンポーネント管理
  */
@@ -46,16 +46,12 @@ Ref<Component> Components::ComponentManager::GetNullComponent(const std::type_in
 	if (it == m_nullComponents.end())
 	{
 		// コンポーネントを追加
-		m_nullComponents.emplace(index, m_CreateComponentList.at(index)(ComponentDesc
+		it = m_nullComponents.emplace(index, m_CreateComponentList.at(index)(ComponentDesc
 			{
 				m_iGameObjectInstantiator->GetNullGameObject(),
 				Ref{ m_iGameObjectInstantiator },
 				m_permit
-			}));
-		return Ref{ *m_nullComponents.at(index) };
+			})).first;
 	}
-	else
-	{
-		return Ref{ *it->second };
-	}
+	return Ref{ *it->second };
 }

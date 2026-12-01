@@ -1,7 +1,7 @@
 /*
  * FileName:     Box.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/07/31
+ * Last Updated: 2026/12/01
  *
  * 直方体
  */
@@ -14,10 +14,10 @@ Math::NonRotatingBox Libraries::Math::Box::CreateNonRotatingBox() const
 	auto vertices = GetVertices();
 
 	// 各成分の最小値
-	Vector3 min{ Math::INFTY };
+	Vector3 min{ vertices.at(0) };
 	// 各成分の最小値
-	Vector3 max{ -Math::INFTY };
-	for (size_t i = 0; i < 8; i++)
+	Vector3 max{ vertices.at(0) };
+	for (size_t i = 1; i < 8; i++)
 	{
 		// 頂点の位置
 		Vector3 vertex = vertices.at(i);

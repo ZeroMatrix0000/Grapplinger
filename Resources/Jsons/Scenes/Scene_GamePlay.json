@@ -565,22 +565,13 @@
 	},
 	{
 		"Name": "Coin",
+		"Prefab": "Prefab_Coin",
 		"Components": {
 			"Transform": {
 				"Position": {
 					"X": 0.0,
 					"Y": 2.0,
 					"Z": 0.0
-				}
-			},
-			"Model3D": {
-				"ModelSourceName": "Coin"
-			},
-			"BoxCollider": {
-				"Size": {
-					"X": 1.9,
-					"Y": 1.9,
-					"Z": 0.3
 				}
 			},
 			"Coin": {
