@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStateField.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/01
  *
  * ゲームプレイシーンのフィールド状態
  */
@@ -19,6 +19,7 @@
 #include "Scripts/GameObjects/Objects/Slime/SlimeManager.h"
 #include "Scripts/GameObjects/Objects/CheckPoint/CheckPointManager.h"
 #include "Scripts/GameObjects/Objects/Goal/Goal.h"
+#include "Scripts/GameObjects/Objects/Shadow/ShadowManager.h"
 #include "Scripts/GameObjects/UIs/Z2Talk/Z2Talk.h"
 #include "Scripts/GameObjects/UIs/BlackBelt/BlackBelt.h"
 #include "Scripts/GameObjects/UIs/MessageWindow/MessageWindow.h"
@@ -28,9 +29,9 @@
 #include "Scripts/Main/IGameInput.h"
 #include "Scripts/Commons/Colliders/MeshCollider.h"
 #include "Scripts/Commons/Colliders/BoxCollider.h"
-#include "Scripts/Commons/Renderings/Image/Image.h"
 #include "Scripts/Commons/Renderings/Model3D/Model3D.h"
 #include "Scripts/Commons/Renderings/Model3D/Model3DSource.h"
+#include "Scripts/Commons/Renderings/Image/Image.h"
 #include "Scripts/Commons/Renderings/Shader/PixelShader.h"
 #include "Scripts/Commons/Scenes/ISceneManager.h"
 #include "Scripts/Commons/Systems/IFlagManager.h"
@@ -133,6 +134,12 @@ void GamePlaySceneStateField::Update(Ref<GamePlaySceneInternals> internalsRef, f
 		SetNextState(std::make_unique<GamePlaySceneStateClear>());
 	}
 
+	// 影情報の更新
+	internalsRef->shadowManagerRef->UpdateConstantBuffer
+	(
+		internalsRef->groundModelRef->GetModelSource()->GetPixelShader()->GetConstantBufferRef()
+	);
+
 	// カメラの更新
 	internalsRef->playerCameraRef->SetTarget(internalsRef->playerRef->GetCameraTarget());
 	internalsRef->playerCameraRef->Rotate(iGameInput->GetPlayerCameraRotate());
@@ -188,24 +195,6 @@ void GamePlaySceneStateField::Update(Ref<GamePlaySceneInternals> internalsRef, f
 		"Quaternion",
 		internalsRef->playerCameraRef->GetRotation().CreateQuaternion()
 	);
-
-	// シェーダにオブジェクトの座標を設定
-	Ref constantBufferRef = internalsRef->groundModelRef->GetModelSource()->GetPixelShader()->GetConstantBufferRef();
-	auto slimeBoxes = internalsRef->slimeManagerRef->GetBoxes();
-	for (size_t i = 0; i < slimeBoxes.size(); i++)
-	{
-		constantBufferRef->SetVariable("ShadowPosition", slimeBoxes.at(i).position + Math::Vector3::Down * slimeBoxes.at(i).size.y / 2.0f, 16 * (i + internalsRef->nPCManagerRef->GetNPCCount() + 1));
-		constantBufferRef->SetVariable("ShadowRadius", 0.75f, 16 * (i + internalsRef->nPCManagerRef->GetNPCCount() + 1));
-	}
-	constantBufferRef->SetVariable("ShadowCount", static_cast<int>(1 + internalsRef->nPCManagerRef->GetNPCCount() + slimeBoxes.size()));
-
-	// シーン遷移中でないなら
-	if (!internalsRef->gameContextRef->GetISceneManager()->IsChanging())
-	{
-		// チェックポイントの計算
-		Ref ref = internalsRef->gameContextRef->GetIFlagManager()->GetFlagRef<int>("CheckPointNumber");
-		ref.GetValue() = Math::Max(ref.GetValue(), internalsRef->checkPointManagerRef->Check(internalsRef->playerRef->GetBox()));
-	}
 }
 
 // 終了処理

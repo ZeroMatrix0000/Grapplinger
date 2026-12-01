@@ -1,7 +1,7 @@
 /*
  * FileName:     IsDerivedRegister.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/30
+ * Last Updated: 2026/12/01
  *
  * 継承関係の登録
  */
@@ -45,6 +45,7 @@ class CheckPoint;
 class CheckPointManager;
 class Goal;
 class Coin;
+class ShadowManager;
 class SelectMenu;
 class InteractCursor;
 class Z2Talk;
@@ -107,6 +108,7 @@ IS_DERIVED_REGISTER(CheckPoint, Component)
 IS_DERIVED_REGISTER(CheckPointManager, Component)
 IS_DERIVED_REGISTER(Goal, Component)
 IS_DERIVED_REGISTER(Coin, Component)
+IS_DERIVED_REGISTER(ShadowManager, Component)
 IS_DERIVED_REGISTER(SelectMenu, Component)
 IS_DERIVED_REGISTER(InteractCursor, Component)
 IS_DERIVED_REGISTER(Z2Talk, Component)

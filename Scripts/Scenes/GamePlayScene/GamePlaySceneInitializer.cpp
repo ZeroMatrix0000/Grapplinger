@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInitializer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/19
+ * Last Updated: 2026/12/01
  *
  * ゲームプレイシーンの初期化関数
  */
@@ -16,6 +16,7 @@
 #include "Scripts/GameObjects/Objects/NPC/NPCManager.h"
 #include "Scripts/GameObjects/Objects/Slime/SlimeManager.h"
 #include "Scripts/GameObjects/Objects/CheckPoint/CheckPointManager.h"
+#include "Scripts/GameObjects/Objects/Shadow/ShadowManager.h"
 #include "Scripts/GameObjects/UIs/Z2Talk/Z2Talk.h"
 #include "Scripts/GameObjects/UIs/BlackBelt/BlackBelt.h"
 #include "Scripts/GameObjects/UIs/MessageWindow/MessageWindow.h"
@@ -91,6 +92,13 @@ void GamePlaySceneInitializer::operator()(Ref<GamePlaySceneInternals> internalsR
 	// ゴールを取得
 	internalsRef->goalRef = iGameObjectManager->Find("Goal")->GetComponent<Goal>();
 
+	// 影情報の取得
+	internalsRef->shadowManagerRef = iGameObjectManager->Find("ShadowManager")->GetComponent<ShadowManager>();
+	internalsRef->shadowManagerRef->UpdateConstantBuffer
+	(
+		internalsRef->groundModelRef->GetModelSource()->GetPixelShader()->GetConstantBufferRef()
+	);
+
 	// レティクルを取得
 	internalsRef->reticleRef = iGameObjectManager->Find("Reticle")->GetComponent<Renderings::Image>();
 
@@ -163,26 +171,4 @@ void GamePlaySceneInitializer::operator()(Ref<GamePlaySceneInternals> internalsR
 
 	// アクション管理を取得
 	internalsRef->actionManagerRef = iGameObjectManager->Find("ActionManager")->GetComponent<ActionManager>();
-
-	// シェーダにオブジェクトの座標を設定
-	Ref constantBufferRef = internalsRef->groundModelRef->GetModelSource()->GetPixelShader()->GetConstantBufferRef();
-	constantBufferRef->SetVariable("ShadowPosition", internalsRef->playerRef->GetPosition() + Math::Vector3::Down * internalsRef->playerRef->GetBox().size.y / 2.0f);
-	constantBufferRef->SetVariable("ShadowRadius", 0.75f);
-	// 当たり判定
-	auto nPCBoxes = internalsRef->nPCManagerRef->GetBoxes();
-	for (size_t i = 0; i < nPCBoxes.size(); i++)
-	{
-		constantBufferRef->SetVariable("ShadowPosition", nPCBoxes.at(i).position + Math::Vector3::Down * nPCBoxes.at(i).size.y / 2.0f, 16 * (i + 1));
-		constantBufferRef->SetVariable("ShadowRadius", 0.75f, 16 * (i + 1));
-	}
-	auto slimeBoxes = internalsRef->slimeManagerRef->GetBoxes();
-	for (size_t i = 0; i < slimeBoxes.size(); i++)
-	{
-		constantBufferRef->SetVariable("ShadowPosition", slimeBoxes.at(i).position + Math::Vector3::Down * slimeBoxes.at(i).size.y / 2.0f, 16 * (i + nPCBoxes.size() + 1));
-		constantBufferRef->SetVariable("ShadowRadius", 0.75f, 16 * (i + nPCBoxes.size() + 1));
-	}
-	constantBufferRef->SetVariable("ShadowCount", static_cast<int>(1 + nPCBoxes.size() + slimeBoxes.size()));
-
-	// フラグの初期化
-	internalsRef->gameContextRef->GetIFlagManager()->GetFlagRef<bool>("IsTalk2NPC4").GetValue() = false;
 }

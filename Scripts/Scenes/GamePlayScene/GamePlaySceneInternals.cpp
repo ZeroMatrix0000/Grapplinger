@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInternals.hpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/01
  *
  * ゲームプレイシーンの内部データ
  */
@@ -29,6 +29,7 @@ GamePlaySceneInternals::GamePlaySceneInternals
 	, deathFloorRef{ owner->GetNullComponent<Colliders::BoxCollider>() }
 	, checkPointManagerRef{ owner->GetNullComponent<CheckPointManager>() }
 	, goalRef{ owner->GetNullComponent<Goal>() }
+	, shadowManagerRef{ owner->GetNullComponent<ShadowManager>() }
 	, reticleRef{ owner->GetNullComponent<Renderings::Image>() }
 	, z2TalkRef{ owner->GetNullComponent<Z2Talk>() }
 	, blackBeltRef{ owner->GetNullComponent<BlackBelt>() }

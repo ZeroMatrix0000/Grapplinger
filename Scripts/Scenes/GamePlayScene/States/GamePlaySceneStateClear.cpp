@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStateClear.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/01
  *
  * ゲームプレイシーンのクリア状態
  */
@@ -15,6 +15,7 @@
 #include "Scripts/GameObjects/Objects/Player/PlayerCamera.h"
 #include "Scripts/GameObjects/Objects/NPC/NPCManager.h"
 #include "Scripts/GameObjects/Objects/Goal/Goal.h"
+#include "Scripts/GameObjects/Objects/Shadow/ShadowManager.h"
 #include "Scripts/GameObjects/UIs/Z2Talk/Z2Talk.h"
 #include "Scripts/GameObjects/UIs/BlackBelt/BlackBelt.h"
 #include "Scripts/GameObjects/UIs/MessageWindow/MessageWindow.h"
@@ -23,6 +24,8 @@
 #include "Scripts/Main/GameContext.h"
 #include "Scripts/Main/IGameInput.h"
 #include "Scripts/Commons/Colliders/MeshCollider.h"
+#include "Scripts/Commons/Renderings/Model3D/Model3D.h"
+#include "Scripts/Commons/Renderings/Model3D/Model3DSource.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
 #include "Scripts/Commons/Renderings/Shader/PixelShader.h"
 #include "Scripts/Commons/Systems/IInput.h"
@@ -85,6 +88,12 @@ void GamePlaySceneStateClear::Update(Ref<GamePlaySceneInternals> internalsRef, f
 	internalsRef->nPCManagerRef->PlayerCollide(internalsRef->playerRef);
 	internalsRef->playerRef->MeshCorrect(internalsRef->groundMeshRef->GetWorldMesh());
 	internalsRef->playerRef->UpdateModel(elapsedTime);
+
+	// 影情報の更新
+	internalsRef->shadowManagerRef->UpdateConstantBuffer
+	(
+		internalsRef->groundModelRef->GetModelSource()->GetPixelShader()->GetConstantBufferRef()
+	);
 
 	// はなすの更新
 	internalsRef->z2TalkRef->SetPosition(internalsRef->playerRef->GetBox(), internalsRef->iCameraScreenRef.Const());

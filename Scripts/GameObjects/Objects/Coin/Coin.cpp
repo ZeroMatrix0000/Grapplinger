@@ -9,6 +9,7 @@
 #include "Pch.h"
 #include "Coin.h"
 
+#include "../Shadow/Shadow.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/Colliders/BoxCollider.h"
 #include "Scripts/Commons/Renderings/Model3D/Model3D.h"
@@ -18,6 +19,7 @@
 // コンストラクタ
 Coin::Coin(const ComponentDesc& desc)
 	: Component{ desc }
+	, m_transformRef{ GetOwner()->GetNullComponent<Transform>() }
 	, m_boxColliderRef{ GetOwner()->GetNullComponent<Colliders::BoxCollider>() }
 	, m_iCameraScreenRef{ GetOwner()->GetNullComponent<Renderings::ICameraScreen>().Const() }
 {
@@ -34,12 +36,16 @@ void Coin::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObject
 // 初期化処理
 void Coin::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 {
+	m_transformRef = GetOwner()->GetComponent<Transform>();
 	m_boxColliderRef = GetOwner()->GetComponent<Colliders::BoxCollider>();
 	m_boxColliderRef->ApplyTransform();
 
 	// カメラを追加
 	GetOwner()->GetComponent<Renderings::Model3D>()->AddICameraScreenRef(m_iCameraScreenRef);
 	m_boxColliderRef->AddICameraScreenRef(m_iCameraScreenRef);
+
+	// 影を追加
+	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_transformRef, 0.75f });
 }
 
 // 更新処理

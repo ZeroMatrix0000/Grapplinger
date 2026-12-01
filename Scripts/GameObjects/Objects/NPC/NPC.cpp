@@ -1,7 +1,7 @@
 /*
  * FileName:     NPC.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/20
+ * Last Updated: 2026/12/01
  *
  * NPC
  */
@@ -9,6 +9,7 @@
 #include "Pch.h"
 #include "NPC.h"
 
+#include "../Shadow/Shadow.h"
 #include "Scripts/Main/IsDerivedRegister.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/GameObjects/IGameObjectFinder.h"
@@ -67,6 +68,8 @@ void NPC::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	iGameObjectFinder->Find("NPCManager")->AcceptMessage("AddNPC", Ref{ *this });
 	// ターゲット管理に追加
 	iGameObjectFinder->Find("TargetPoint")->AcceptMessage("AddTargetObject", m_sphereColliderRef);
+	// 影を追加
+	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_transformRef, 0.75f });
 }
 
 // 更新処理

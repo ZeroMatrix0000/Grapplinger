@@ -10,6 +10,10 @@
 
 #include "Scripts/Commons/Components/Component.h"
 
+namespace Components
+{
+	class Transform;
+}
 namespace Colliders
 {
 	class BoxCollider;
@@ -45,6 +49,8 @@ private:
 
 	/* メンバ関数 */
 
+	// トランスフォームの参照
+	Ref<Transform> m_transformRef;
 	// 長方形の当たり判定の参照
 	Ref<Colliders::BoxCollider> m_boxColliderRef;
 

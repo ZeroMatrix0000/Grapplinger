@@ -221,6 +221,7 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Player\States\PlayerStateOnGround.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Player\States\PlayerStateExpandWire.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Player\States\PlayerStateStick.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\Slime.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeInternals.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateIdle.cpp" />
@@ -277,6 +278,8 @@
     <ClInclude Include="Scripts\GameObjects\Objects\Goal\Goal.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateDefeat.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateFreeze.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Shadow\Shadow.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\SlimeInternals.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\SlimeManager.h" />
     <None Include="Resources\Jsons\Events\Event_TalkAboutText.json" />
@@ -507,6 +510,12 @@
     <FxCompile Include="Shaders\PixelShaders\FontTest.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <FxCompile Include="Shaders\PixelShaders\Goal.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>

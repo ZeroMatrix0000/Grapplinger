@@ -1,7 +1,7 @@
 /*
  * FileName:     Goal.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/01
  *
  * ゴール
  */
@@ -11,6 +11,7 @@
 
 #include "../Player/Player.h"
 #include "../Player/States/PlayerStates.h"
+#include "../Shadow/Shadow.h"
 #include "Scripts/Main/IsDerivedRegister.h"
 #include "Scripts/GameObjects/Particles/GoalParticle.h"
 #include "Scripts/GameObjects/Particles/GoalDefeatParticle.h"
@@ -84,6 +85,8 @@ void Goal::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 
 	// ターゲット管理に追加
 	iGameObjectFinder->Find("TargetPoint")->AcceptMessage("AddTargetObject", m_sphereColliderRef);
+	// 影を追加
+	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_transformRef, 1.5f });
 }
 
 // 更新処理
@@ -165,4 +168,5 @@ void Goal::Hide()
 	m_transformRef->SetScale(Math::Vector3::Zero);
 	// パーティクルの再生
 	m_particleManagerRef->Play<GoalDefeatParticle>();
+	GetOwner()->Destroy();
 }

@@ -1,7 +1,7 @@
 /*
  * FileName:     Player.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/21
+ * Last Updated: 2026/12/01
  * 
  *
  * プレイヤー
@@ -12,6 +12,7 @@
 
 #include "PlayerModel.h"
 #include "PlayerWire.h"
+#include "../Shadow/Shadow.h"
 #include "States/PlayerStates.h"
 #include "Scripts/Main/IsDerivedRegister.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
@@ -83,6 +84,9 @@ void Player::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	m_internals.particleManagerRef->AddICameraScreenRef(Ref<const Renderings::ICameraScreen>{ m_internals.CAMERA_SCREEN_REF.GetValue() });
 	m_internals.modelRef->AddICameraScreenRef(Ref<const Renderings::ICameraScreen>{ m_internals.CAMERA_SCREEN_REF.GetValue() });
 	m_internals.wireRef->AddICameraScreen(Ref<const Renderings::ICameraScreen>{ m_internals.CAMERA_SCREEN_REF.GetValue() });
+
+	// 影を追加
+	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_internals.transformRef, 0.75f });
 }
 
 // 更新処理

@@ -10,6 +10,7 @@
 #include "Slime.h"
 
 #include "States/SlimeStates.h"
+#include "../Shadow/Shadow.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/Colliders/BoxCollider.h"
 #include "Scripts/Commons/Colliders/SphereCollider.h"
@@ -53,6 +54,8 @@ void Slime::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	iGameObjectFinder->Find("SlimeManager")->AcceptMessage("AddSlime", Ref{ *this });
 	// ターゲット管理に追加
 	iGameObjectFinder->Find("TargetPoint")->AcceptMessage("AddTargetObject", m_internals.sphereColliderRef);
+	// 影を追加
+	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_internals.transformRef, 0.75f });
 }
 
 // 更新処理
