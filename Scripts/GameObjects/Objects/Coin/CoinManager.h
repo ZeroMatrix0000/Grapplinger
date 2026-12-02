@@ -10,6 +10,12 @@
 
 #include "Scripts/Commons/Components/Component.h"
 
+namespace Renderings
+{
+	class ICameraScreen;
+}
+class Coin;
+
 // コイン管理
 class CoinManager : public Component
 {
@@ -30,10 +36,19 @@ public:
 	// 更新処理
 	void Update(float elapsedTime);
 
+	// メッセージを受け取る
+	void AcceptMessage(const std::string& message, const std::any& value) override;
+
 
 private:
 
 
 	/* メンバ関数 */
+
+	// カメラ画面のインタフェースの参照
+	Ref<const Renderings::ICameraScreen> m_iCameraScreenRef;
+
+	// チェックポイントの参照リスト
+	std::vector<Ref<Coin>> m_coinRefs;
 
 };

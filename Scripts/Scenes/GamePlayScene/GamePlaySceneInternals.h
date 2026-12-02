@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInternals.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/02
  *
  * ゲームプレイシーンの内部データ
  */
@@ -33,6 +33,7 @@ class NPCManager;
 class SlimeManager;
 class CheckPointManager;
 class Goal;
+class CoinManager;
 class ShadowManager;
 class Z2Talk;
 class BlackBelt;
@@ -85,6 +86,9 @@ struct GamePlaySceneInternals
 
 	// ゴール
 	Ref<Goal> goalRef;
+
+	// ゴール
+	Ref<CoinManager> coinManagerRef;
 
 	// 影情報管理
 	Ref<ShadowManager> shadowManagerRef;

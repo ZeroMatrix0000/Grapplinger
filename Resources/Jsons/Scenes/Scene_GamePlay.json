@@ -575,6 +575,14 @@
 				}
 			},
 			"Coin": {
+				"Order": 1
+			}
+		}
+	},
+	{
+		"Name": "CoinManager",
+		"Components": {
+			"CoinManager": {
 				"CameraScreen": "PlayerCamera"
 			}
 		}

@@ -1,7 +1,7 @@
 /*
  * FileName:     Transform.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/02
  *
  * トランスフォーム
  */
@@ -38,6 +38,8 @@ namespace Components
 
 		// 座標を足す
 		void Translate(const Math::Vector3& displacement);
+		// 回転を足す
+		void Rotate(const Math::Quaternion& rotation);
 		
 		// 座標を取得
 		const Math::Vector3& GetPosition()    const { return m_position; }

@@ -1,7 +1,7 @@
 /*
  * FileName:     Transform.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/02
  *
  * トランスフォーム
  */
@@ -63,6 +63,13 @@ void Components::Transform::SetScale(const Math::Vector3& scale)
 void Components::Transform::Translate(const Math::Vector3& displacement)
 {
 	m_position += displacement;
+	m_isChanged = true;
+}
+
+// 回転を足す
+void Components::Transform::Rotate(const Math::Quaternion& rotation)
+{
+	m_rotation *= rotation;
 	m_isChanged = true;
 }
 

@@ -92,6 +92,9 @@ void GamePlaySceneInitializer::operator()(Ref<GamePlaySceneInternals> internalsR
 	// ゴールを取得
 	internalsRef->goalRef = iGameObjectManager->Find("Goal")->GetComponent<Goal>();
 
+	// コイン管理を取得
+	internalsRef->coinManagerRef = iGameObjectManager->Find("CoinManager")->GetComponent<CoinManager>();
+
 	// 影情報の取得
 	internalsRef->shadowManagerRef = iGameObjectManager->Find("ShadowManager")->GetComponent<ShadowManager>();
 	internalsRef->shadowManagerRef->UpdateConstantBuffer

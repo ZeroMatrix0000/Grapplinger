@@ -1,7 +1,7 @@
 /*
  * FileName:     Coin.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/30
+ * Last Updated: 2026/12/02
  *
  * コイン
  */
@@ -10,6 +10,7 @@
 #include "Coin.h"
 
 #include "../Shadow/Shadow.h"
+#include "Scripts/Commons/Components/Transform.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/Colliders/BoxCollider.h"
 #include "Scripts/Commons/Renderings/Model3D/Model3D.h"
@@ -19,9 +20,10 @@
 // コンストラクタ
 Coin::Coin(const ComponentDesc& desc)
 	: Component{ desc }
+	, m_rotateSpeed{}
+	, m_order{}
 	, m_transformRef{ GetOwner()->GetNullComponent<Transform>() }
 	, m_boxColliderRef{ GetOwner()->GetNullComponent<Colliders::BoxCollider>() }
-	, m_iCameraScreenRef{ GetOwner()->GetNullComponent<Renderings::ICameraScreen>().Const() }
 {
 }
 
@@ -29,7 +31,8 @@ Coin::Coin(const ComponentDesc& desc)
 void Coin::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObjectFinder> iGameObjectFinder)
 {
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
-	serializer.AddParameter(m_iCameraScreenRef.Nest(), "CameraScreen");
+	serializer.AddParameter(Ref{ m_rotateSpeed }, "RotateSpeed");
+	serializer.AddParameter(Ref{ m_order }, "Order");
 	serializer.Load(json);
 }
 
@@ -40,15 +43,23 @@ void Coin::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	m_boxColliderRef = GetOwner()->GetComponent<Colliders::BoxCollider>();
 	m_boxColliderRef->ApplyTransform();
 
-	// カメラを追加
-	GetOwner()->GetComponent<Renderings::Model3D>()->AddICameraScreenRef(m_iCameraScreenRef);
-	m_boxColliderRef->AddICameraScreenRef(m_iCameraScreenRef);
-
 	// 影を追加
 	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_transformRef, 0.75f });
+	// コイン管理に追加
+	iGameObjectFinder->Find("CoinManager")->AcceptMessage("AddCoin", Ref{ *this });
 }
 
 // 更新処理
 void Coin::Update(float elapsedTime)
 {
+	// 回転
+	m_transformRef->Rotate(Math::Euler{ 0.0f, m_rotateSpeed * elapsedTime, 0.0f }.CreateQuaternion());
+	m_boxColliderRef->ApplyTransform();
+}
+
+// カメラ画面の参照を追加
+void Coin::AddICameraScreenRef(Ref<const Renderings::ICameraScreen> iCameraScreenRef)
+{
+	GetOwner()->GetComponent<Renderings::Model3D>()->AddICameraScreenRef(iCameraScreenRef);
+	m_boxColliderRef->AddICameraScreenRef(iCameraScreenRef);
 }

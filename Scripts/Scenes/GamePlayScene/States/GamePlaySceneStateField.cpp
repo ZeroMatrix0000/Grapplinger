@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStateField.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/02
  *
  * ゲームプレイシーンのフィールド状態
  */
@@ -19,6 +19,7 @@
 #include "Scripts/GameObjects/Objects/Slime/SlimeManager.h"
 #include "Scripts/GameObjects/Objects/CheckPoint/CheckPointManager.h"
 #include "Scripts/GameObjects/Objects/Goal/Goal.h"
+#include "Scripts/GameObjects/Objects/Coin/CoinManager.h"
 #include "Scripts/GameObjects/Objects/Shadow/ShadowManager.h"
 #include "Scripts/GameObjects/UIs/Z2Talk/Z2Talk.h"
 #include "Scripts/GameObjects/UIs/BlackBelt/BlackBelt.h"
@@ -118,6 +119,9 @@ void GamePlaySceneStateField::Update(Ref<GamePlaySceneInternals> internalsRef, f
 
 	// ゴールの更新
 	internalsRef->goalRef->Update(elapsedTime);
+
+	// コイン管理の更新
+	internalsRef->coinManagerRef->Update(elapsedTime);
 
 	// プレイヤーの更新
 	internalsRef->playerRef->Update(elapsedTime, iGameInput->GetPlayerMove(), iGameInput->GetPlayerDash(), iGameInput->GetPlayerJump());

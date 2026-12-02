@@ -45,6 +45,7 @@ class CheckPoint;
 class CheckPointManager;
 class Goal;
 class Coin;
+class CoinManager;
 class ShadowManager;
 class SelectMenu;
 class InteractCursor;
@@ -108,6 +109,7 @@ IS_DERIVED_REGISTER(CheckPoint, Component)
 IS_DERIVED_REGISTER(CheckPointManager, Component)
 IS_DERIVED_REGISTER(Goal, Component)
 IS_DERIVED_REGISTER(Coin, Component)
+IS_DERIVED_REGISTER(CoinManager, Component)
 IS_DERIVED_REGISTER(ShadowManager, Component)
 IS_DERIVED_REGISTER(SelectMenu, Component)
 IS_DERIVED_REGISTER(InteractCursor, Component)

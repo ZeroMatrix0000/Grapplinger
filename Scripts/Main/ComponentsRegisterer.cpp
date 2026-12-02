@@ -23,6 +23,7 @@
 #include "../GameObjects/Objects/CheckPoint/CheckPointManager.h"
 #include "../GameObjects/Objects/Goal/Goal.h"
 #include "../GameObjects/Objects/Coin/Coin.h"
+#include "../GameObjects/Objects/Coin/CoinManager.h"
 #include "../GameObjects/Objects/Shadow/ShadowManager.h"
 #include "../GameObjects/UIs/SelectMenu/SelectMenu.h"
 #include "../GameObjects/UIs/InteractCursor/InteractCursor.h"
@@ -215,6 +216,7 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER(Goal, "Goal");
 	// コイン
 	REGISTER(Coin, "Coin");
+	REGISTER(CoinManager, "CoinManager");
 	// 影情報管理
 	REGISTER(ShadowManager, "ShadowManager");
 	// 選択メニュー

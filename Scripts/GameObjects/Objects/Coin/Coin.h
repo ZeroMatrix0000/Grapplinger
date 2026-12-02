@@ -1,7 +1,7 @@
 /*
  * FileName:     Coin.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/30
+ * Last Updated: 2026/12/02
  *
  * コイン
  */
@@ -43,18 +43,26 @@ public:
 	// 更新処理
 	void Update(float elapsedTime);
 
+	// カメラ画面の参照を追加
+	void AddICameraScreenRef(Ref<const Renderings::ICameraScreen> iCameraScreenRef);
+
+	// 優先順位を取得
+	int GetOrder() const { return m_order; }
+
 
 private:
 
 
 	/* メンバ関数 */
 
+	// 回転速度
+	float m_rotateSpeed;
+	// 優先順位
+	int m_order;
+
 	// トランスフォームの参照
 	Ref<Transform> m_transformRef;
 	// 長方形の当たり判定の参照
 	Ref<Colliders::BoxCollider> m_boxColliderRef;
-
-	// カメラ画面のインタフェースの参照
-	Ref<const Renderings::ICameraScreen> m_iCameraScreenRef;
 
 };
