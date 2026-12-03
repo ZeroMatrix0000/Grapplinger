@@ -78,6 +78,7 @@ class SlimeDefeatParticle;
 class PlayerDefeatParticle;
 class GoalParticle;
 class GoalDefeatParticle;
+class BrightParticle;
 
 #define IS_DERIVED_REGISTER(T, U) \
 template<> \
@@ -140,5 +141,6 @@ IS_DERIVED_REGISTER(SlimeDefeatParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(PlayerDefeatParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(GoalParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(GoalDefeatParticle, Renderings::Particle)
+IS_DERIVED_REGISTER(BrightParticle, Renderings::Particle)
 
 #undef IS_DERIVED_REGISTER

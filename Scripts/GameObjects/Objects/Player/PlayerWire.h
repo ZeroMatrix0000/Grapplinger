@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerWire.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/22
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの糸
  */
@@ -74,6 +74,8 @@ public:
 
 	// プレイヤー位置を取得
 	const Math::Vector3& GetPlayerPosition() const { return m_playerPosition; }
+	// 現在位置を取得
+	const Math::Vector3& GetCurrentPosition() const { return m_currentPosition; }
 
 	// 移動速度を取得
 	Math::Vector3 GetPlayerVelocity() const { return m_direction * m_contractSpeed; }

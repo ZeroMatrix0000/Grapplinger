@@ -79,12 +79,7 @@ void SlimeManager::PlayerCollide(Ref<Player> playerRef)
 			continue;
 		}
 
-		// 距離の方向
-		Math::Vector3 direction{};
-		// 距離
-		float distance = Math::Geometry::Distance(playerBox, slimeBox, &direction);
-
-		if (distance < 0.0f)
+		if (Math::Geometry::IsCollide(playerBox, slimeBox))
 		{
 			// プレイヤーが糸伸ばし中かつ移動中なら消す
 			if (playerRef->IsState<PlayerStateExpandWire>() && playerRef->GetMoveVelocity() != Math::Vector3::Zero)

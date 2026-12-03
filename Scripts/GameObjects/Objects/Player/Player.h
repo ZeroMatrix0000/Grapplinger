@@ -1,7 +1,7 @@
 /*
  * FileName:     Player.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/03
  *
  * プレイヤー
  */
@@ -78,6 +78,9 @@ public:
 
 	// 糸を伸ばすことができるかどうか
 	bool CanExpandWire() const { return m_internals.canExpandWire; }
+
+	// 糸の線を取得
+	std::optional<Math::Line> GetWireLine() const;
 
 
 private:

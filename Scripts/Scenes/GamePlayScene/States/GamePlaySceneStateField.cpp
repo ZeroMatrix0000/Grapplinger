@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStateField.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/02
+ * Last Updated: 2026/12/03
  *
  * ゲームプレイシーンのフィールド状態
  */
@@ -126,11 +126,22 @@ void GamePlaySceneStateField::Update(Ref<GamePlaySceneInternals> internalsRef, f
 	// プレイヤーの更新
 	internalsRef->playerRef->Update(elapsedTime, iGameInput->GetPlayerMove(), iGameInput->GetPlayerDash(), iGameInput->GetPlayerJump());
 	internalsRef->nPCManagerRef->PlayerCollide(internalsRef->playerRef);
-	internalsRef->slimeManagerRef->PlayerCollide(internalsRef->playerRef);
-	internalsRef->goalRef->PlayerCollide(internalsRef->playerRef);
 	internalsRef->playerRef->MeshCorrect(internalsRef->groundMeshRef->GetWorldMesh());
 	internalsRef->playerRef->UpdateModel(elapsedTime);
 	internalsRef->playerRef->DeathFloorCheck(internalsRef->deathFloorRef->GetWorldBox());
+	internalsRef->slimeManagerRef->PlayerCollide(internalsRef->playerRef);
+	internalsRef->goalRef->PlayerCollide(internalsRef->playerRef);
+	internalsRef->coinManagerRef->PlayerCollide(internalsRef->playerRef->GetBox(), internalsRef->playerRef->GetWireLine());
+
+	// チェックポイントの更新
+	{
+		Ref checkPointNum = internalsRef->gameContextRef->GetIFlagManager()->GetFlagRef<int>("CheckPointNumber");
+		int newNum = internalsRef->checkPointManagerRef->Check(internalsRef->playerRef->GetBox());
+		if (checkPointNum.GetValue() < newNum)
+		{
+			checkPointNum.GetValue() = newNum;
+		}
+	}
 
 	// ゴールの HP が 0 なら クリアシーンに移動
 	if (internalsRef->goalRef->GetHp() == 0)

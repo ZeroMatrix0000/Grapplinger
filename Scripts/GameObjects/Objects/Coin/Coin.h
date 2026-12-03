@@ -1,7 +1,7 @@
 /*
  * FileName:     Coin.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/02
+ * Last Updated: 2026/12/03
  *
  * コイン
  */
@@ -49,6 +49,8 @@ public:
 	// 優先順位を取得
 	int GetOrder() const { return m_order; }
 
+	// 当たり判定の取得
+	const Math::Box& GetBox() const;
 
 private:
 

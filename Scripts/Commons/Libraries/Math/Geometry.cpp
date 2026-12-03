@@ -1,7 +1,7 @@
 /*
  * FileName:     Geometry.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/15
+ * Last Updated: 2026/12/03
  *
  * 数学関係
  */
@@ -174,6 +174,59 @@ bool Libraries::Math::Geometry::IsCollide(const Line& line, const Triangle& tria
 	{
 		return false;
 	}
+	return true;
+}
+
+// 線分と直方体が触れているかどうか
+bool Libraries::Math::Geometry::IsCollide(const Line& line, const Box& box)
+{
+	//SAT法
+
+	// 線分の方向
+	Vector3 v = line.v2 - line.v1;
+	if (v.LengthSquared() < Math::EPSILON)
+	{
+		return false;
+	}
+
+	//分離軸
+	Vector3 axes[6];
+	axes[0] = Vector3::Transform(Vector3::UnitX, box.rotation);
+	axes[1] = Vector3::Transform(Vector3::UnitY, box.rotation);
+	axes[2] = Vector3::Transform(Vector3::UnitZ, box.rotation);
+	axes[3] = axes[0].Cross(v);
+	axes[4] = axes[1].Cross(v);
+	axes[5] = axes[2].Cross(v);
+
+	// 軸ごとに判定
+	for (auto& axis : axes)
+	{
+		// 軸の長さが極小ならスキップ
+		if (axis.Length() < Math::EPSILON)
+		{
+			continue;
+		}
+		// 正規化
+		axis.Normalize();
+
+		// 中心間の距離
+		float centerDistance = Math::Abs((box.position - (line.v1 + line.v2) / 2.0f).Dot(axis));
+		// 直方体の大きさ
+		float size1 =
+		(
+			Math::Abs(axes[0].Dot(axis) * box.size.x) +
+			Math::Abs(axes[1].Dot(axis) * box.size.y) +
+			Math::Abs(axes[2].Dot(axis) * box.size.z)
+		) / 2.0f;
+		// 線分の大きさ
+		float size2 = Abs(v.Dot(axis)) / 2.0f;
+
+		if (size1 + size2 < centerDistance)
+		{
+			return false;
+		}
+	}
+
 	return true;
 }
 

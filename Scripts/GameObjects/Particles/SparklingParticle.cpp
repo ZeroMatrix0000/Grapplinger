@@ -55,15 +55,7 @@ void SparklingParticle::Initalize(Ref<const Transform> transformRef)
 		};
 		direction.Normalize();
 		// 方向を設定
-		m_directions.push_back(Math::Vector3::Transform
-		(
-			Math::Vector3::Forward,
-			Math::Quaternion::CreateFromAxisAngle
-			(
-				direction,
-				Math::Deg2Rad(Random::GetFloatRange(-180.0f, 180.0f))
-			)
-		));
+		m_directions.push_back(direction);
 
 		pRenderElement->color = Math::Color{ 1.0f, 0.8f, 0.5f, 1.0f };
 	}

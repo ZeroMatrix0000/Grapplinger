@@ -538,7 +538,12 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.cpp">
       <Filter>Scripts\GameObjects\Objects\Shadow</Filter>
     </ClCompile>
-    <ClCompile Include="Scripts\GameObjects\Objects\Coin\CoinManager.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Coin\CoinManager.cpp">
+      <Filter>Scripts\GameObjects\Objects\Coin</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Particles\BrightParticle.cpp">
+      <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Pch.h" />
@@ -1055,6 +1060,9 @@
     <ClInclude Include="Scripts\GameObjects\Objects\Coin\CoinManager.h">
       <Filter>Scripts\GameObjects\Objects\Coin</Filter>
     </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Particles\BrightParticle.h">
+      <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -1238,6 +1246,9 @@
       <Filter>Shaders\PixelShaders</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\PixelShaders\FontTest.hlsl">
+      <Filter>Shaders\PixelShaders</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\PixelShaders\InstancingUnlit.hlsl">
       <Filter>Shaders\PixelShaders</Filter>
     </FxCompile>
   </ItemGroup>

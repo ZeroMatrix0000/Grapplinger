@@ -569,9 +569,25 @@
 		"Components": {
 			"Transform": {
 				"Position": {
-					"X": 0.0,
-					"Y": 2.0,
-					"Z": 0.0
+					"X": 57.0,
+					"Y": 45.5,
+					"Z": -51.0
+				}
+			},
+			"Coin": {
+				"Order": 0
+			}
+		}
+	},
+	{
+		"Name": "Coin",
+		"Prefab": "Prefab_Coin",
+		"Components": {
+			"Transform": {
+				"Position": {
+					"X": 4.0,
+					"Y": 24.5,
+					"Z": -51.0
 				}
 			},
 			"Coin": {
@@ -580,11 +596,29 @@
 		}
 	},
 	{
+		"Name": "Coin",
+		"Prefab": "Prefab_Coin",
+		"Components": {
+			"Transform": {
+				"Position": {
+					"X": -75.0,
+					"Y": 33.5,
+					"Z": -51.0
+				}
+			},
+			"Coin": {
+				"Order": 2
+			}
+		}
+	},
+	{
 		"Name": "CoinManager",
 		"Components": {
 			"CoinManager": {
 				"CameraScreen": "PlayerCamera"
-			}
+			},
+			"ParticleManager": {},
+			"Transform": {}
 		}
 	},
 	{

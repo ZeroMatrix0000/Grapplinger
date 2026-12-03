@@ -17,6 +17,6 @@
 		}
 	},
 	"Coin": {
-		"RotateSpeed": 540.0
+		"RotateSpeed": 180.0
 	}
 }

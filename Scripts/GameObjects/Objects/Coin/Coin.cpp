@@ -1,7 +1,7 @@
 /*
  * FileName:     Coin.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/02
+ * Last Updated: 2026/12/03
  *
  * コイン
  */
@@ -62,4 +62,10 @@ void Coin::AddICameraScreenRef(Ref<const Renderings::ICameraScreen> iCameraScree
 {
 	GetOwner()->GetComponent<Renderings::Model3D>()->AddICameraScreenRef(iCameraScreenRef);
 	m_boxColliderRef->AddICameraScreenRef(iCameraScreenRef);
+}
+
+// 当たり判定の取得
+const Math::Box& Coin::GetBox() const
+{
+	return m_boxColliderRef->GetWorldBox();
 }

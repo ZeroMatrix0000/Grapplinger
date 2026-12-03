@@ -1,7 +1,7 @@
 /*
  * FileName:     ResourcesInitializer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/03
  *
  * リソース初期化
  */
@@ -109,6 +109,8 @@ void ResourcesInitializer::InitializeResources
 	resources->GetEditableModelSource("TestStage")->SetPixelShader(resources->GetPixelShader("PlayerShadowAndNormal"));
 	resources->GetEditableModelSource("PlayerSilhouette")->SetPixelShader(resources->GetPixelShader("PlayerSilhouette"));
 	resources->GetEditableModelSource("Goal")->SetPixelShader(resources->GetPixelShader("Goal"));
+	resources->GetEditableModelSource("GoalFragment")->SetPixelShader(resources->GetPixelShader("Goal"));
+	resources->GetEditableModelSource("Bright")->SetPixelShader(resources->GetPixelShader("InstancingUnlit"));
 
 	// 描画順を設定
 	resources->GetEditableModelSource("PlayerSilhouette")->SetDrawingOrder(1000);

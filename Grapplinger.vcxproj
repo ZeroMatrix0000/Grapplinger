@@ -226,6 +226,7 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\Slime.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeInternals.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateIdle.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Particles\BrightParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\GoalDefeatParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\GoalParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\JumpingParticle.cpp" />
@@ -398,6 +399,7 @@
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\Slime.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateIdle.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStates.h" />
+    <ClInclude Include="Scripts\GameObjects\Particles\BrightParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\GoalDefeatParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\GoalParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\JumpingParticle.h" />
@@ -547,6 +549,12 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+      <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Shaders\PixelShaders\InstancingUnlit.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
     </FxCompile>

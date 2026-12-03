@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateOnGround.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの地面にいる状態
  */
@@ -139,20 +139,20 @@ void PlayerStateOnGround::PositionCorrect(Ref<PlayerInternals> internalsRef, flo
 			displacement = Math::Vector3::Up / cos * distance;
 			// 落下速度を 0 にする
 			internalsRef->fallSpeed = 0.0f;
+
+			// 地面についていることを確定させる
+			m_isGround = true;
+			// 空中にいる状態になっているならリセット
+			if (GetNextState())
+			{
+				ResetNextState();
+			}
 		}
 
 		// 移動
 		internalsRef->transformRef->Translate(displacement);
 		// トランスフォームを適用
 		internalsRef->boxColliderRef->ApplyTransform();
-
-		// 地面についていることを確定させる
-		m_isGround = true;
-		// 空中にいる状態になっているならリセット
-		if (GetNextState())
-		{
-			ResetNextState();
-		}
 	}
 	else
 	{

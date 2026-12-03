@@ -1,7 +1,7 @@
 /*
  * FileName:     Geometry.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/15
+ * Last Updated: 2026/12/03
  *
  * 幾何学関係
  */
@@ -43,6 +43,8 @@ namespace Libraries
 			bool IsCollide(const Box& box1, const Box& box2);
 			// 線分と三角形が触れているかどうか
 			bool IsCollide(const Line& line, const Triangle& triangle);
+			// 線分と直方体が触れているかどうか
+			bool IsCollide(const Line& line, const Box& box);
 
 			// 点と球の距離
 			inline float Distance(const Vector3& point, const Sphere& sphere) { return Vector3::Distance(sphere.centerPosition, point) - sphere.radius; }

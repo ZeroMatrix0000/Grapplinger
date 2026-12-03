@@ -1,7 +1,7 @@
 /*
  * FileName:     Player.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/03
  * 
  *
  * プレイヤー
@@ -93,7 +93,7 @@ void Player::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 void Player::Update(float elapsedTime, const Math::Vector3& move, bool isDash, bool isJump)
 {
 	// 座標表示
-	if constexpr (false)
+	if constexpr (true)
 	{
 		Math::Vector3 position = m_internals.transformRef->GetPosition();
 		OutputDebugStringW(Utility::FormatWString(L"%f, %f, %f\n", position.x, position.y, position.z).c_str());
@@ -169,11 +169,6 @@ void Player::MeshCorrect(const Mesh& mesh)
 			}
 		}
 
-		// 最短距離
-		float distance = Math::INFTY;
-		// 押出方向
-		Math::Vector3 direction{};
-
 		// 壁
 		for (const auto& wall : walls)
 		{
@@ -181,18 +176,14 @@ void Player::MeshCorrect(const Mesh& mesh)
 
 			float newDistance = Math::Geometry::Distance(wall, box, &newDirection, false);
 
-			// 最短距離を更新
-			if (newDistance < distance)
-			{
-				distance = newDistance;
-				direction = newDirection;
-			}
+			// 座標補正
+			PositionCorrect(newDistance, newDirection);
 		}
-		// 座標補正
-		PositionCorrect(distance, direction);
 
-		distance = Math::INFTY;
-		direction = Math::Vector3::Zero;
+		// 最短距離
+		float distance = Math::INFTY;
+		// 押出方向
+		Math::Vector3 direction{};
 
 		// 床
 		for (const auto& floor : floors)
@@ -299,6 +290,19 @@ Math::Vector3 Player::GetMoveVelocity() const
 Math::Vector3 Player::GetCameraTarget() const
 {
 	return GetPosition() + Math::Vector3::Up * GetBox().size.y + (m_internals.moveVelocity + m_internals.fallSpeed * Math::Vector3::Down) * m_internals.CAMERA_VELOCITY_COEFFICIENT;
+}
+
+// 糸の線を取得
+std::optional<Math::Line> Player::GetWireLine() const
+{
+	if (IsState<PlayerStateExpandWire>())
+	{
+		return Math::Line{ m_internals.wireRef->GetPlayerPosition(), m_internals.wireRef->GetCurrentPosition() };
+	}
+	else
+	{
+		return std::nullopt;
+	}
 }
 
 // 状態を変更
