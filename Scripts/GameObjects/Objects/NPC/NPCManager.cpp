@@ -149,8 +149,8 @@ void NPCManager::PlayerCollide(Ref<Player> playerRef)
 		{
 			// 座標補正
 			playerRef->PositionCorrect(distance, direction);
-			// プレイヤーが糸伸ばし中かつ移動中ならスピン
-			if (playerRef->IsState<PlayerStateExpandWire>() && playerRef->GetMoveVelocity() != Math::Vector3::Zero)
+			// プレイヤーが攻撃中ならスピン
+			if (playerRef->IsAttacking())
 			{
 				// 左側に当たったら時計回り
 				nPCRef->Spin(Math::Vector3::Up.Dot(playerRef->GetMoveVelocity().Cross(nPCBox.position - playerBox.position)) > 0.0f);

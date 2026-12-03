@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerInternals.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/28
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの内部データ
  */
@@ -101,6 +101,9 @@ struct PlayerInternals
 
 	// 糸を伸ばせるかどうか
 	bool canExpandWire;
+
+	// 攻撃時間
+	Limited attackTimer;
 
 	// トランスフォームの参照
 	Ref<Transform> transformRef;

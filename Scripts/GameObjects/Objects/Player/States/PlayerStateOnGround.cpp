@@ -11,11 +11,11 @@
 
 #include "../PlayerInternals.h"
 #include "../PlayerWire.h"
+#include "Scripts/GameObjects/Particles/JumpingParticle.h"
 #include "Scripts/Main/IsDerivedRegister.h"
 #include "Scripts/Commons/Components/Transform.h"
 #include "Scripts/Commons/Colliders/BoxCollider.h"
 #include "Scripts/Commons/Renderings/Particle/ParticleManager.h"
-#include "Scripts/GameObjects/Particles/JumpingParticle.h"
 
 // コンストラクタ
 PlayerStateOnGround::PlayerStateOnGround()
@@ -99,6 +99,9 @@ void PlayerStateOnGround::Update(Ref<PlayerInternals> internalsRef, float elapse
 		internalsRef->particleManagerRef->Play<JumpingParticle>();
 	}
 
+	// 攻撃時間の更新
+	internalsRef->attackTimer -= elapsedTime;
+
 	// 糸の更新
 	internalsRef->wireRef->Update(elapsedTime);
 
@@ -123,18 +126,18 @@ void PlayerStateOnGround::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateOnGround::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateOnGround::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 	float cos = direction.Dot(Math::Vector3::Up);
 
 	// めり込んでいる、または、距離が近いかつ移動方向が下
-	if (distance < 0.0f || (distance < internalsRef->boxColliderRef->GetWorldBox().size.y / 8.0f && cos < -1.0f / 1.41421356f))
+	if (distance < 0.0f || (!isWall && distance < internalsRef->boxColliderRef->GetWorldBox().size.y / 8.0f && cos < -1.0f / 1.41421356f))
 	{
 		// 移動量
 		Math::Vector3 displacement = direction * distance;
 
 		// 移動方向の角度が 45° 以上なら真上に移動する
-		if (cos < -1.0f / 1.41421356f)
+		if (!isWall && cos < -1.0f / 1.41421356f)
 		{
 			displacement = Math::Vector3::Up / cos * distance;
 			// 落下速度を 0 にする

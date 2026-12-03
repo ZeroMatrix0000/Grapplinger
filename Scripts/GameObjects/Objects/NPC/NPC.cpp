@@ -106,6 +106,10 @@ void NPC::SetRotation(const Math::Quaternion* rotation)
 // スピン
 void NPC::Spin(bool isClockwise)
 {
+	if (m_spinAngle.IsMoving())
+	{
+		return;
+	}
 	m_spinAngle.SetMovement(0.0f, isClockwise ? 720.0f : -720.0f, 1.0f, Easing::Type::Back, Easing::InOut::Out);
 }
 

@@ -37,6 +37,7 @@ void Player::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObje
 	float moveMaxSpeed = m_internals.moveMaxSpeed.GetMin();
 	float fallMaxSpeed = m_internals.fallSpeed.GetMax();
 	float coyoteTime = m_internals.fallCoyoteTime.GetMax();
+	float attackTime = m_internals.attackTimer.GetMax();
 
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
 	serializer.AddParameter(Ref{ moveMaxSpeed }, "MoveMaxSpeed");
@@ -47,6 +48,7 @@ void Player::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObje
 	serializer.AddParameter(Ref{ m_internals.JUMP_POWER }, "JumpPower");
 	serializer.AddParameter(Ref{ m_internals.CAMERA_VELOCITY_COEFFICIENT }, "CameraVelocityCoefficient");
 	serializer.AddParameter(Ref{ coyoteTime }, "CoyoteTime");
+	serializer.AddParameter(Ref{ attackTime }, "AttackTime");
 	serializer.AddParameter(m_internals.CAMERA_SCREEN_REF.Nest(), "CameraScreen");
 	serializer.Load(json);
 
@@ -56,6 +58,8 @@ void Player::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObje
 
 	m_internals.fallCoyoteTime.Initialize(0.0f, 0.0f, coyoteTime);
 	m_internals.jumpBufferTime.Initialize(0.0f, 0.0f, coyoteTime);
+
+	m_internals.attackTimer.Initialize(0.0f, 0.0f, attackTime);
 }
 
 // 初期化処理
@@ -106,6 +110,7 @@ void Player::Update(float elapsedTime, const Math::Vector3& move, bool isDash, b
 
 	// 状態ごとの処理
 	m_currentState->Update(Ref{ m_internals }, elapsedTime);
+
 	// 次の状態に遷移
 	std::unique_ptr<Systems::State<PlayerInternals>> nextState{ m_currentState->MoveNextState() };
 	if (nextState)
@@ -116,9 +121,9 @@ void Player::Update(float elapsedTime, const Math::Vector3& move, bool isDash, b
 }
 
 // 座標補正
-void Player::PositionCorrect(float distance, const Math::Vector3& direction)
+void Player::PositionCorrect(float distance, const Math::Vector3& direction, bool isWall)
 {
-	m_currentState->PositionCorrect(Ref{ m_internals }, distance, direction);
+	m_currentState->PositionCorrect(Ref{ m_internals }, distance, direction, isWall);
 }
 
 // メッシュによる座標補正
@@ -172,12 +177,12 @@ void Player::MeshCorrect(const Mesh& mesh)
 		// 壁
 		for (const auto& wall : walls)
 		{
-			Math::Vector3 newDirection{};
+			Math::Vector3 direction{};
 
-			float newDistance = Math::Geometry::Distance(wall, box, &newDirection, false);
+			float distance = Math::Geometry::Distance(wall, box, &direction);
 
 			// 座標補正
-			PositionCorrect(newDistance, newDirection);
+			PositionCorrect(distance, direction, true);
 		}
 
 		// 最短距離

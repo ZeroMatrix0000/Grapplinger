@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateExpandWire.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/28
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの地面にいる状態
  */
@@ -72,6 +72,16 @@ void PlayerStateExpandWire::Update(Ref<PlayerInternals> internalsRef, float elap
 	// 回転の更新
 	internalsRef->rotation.Tick(elapsedTime);
 
+	// 攻撃時間の更新
+	if (internalsRef->wireRef->GetCurrentState() == PlayerWire::State::Contract)
+	{
+		internalsRef->attackTimer = internalsRef->attackTimer.GetMax();
+	}
+	else
+	{
+		internalsRef->attackTimer -= elapsedTime;
+	}
+
 	// 座標を調整
 	m_playerPosition = internalsRef->wireRef->GetPlayerPosition();
 	internalsRef->transformRef->SetPosition(m_playerPosition + Math::Vector3::Down * internalsRef->boxColliderRef->GetWorldBox().size.y / 2.0f);
@@ -115,6 +125,6 @@ void PlayerStateExpandWire::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateExpandWire::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateExpandWire::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 }

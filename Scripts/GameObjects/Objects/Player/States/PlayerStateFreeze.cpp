@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateFreeze.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/05
+ * Last Updated: 2026/12/03
  *
  * プレイヤーのフリーズ状態
  */
@@ -40,6 +40,6 @@ void PlayerStateFreeze::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateFreeze::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateFreeze::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 }

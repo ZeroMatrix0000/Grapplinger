@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateStick.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの張り付き状態
  */
@@ -93,17 +93,17 @@ void PlayerStateStick::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateStick::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateStick::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 	float cos = direction.Dot(Math::Vector3::Up);
 
 	// 距離が近い
-	if (distance < 0.0f || (distance < internalsRef->boxColliderRef->GetWorldBox().size.y / 8.0f && cos < -1.0f / 1.41421356f))
+	if (distance < 0.0f || (!isWall && distance < internalsRef->boxColliderRef->GetWorldBox().size.y / 8.0f && cos < -1.0f / 1.41421356f))
 	{
 		// 移動量
 		Math::Vector3 displacement = direction * distance;
 		// 移動方向の角度が 45° 以上なら真上に移動する
-		if (cos < -1.0f / 1.41421356f)
+		if (!isWall && cos < -1.0f / 1.41421356f)
 		{
 			// 移動
 			internalsRef->transformRef->Translate(displacement);

@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateDefeat.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/04
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの敗北状態
  */
@@ -10,6 +10,7 @@
 #include "PlayerStateDefeat.h"
 
 #include "../PlayerInternals.h"
+#include "../PlayerWire.h"
 #include "Scripts/GameObjects/Particles/PlayerDefeatParticle.h"
 #include "Scripts/Main/IsDerivedRegister.h"
 #include "Scripts/Commons/Components/Transform.h"
@@ -41,6 +42,9 @@ void PlayerStateDefeat::Update(Ref<PlayerInternals> internalsRef, float elapsedT
 	// 移動
 	internalsRef->transformRef->Translate((internalsRef->moveVelocity - Math::Vector3::UnitY * internalsRef->fallSpeed) * elapsedTime);
 
+	// 糸の更新
+	internalsRef->wireRef->Update(elapsedTime);
+
 	// 当たり判定の更新
 	internalsRef->boxColliderRef->ApplyTransform();
 
@@ -54,6 +58,6 @@ void PlayerStateDefeat::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateDefeat::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateDefeat::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 }

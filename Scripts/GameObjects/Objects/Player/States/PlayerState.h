@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerState.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/15
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの状態
  */
@@ -27,6 +27,6 @@ public:
 	virtual ~PlayerState() = default;
 
 	// 座標補正
-	virtual void PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction) = 0;
+	virtual void PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall) = 0;
 
 };

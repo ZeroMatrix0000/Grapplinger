@@ -33,7 +33,7 @@ public:
 	void Update(float elapsedTime, const Math::Vector3& move, bool isDash, bool isJump);
 
 	// 座標補正
-	void PositionCorrect(float distance, const Math::Vector3& direction);
+	void PositionCorrect(float distance, const Math::Vector3& direction, bool isWall = false);
 	// メッシュによる座標補正
 	void MeshCorrect(const Mesh& mesh);
 
@@ -78,6 +78,9 @@ public:
 
 	// 糸を伸ばすことができるかどうか
 	bool CanExpandWire() const { return m_internals.canExpandWire; }
+
+	// 攻撃中かどうか
+	bool IsAttacking() const { return !m_internals.attackTimer.IsMin(); }
 
 	// 糸の線を取得
 	std::optional<Math::Line> GetWireLine() const;

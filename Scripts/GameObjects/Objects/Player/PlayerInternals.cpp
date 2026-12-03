@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerInternals.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/28
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの内部データ
  */
@@ -30,6 +30,7 @@ PlayerInternals::PlayerInternals(Ref<GameObject> owner)
 	, fallCoyoteTime{}
 	, jumpBufferTime{}
 	, canExpandWire{}
+	, attackTimer{}
 	, transformRef{ owner->GetNullComponent<Transform>() }
 	, boxColliderRef{ owner->GetNullComponent<Colliders::BoxCollider>() }
 	, particleManagerRef{ owner->GetNullComponent<Renderings::ParticleManager>() }

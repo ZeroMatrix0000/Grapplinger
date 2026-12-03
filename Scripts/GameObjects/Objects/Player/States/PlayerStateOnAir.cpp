@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateOnAir.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/09
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの空中にいる状態
  */
@@ -95,6 +95,9 @@ void PlayerStateOnAir::Update(Ref<PlayerInternals> internalsRef, float elapsedTi
 		internalsRef->particleManagerRef->Play<JumpingParticle>();
 	}
 
+	// 攻撃時間の更新
+	internalsRef->attackTimer -= elapsedTime;
+
 	// 糸の更新
 	internalsRef->wireRef->Update(elapsedTime);
 
@@ -126,7 +129,7 @@ void PlayerStateOnAir::Exit(Ref<PlayerInternals> internalsRef)
 }
 
 // 座標補正
-void PlayerStateOnAir::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction)
+void PlayerStateOnAir::PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall)
 {
 	if (distance < 0.0f)
 	{
@@ -135,7 +138,7 @@ void PlayerStateOnAir::PositionCorrect(Ref<PlayerInternals> internalsRef, float 
 		// 移動量
 		Math::Vector3 displacement = direction * distance;
 		// 移動方向の角度が 45° 以上なら真上に移動する
-		if (cos < -1.0f / 1.41421356f)
+		if (!isWall && cos < -1.0f / 1.41421356f)
 		{
 			displacement = Math::Vector3::Up / cos * distance;
 			// 地面にいる状態にする

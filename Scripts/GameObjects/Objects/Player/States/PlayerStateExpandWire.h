@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateExpandWire.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/03
  *
  * プレイヤーの糸を伸ばす状態
  */
@@ -31,7 +31,7 @@ public:
 	void Exit(Ref<PlayerInternals> internalsRef) override;
 
 	// 座標補正
-	void PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction) override;
+	void PositionCorrect(Ref<PlayerInternals> internalsRef, float distance, const Math::Vector3& direction, bool isWall) override;
 
 
 private:

@@ -81,8 +81,8 @@ void SlimeManager::PlayerCollide(Ref<Player> playerRef)
 
 		if (Math::Geometry::IsCollide(playerBox, slimeBox))
 		{
-			// プレイヤーが糸伸ばし中かつ移動中なら消す
-			if (playerRef->IsState<PlayerStateExpandWire>() && playerRef->GetMoveVelocity() != Math::Vector3::Zero)
+			// プレイヤーが攻撃中なら消す
+			if (playerRef->IsAttacking())
 			{
 				// パーティクルを再生
 				m_transformRef->SetPosition(slimeBox.position);
