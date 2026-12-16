@@ -1,7 +1,7 @@
 /*
  * FileName:     Renderer.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/05
+ * Last Updated: 2026/12/15
  *
  * 描画
  */
@@ -11,6 +11,7 @@
 #include "Model3D/Model3DRenderer.h"
 #include "Image/ImageRenderer.h"
 #include "Text/TextRenderer.h"
+#include "TextMesh/TextMeshRenderer.h"
 #include "ColliderRenderer.h"
 #include "../Systems/OnlyOne.h"
 
@@ -62,13 +63,15 @@ namespace Renderings
 		// 描画モードを取得
 		RenderMode GetRenderMode() const { return m_renderMode; };
 
-		// モデル描画インタフェースを取得
+		// モデル描画を取得
 		Ref<Renderings::Model3DRenderer>  GetModelRenderer()    { return Ref{ m_modelRenderer }; }
-		// 画像描画インタフェースを取得
+		// 画像描画を取得
 		Ref<Renderings::ImageRenderer>    GetImageRenderer()    { return Ref{ m_imageRenderer }; }
-		// テキスト描画インタフェースを取得
+		// テキスト描画を取得
 		Ref<Renderings::TextRenderer>     GetTextRenderer()     { return Ref{ m_textRenderer }; }
-		// 当たり判定描画インタフェースを取得
+		// テキストメッシュ描画を取得
+		Ref<Renderings::TextMeshRenderer> GetTextMeshRenderer() { return Ref{ m_textMeshRenderer }; }
+		// 当たり判定描画を取得
 		Ref<Renderings::ColliderRenderer> GetColliderRenderer() { return Ref{ m_colliderRenderer }; }
 
 
@@ -83,6 +86,8 @@ namespace Renderings
 		Renderings::ImageRenderer    m_imageRenderer;
 		// テキスト描画
 		Renderings::TextRenderer     m_textRenderer;
+		// テキストメッシュ描画
+		Renderings::TextMeshRenderer m_textMeshRenderer;
 		// 当たり判定描画
 		Renderings::ColliderRenderer m_colliderRenderer;
 

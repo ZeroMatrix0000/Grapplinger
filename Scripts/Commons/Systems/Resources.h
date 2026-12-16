@@ -1,7 +1,7 @@
 /*
  * FileName:     Resources.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/15
  *
  * リソース管理
  */
@@ -13,6 +13,7 @@
 #include "../Renderings/Image/ImageSource.h"
 #include "../Renderings/Shader/VertexShader.h"
 #include "../Renderings/Shader/PixelShader.h"
+#include "../Renderings/TextMesh/Font.h"
 
 namespace Renderings
 {
@@ -47,6 +48,8 @@ namespace Systems
 		void LoadVertexShaders(const std::wstring& directoryPath, Ref<ID3D11Device5> deviceRef);
 		// ピクセルシェーダを読み込む
 		void LoadPixelShaders(const std::wstring& directoryPath, Ref<ID3D11Device5> deviceRef);
+		// フォントを読み込む
+		void LoadFonts(const std::wstring& directoryPath, Ref<ID3D11Device5> deviceRef);
 
 		// モデルの取得
 		Ref<const Renderings::Model3DSource> GetModelSource(const std::string& modelName)   override;
@@ -60,6 +63,8 @@ namespace Systems
 		Ref<const Renderings::VertexShader>  GetVertexShader(const std::string& shaderName) override;
 		// ピクセルシェーダの取得
 		Ref<const Renderings::PixelShader>   GetPixelShader(const std::string& shaderName)  override;
+		// フォントの取得
+		Ref<const Renderings::Font>          GetFont(const std::string& fontName)           override;
 
 		// モデルの取得
 		Ref<const Renderings::Model3DSource> GetNullModelSource()  override { return Ref{ m_nullModelSource }.Const(); }
@@ -73,6 +78,8 @@ namespace Systems
 		Ref<const Renderings::VertexShader>  GetNullVertexShader() override { return Ref{ m_nullVertexShader }.Const(); }
 		// ピクセルシェーダの取得
 		Ref<const Renderings::PixelShader>   GetNullPixelShader()  override { return Ref{ m_nullPixelShader }.Const(); }
+		// フォントの取得
+		Ref<const Renderings::Font>          GetNullFont()         override { return Ref{ m_nullFont }.Const(); }
 		
 
 		// モデルの取得
@@ -87,6 +94,8 @@ namespace Systems
 		Ref<Renderings::VertexShader>  GetEditableVertexShader(const std::string& shaderName);
 		// ピクセルシェーダの取得
 		Ref<Renderings::PixelShader>   GetEditablePixelShader(const std::string& shaderName);
+		// フォントの取得
+		Ref<Renderings::Font>          GetEditableFont(const std::string& fontName);
 
 
 	private:
@@ -108,6 +117,8 @@ namespace Systems
 		std::unordered_map<std::string, Renderings::VertexShader> m_vertexShaders;
 		// ピクセルシェーダリスト
 		std::unordered_map<std::string, Renderings::PixelShader> m_pixelShaders;
+		// フォントリスト
+		std::unordered_map<std::string, Renderings::Font> m_fonts;
 
 		// モデルソース
 		Renderings::Model3DSource m_nullModelSource;
@@ -121,6 +132,8 @@ namespace Systems
 		Renderings::VertexShader m_nullVertexShader;
 		// ピクセルシェーダ
 		Renderings::PixelShader m_nullPixelShader;
+		// フォント
+		Renderings::Font m_nullFont;
 
 	};
 }

@@ -127,80 +127,87 @@
 			}
 		}
 	},
-	{
-		"Name": "Test",
-		"Components": {
-			"RectTransform": {
-				"Position": {
-					"X": -1024.0,
-					"Y": 1024.0
-				},
-				"Size": {
-					"X": 4096.0,
-					"Y": 4096.0
-				}
-			},
-			"Image": {
-				"ImageSourceName": "Test",
-				"PixelShaderName": "FontTest",
-				"Canvas": "Canvas"
-			}
-		}
-	},
 	//{
 	//	"Name": "Test",
 	//	"Components": {
 	//		"RectTransform": {
-	//			"Size": {
-	//				"X": 1000.0,
-	//				"Y": 250.0
+	//			"Position": {
+	//				"X": 0.0,
+	//				"Y": 8192.0
 	//			},
-	//			"Angle": -30.0
+	//			"Size": {
+	//				"X": 32768.0,
+	//				"Y": 32768.0
+	//			}
 	//		},
 	//		"Image": {
-	//			"ImageSourceName": "MessageWindow",
-	//			"Canvas": "Canvas"
-	//		},
-	//		"Text": {
-	//			"Str": "あいうえお",
-	//			"FontName": "GenEi M Gothic v2",
-	//			"FontSize": 256.0,
-	//			"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
-	//			"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_CENTER",
-	//			"OutlineWidth": 10.0,
-	//			"OutlineColor": {
-	//				"R": 1.0,
-	//				"G": 0.0,
-	//				"B": 0.5,
-	//				"A": 1.0
-	//			},
+	//			"ImageSourceName": "Test",
+	//			"PixelShaderName": "FontTest",
 	//			"Canvas": "Canvas"
 	//		}
 	//	}
 	//},
-	//{
-	//	"Name": "Test2",
-	//	"Components": {
-	//		"RectTransform": {
-	//			"Size": {
-	//				"X": 1000.0,
-	//				"Y": 250.0
-	//			},
-	//			"Angle": 45.0
-	//		},
-	//		"Image": {
-	//			"ImageSourceName": "MessageWindow",
-	//			"Color": {
-	//				"R": 1.0,
-	//				"G": 0.0,
-	//				"B": 0.0,
-	//				"A": 1.0
-	//			},
-	//			"OrderInLayer": 1,
-	//			"Canvas": "Canvas"
-	//		}
-	//	}
-	//},
+	{
+		"Name": "Test",
+		"Components": {
+			"RectTransform": {
+				"Size": {
+					"X": 1000.0,
+					"Y": 250.0
+				},
+				"Angle": -30.0
+			},
+			"Image": {
+				"ImageSourceName": "MessageWindow",
+				"Canvas": "Canvas"
+			},
+			"Text": {
+				"Str": "あいうえお",
+				"FontName": "GenEi M Gothic v2",
+				"FontSize": 256.0,
+				"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
+				"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_CENTER",
+				"OutlineWidth": 10.0,
+				"OutlineColor": {
+					"R": 1.0,
+					"G": 0.0,
+					"B": 0.5,
+					"A": 1.0
+				},
+				"Canvas": "Canvas"
+			},
+			"TextMesh": {
+				"Str": "あいうえお",
+				"FontName": "GenEiMGothic2-Medium",
+				"FontSize": 256.0,
+				"TextAlignment": "Center",
+				"ParagraphAlignment": "Middle"
+			}
+		}
+	},
+	{
+		"Name": "Test2",
+		"Components": {
+			"RectTransform": {
+				"Size": {
+					"X": 1000.0,
+					"Y": 250.0
+				},
+				"Angle": 45.0
+			},
+			"Image": {
+				"ImageSourceName": "MessageWindow",
+				"Color": {
+					"R": 1.0,
+					"G": 0.0,
+					"B": 0.0,
+					"A": 1.0
+				},
+				"OrderInLayer": 1,
+				"Canvas": "Canvas"
+			}
+		}
+	},
 	{
 		"Name": "ParticleManager",
 		"Components": {

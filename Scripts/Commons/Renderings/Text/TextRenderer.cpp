@@ -91,20 +91,21 @@ void Renderings::TextRenderer::CreateFontCollection(const std::wstring& director
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".ttf" && entry.path().extension() != ".otf")
 		{
-			fontFiles.push_back(Microsoft::WRL::ComPtr<IDWriteFontFile>{});
-			if (FAILED(m_dWriteFactory->CreateFontFileReference(entry.path().c_str(), nullptr, &fontFiles.back())))
-			{
-				fontFiles.pop_back();
-				// エラーメッセージを追加
-				Systems::IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"フォントの読み込みに失敗しました。: %s",
-					entry.path().c_str()
-				));
-			}
+			continue;
+		}
+
+		fontFiles.push_back(Microsoft::WRL::ComPtr<IDWriteFontFile>{});
+		if (FAILED(m_dWriteFactory->CreateFontFileReference(entry.path().c_str(), nullptr, &fontFiles.back())))
+		{
+			fontFiles.pop_back();
+			// エラーメッセージを追加
+			Systems::IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"フォントの読み込みに失敗しました。: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 

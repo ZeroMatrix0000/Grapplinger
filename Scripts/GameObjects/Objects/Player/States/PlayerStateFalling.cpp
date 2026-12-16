@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerStateFalling.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/03
+ * Last Updated: 2026/12/07
  *
  * プレイヤーの地面にいる状態
  */
@@ -127,10 +127,15 @@ void PlayerStateFalling::PositionCorrect(Ref<PlayerInternals> internalsRef, floa
 			// 落下中のとき
 			if (internalsRef->fallSpeed > 0.0f)
 			{
+				// 移動
+				internalsRef->transformRef->Translate(displacement);
+				// トランスフォームを適用
+				internalsRef->boxColliderRef->ApplyTransform();
 				// 地面にいる状態にする
 				SetNextState(std::make_unique<PlayerStateOnGround>());
 				// 砂煙の再生
 				internalsRef->particleManagerRef->Play<LandingParticle>();
+				return;
 			}
 		}
 		// 移動

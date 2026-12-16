@@ -106,6 +106,7 @@ void Game::Initialize(const HWND& hWindow)
 		m_renderer.GetModelRenderer().Cast<Renderings::IModel3DRenderer>(),
 		m_renderer.GetImageRenderer().Cast<Renderings::IImageRenderer>(),
 		m_renderer.GetTextRenderer().Cast<Renderings::ITextRenderer>(),
+		m_renderer.GetTextMeshRenderer().Cast<Renderings::ITextMeshRenderer>(),
 		m_renderer.GetColliderRenderer().Cast<Renderings::IColliderRenderer>(),
 		Ref<Systems::IResources>{ m_resources },
 		Ref<Systems::IFlagManager>{ m_flagManager },
@@ -131,8 +132,8 @@ void Game::Initialize(const HWND& hWindow)
 	);
 
 	// 最初のシーンを設定
-	//m_sceneManager.SetFirstScene<SampleScene>();
-	m_sceneManager.SetFirstScene<TitleScene>();
+	m_sceneManager.SetFirstScene<SampleScene>();
+	//m_sceneManager.SetFirstScene<TitleScene>();
 }
 
 // 更新処理

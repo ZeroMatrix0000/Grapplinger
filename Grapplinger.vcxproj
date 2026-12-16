@@ -160,6 +160,9 @@
     <ClCompile Include="Scripts\Commons\Renderings\Particle\ParticleSample.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Shader\ConstantBuffer.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Model3D\InstancingEffectFactory.cpp" />
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\Font.cpp" />
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMesh.cpp" />
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Text\DecorationString.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Text\DecorationTextRenderer.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\DeviceResources2D.cpp" />
@@ -274,6 +277,10 @@
     <ClCompile Include="Scripts\Scenes\TitleScene\TitleScene.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\SelectMenu\SelectMenu.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeManager.cpp" />
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\Font.h" />
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\ITextMeshRenderer.h" />
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMesh.h" />
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Coin\Coin.h" />

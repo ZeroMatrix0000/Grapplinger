@@ -20,9 +20,11 @@ float4 main(PSInput input) : SV_Target
 {
 	float3 color = Texture.Sample(Sampler, input.TexCoord).rgb;
 	
-	float d = Median(color.r, color.g, color.b) - 0.5f;
+	float d = Median(color.r, color.g, color.b);
 	
-	float alpha = clamp(d / fwidth(d) + 0.5f, 0.0f, 1.0f);
+	float width = fwidth(d);
+	
+	float alpha = smoothstep(0.5f - width, 0.5f + width, d);
 	
 	return float4(1.0f, 1.0f, 1.0f, alpha);
 }

@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentsRegisterer.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/18
+ * Last Updated: 2026/12/15
  *
  * コンポーネント登録者
  */
@@ -21,6 +21,7 @@ namespace Renderings
 	class IModel3DRenderer;
 	class IImageRenderer;
 	class ITextRenderer;
+	class ITextMeshRenderer;
 	class IColliderRenderer;
 }
 namespace Systems
@@ -41,6 +42,7 @@ namespace ComponentsRegisterer
 		Ref<Renderings::IModel3DRenderer>  iModelRenderer,
 		Ref<Renderings::IImageRenderer>    iimageRenderer,
 		Ref<Renderings::ITextRenderer>     iTextRenderer,
+		Ref<Renderings::ITextMeshRenderer> iTextMeshRenderer,
 		Ref<Renderings::IColliderRenderer> iColliderRenderer,
 		Ref<Systems::IResources>           iResources,
 		Ref<Systems::IFlagManager>         iFlagManager,

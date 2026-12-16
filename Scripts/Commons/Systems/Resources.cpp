@@ -1,7 +1,7 @@
 /*
  * FileName:     Resources.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/15
  *
  * リソース管理
  */
@@ -19,12 +19,14 @@ Systems::Resources::Resources()
 	, m_meshes{}
 	, m_vertexShaders{}
 	, m_pixelShaders{}
+	, m_fonts{}
 	, m_nullModelSource{ Ref{ m_nullVertexShader }.Const(), Ref{ m_nullPixelShader }.Const() }
 	, m_nullImageSource{}
 	, m_nullJson{}
 	, m_nullMesh{}
 	, m_nullVertexShader{}
 	, m_nullPixelShader{}
+	, m_nullFont{}
 {
 }
 
@@ -46,29 +48,30 @@ void Systems::Resources::LoadModelSources(const std::wstring& directoryPath, Ref
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".cmo")
 		{
-			try
-			{
-				m_modelSources.emplace(entry.path().stem().string(), Renderings::Model3DSource::Create
-				(
-					Ref{ m_nullVertexShader }.Const(),
-					Ref{ m_nullPixelShader }.Const(),
-					entry.path().wstring(),
-					deviceRef,
-					fxRef
-				));
-			}
-			catch (std::exception e)
-			{
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"モデルの読み込みに失敗しました。 | path: %s",
-					entry.path().c_str()
-				));
-			}
+			continue;
+		}
+
+		try
+		{
+			m_modelSources.emplace(entry.path().stem().string(), Renderings::Model3DSource::Create
+			(
+				Ref{ m_nullVertexShader }.Const(),
+				Ref{ m_nullPixelShader }.Const(),
+				entry.path().wstring(),
+				deviceRef,
+				fxRef
+			));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"モデルの読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 }
@@ -91,22 +94,23 @@ void Systems::Resources::LoadImageSources(const std::wstring& directoryPath, Ref
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".dds")
 		{
-			try
-			{
-				m_imageSources.emplace(entry.path().stem().string(), Renderings::ImageSource::Create(entry.path().wstring(), deviceRef));
-			}
-			catch (std::exception e)
-			{
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"画像の読み込みに失敗しました。 | path: %s",
-					entry.path().c_str()
-				));
-			}
+			continue;
+		}
+
+		try
+		{
+			m_imageSources.emplace(entry.path().stem().string(), Renderings::ImageSource::Create(entry.path().wstring(), deviceRef));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"画像の読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 }
@@ -129,38 +133,39 @@ void Systems::Resources::LoadJsons(const std::wstring& directoryPath)
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".json")
 		{
-			std::ifstream fileStream{ entry.path() };
-			// 開けなかったら終了
-			if (!fileStream.is_open())
-			{
-				// エラーメッセージの追加
-				Systems::IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"JSONファイルを開くことが出来ませんでした。 | path: %s",
-					entry.path().c_str()
-				));
-				fileStream.close();
-				continue;
-			}
-
-			try
-			{
-				m_jsons.emplace(entry.path().stem().string(), nlohmann::ordered_json::parse(fileStream, nullptr, true, true));
-			}
-			catch (std::exception e)
-			{
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"JSONファイルのフォーマットが正しくありません。 | path: %s",
-					entry.path().c_str()
-				));
-			}
-			fileStream.close();
+			continue;
 		}
+
+		std::ifstream fileStream{ entry.path() };
+		// 開けなかったら終了
+		if (!fileStream.is_open())
+		{
+			// エラーメッセージの追加
+			Systems::IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"JSONファイルを開くことが出来ませんでした。 | path: %s",
+				entry.path().c_str()
+			));
+			fileStream.close();
+			continue;
+		}
+
+		try
+		{
+			m_jsons.emplace(entry.path().stem().string(), nlohmann::ordered_json::parse(fileStream, nullptr, true, true));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"JSONファイルのフォーマットが正しくありません。 | path: %s",
+				entry.path().c_str()
+			));
+		}
+		fileStream.close();
 	}
 }
 
@@ -200,24 +205,25 @@ void Systems::Resources::LoadMeshes(const std::wstring& directoryPath)
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".mesh")
 		{
-			std::string meshName = entry.path().stem().string();
-			m_meshes.emplace(meshName, Mesh{});
+			continue;
+		}
 
-			auto it = m_meshes.find(meshName);
+		std::string meshName = entry.path().stem().string();
+		m_meshes.emplace(meshName, Mesh{});
 
-			if (!it->second.Load(entry.path().string()))
-			{
-				m_meshes.erase(it);
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"メッシュの読み込みに失敗しました。 | path: %s",
-					entry.path().c_str()
-				));
-			}
+		auto it = m_meshes.find(meshName);
+
+		if (!it->second.Load(entry.path().string()))
+		{
+			m_meshes.erase(it);
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"メッシュの読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 }
@@ -240,22 +246,23 @@ void Systems::Resources::LoadVertexShaders(const std::wstring& directoryPath, Re
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".cso")
 		{
-			try
-			{
-				m_vertexShaders.emplace(entry.path().stem().string(), Renderings::VertexShader::Create(entry.path().wstring(), deviceRef));
-			}
-			catch (std::exception e)
-			{
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"ピクセルシェーダの読み込みに失敗しました。 | path: %s",
-					entry.path().c_str()
-				));
-			}
+			continue;
+		}
+
+		try
+		{
+			m_vertexShaders.emplace(entry.path().stem().string(), Renderings::VertexShader::Create(entry.path().wstring(), deviceRef));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"ピクセルシェーダの読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 }
@@ -278,22 +285,62 @@ void Systems::Resources::LoadPixelShaders(const std::wstring& directoryPath, Ref
 	// ディレクトリ内を全て検索
 	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
 	{
-		// ファイルなら
-		if (entry.is_regular_file())
+		if (entry.path().extension() != ".cso")
 		{
-			try
-			{
-				m_pixelShaders.emplace(entry.path().stem().string(), Renderings::PixelShader::Create(entry.path().wstring(), deviceRef));
-			}
-			catch (std::exception e)
-			{
-				// エラーメッセージを追加
-				IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
-				(
-					L"ピクセルシェーダの読み込みに失敗しました。 | path: %s",
-					entry.path().c_str()
-				));
-			}
+			continue;
+		}
+
+		try
+		{
+			m_pixelShaders.emplace(entry.path().stem().string(), Renderings::PixelShader::Create(entry.path().wstring(), deviceRef));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"ピクセルシェーダの読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
+		}
+	}
+}
+
+// フォントを読み込む
+void Systems::Resources::LoadFonts(const std::wstring& directoryPath, Ref<ID3D11Device5> deviceRef)
+{
+	// パスが存在しないなら
+	if (!std::filesystem::exists(directoryPath))
+	{
+		// エラーメッセージを追加
+		IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+		(
+			L"パスが間違っています。 | path: %s",
+			directoryPath.c_str()
+		));
+		return;
+	}
+
+	// ディレクトリ内を全て検索
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(directoryPath))
+	{
+		if (entry.path().extension() != ".json")
+		{
+			continue;
+		}
+
+		try
+		{
+			m_fonts.emplace(entry.path().stem().string(), Renderings::Font::Create(entry.path().wstring(), deviceRef));
+		}
+		catch (std::exception e)
+		{
+			// エラーメッセージを追加
+			IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+			(
+				L"フォントの読み込みに失敗しました。 | path: %s",
+				entry.path().c_str()
+			));
 		}
 	}
 }
@@ -332,6 +379,12 @@ Ref<const Renderings::VertexShader> Systems::Resources::GetVertexShader(const st
 Ref<const Renderings::PixelShader> Systems::Resources::GetPixelShader(const std::string& shaderName)
 {
 	return GetEditablePixelShader(shaderName).Const();
+}
+
+// フォントの取得
+Ref<const Renderings::Font> Systems::Resources::GetFont(const std::string& fontName)
+{
+	return GetEditableFont(fontName).Const();
 }
 
 // モデルの取得
@@ -437,6 +490,24 @@ Ref<Renderings::PixelShader> Systems::Resources::GetEditablePixelShader(const st
 			Utility::string2wstring(shaderName).c_str()
 		));
 		return Ref{ m_nullPixelShader };
+	}
+
+	return Ref{ it->second };
+}
+
+// フォントの取得
+Ref<Renderings::Font> Systems::Resources::GetEditableFont(const std::string& fontName)
+{
+	auto it = m_fonts.find(fontName);
+	if (it == m_fonts.end())
+	{
+		// エラーメッセージを追加
+		IErrorMessage::GetInstance()->AddMessage(Utility::FormatWString
+		(
+			L"ピクセルシェーダが見つかりません。 | name: %s",
+			Utility::string2wstring(fontName).c_str()
+		));
+		return Ref{ m_nullFont };
 	}
 
 	return Ref{ it->second };

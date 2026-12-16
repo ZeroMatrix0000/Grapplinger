@@ -1,7 +1,7 @@
 /*
  * FileName:     IsDerivedRegister.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/23
+ * Last Updated: 2026/12/15
  *
  * 継承関係の登録
  */
@@ -25,6 +25,7 @@ namespace Renderings
 	class Model3D;
 	class Image;
 	class Text;
+	class TextMesh;
 	class Particle;
 	class ParticleSample;
 	class ParticleManager;
@@ -53,6 +54,7 @@ IS_DERIVED_REGISTER(Colliders::MeshCollider, Component)
 IS_DERIVED_REGISTER(Renderings::Model3D, Component)
 IS_DERIVED_REGISTER(Renderings::Image, Component)
 IS_DERIVED_REGISTER(Renderings::Text, Component)
+IS_DERIVED_REGISTER(Renderings::TextMesh, Component)
 IS_DERIVED_REGISTER(Renderings::ParticleManager, Component)
 IS_DERIVED_REGISTER(Renderings::ICameraScreen, Component)
 IS_DERIVED_REGISTER(Renderings::CameraScreen<Camera::QuaternionCamera>, Component)

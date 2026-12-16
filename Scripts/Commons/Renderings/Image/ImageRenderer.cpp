@@ -1,7 +1,7 @@
 /*
  * FileName:     ImageRenderer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/20
+ * Last Updated: 2026/12/15
  *
  * 画像描画
  */
@@ -106,7 +106,7 @@ void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef)
 
 	// テクスチャの詳細
 	D3D11_TEXTURE2D_DESC textureDesc;
-	imageSource->GetResourceRef()->GetDesc(&textureDesc);
+	imageSource->GetTextureRef()->GetDesc(&textureDesc);
 
 	// テクスチャの中心
 	Math::Vector2 origin = Math::Vector2
@@ -210,7 +210,7 @@ void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef)
 	// 描画
 	m_spriteBatch->Draw
 	(
-		imageSource->GetTextureRef().Get(),
+		imageSource->GetShaderResourceViewRef().Get(),
 		RECT
 		{
 			Math::RoundInt(rect.position.x),
@@ -272,7 +272,7 @@ Math::Vector2 Renderings::ImageRenderer::GetImageSize(Ref<const Image> imageRef)
 
 	// テクスチャの詳細
 	D3D11_TEXTURE2D_DESC textureDesc;
-	imageSource->GetResourceRef()->GetDesc(&textureDesc);
+	imageSource->GetTextureRef()->GetDesc(&textureDesc);
 
 	return Math::Vector2
 	{

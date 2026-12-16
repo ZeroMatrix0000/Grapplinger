@@ -1,7 +1,7 @@
 /*
  * FileName:     IResources.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/23
+ * Last Updated: 2026/12/15
  *
  * リソースのインタフェース
  */
@@ -16,6 +16,7 @@ namespace Renderings
 	class ImageSource;
 	class VertexShader;
 	class PixelShader;
+	class Font;
 }
 
 namespace Systems
@@ -49,6 +50,8 @@ namespace Systems
 		virtual Ref<const Renderings::VertexShader>  GetVertexShader(const std::string& shaderName) = 0;
 		// ピクセルシェーダの取得
 		virtual Ref<const Renderings::PixelShader>   GetPixelShader(const std::string& shaderName) = 0;
+		// フォントの取得
+		virtual Ref<const Renderings::Font>          GetFont(const std::string& fontName) = 0;
 
 		// モデルの取得
 		virtual Ref<const Renderings::Model3DSource> GetNullModelSource() = 0;
@@ -61,7 +64,9 @@ namespace Systems
 		// 頂点シェーダの取得
 		virtual Ref<const Renderings::VertexShader>  GetNullVertexShader() = 0;
 		// ピクセルシェーダの取得
-		virtual Ref<const Renderings::PixelShader>   GetNullPixelShader()  = 0;
+		virtual Ref<const Renderings::PixelShader>   GetNullPixelShader() = 0;
+		// フォントの取得
+		virtual Ref<const Renderings::Font>          GetNullFont() = 0;
 
 	};
 }

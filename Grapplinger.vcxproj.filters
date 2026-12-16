@@ -157,6 +157,9 @@
     <Filter Include="Scripts\GameObjects\Objects\Shadow">
       <UniqueIdentifier>{b57df1e5-b07c-4824-9649-49a10ff2e94c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\Commons\Renderings\TextMesh">
+      <UniqueIdentifier>{2cf8d49c-af5e-41f0-b4c8-eb3de932d927}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts\Main\WinMain.cpp">
@@ -543,6 +546,15 @@
     </ClCompile>
     <ClCompile Include="Scripts\GameObjects\Particles\BrightParticle.cpp">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMesh.cpp">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\Font.cpp">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.cpp">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1062,6 +1074,18 @@
     </ClInclude>
     <ClInclude Include="Scripts\GameObjects\Particles\BrightParticle.h">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMesh.h">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\Font.h">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.h">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\ITextMeshRenderer.h">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

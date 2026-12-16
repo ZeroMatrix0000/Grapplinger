@@ -11,8 +11,8 @@
 
  // コンストラクタ
 Renderings::ImageSource::ImageSource()
-	: m_texture{}
-	, m_resource{}
+	: m_shaderResourceView{}
+	, m_texture{}
 {
 }
 
@@ -27,9 +27,9 @@ void Renderings::ImageSource::Initialize(const std::wstring& filePath, Ref<ID3D1
 		deviceRef.Get(),
 		filePath.c_str(),
 		texture.GetAddressOf(),
-		m_texture.ReleaseAndGetAddressOf()
+		m_shaderResourceView.ReleaseAndGetAddressOf()
 	));
-	Utility::ThrowIfFailed(texture.As(&m_resource));
+	Utility::ThrowIfFailed(texture.As(&m_texture));
 }
 
 // 生成

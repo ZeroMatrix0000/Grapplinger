@@ -1,7 +1,7 @@
 /*
  * FileName:     ResourcesInitializer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/03
+ * Last Updated: 2026/12/15
  *
  * リソース初期化
  */
@@ -103,6 +103,8 @@ void ResourcesInitializer::InitializeResources
 	resources->LoadVertexShaders(L"Resources\\Shaders\\VertexShaders", deviceRef);
 	// ピクセルシェーダの読み込み
 	resources->LoadPixelShaders(L"Resources\\Shaders\\PixelShaders", deviceRef);
+	// フォントの読み込み
+	resources->LoadFonts(L"Resources\\Fonts", deviceRef);
 
 	// シェーダを適用
 	resources->GetEditableModelSource("NewGrounds")->SetPixelShader(resources->GetPixelShader("PlayerShadowAndNormal"));

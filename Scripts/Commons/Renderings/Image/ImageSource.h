@@ -1,7 +1,7 @@
 /*
  * FileName:     ImageSource.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/15
  *
  * 画像ソース
  */
@@ -26,12 +26,12 @@ namespace Renderings
 		void Initialize(const std::wstring& filePath, Ref<ID3D11Device5> deviceRef);
 
 		// シェーダーリソースビューの参照を取得
-		Ref<ID3D11ShaderResourceView> GetTextureRef() const { return Ref{ *m_texture.Get() }; }
-		// リソースの参照を取得
-		Ref<ID3D11Texture2D> GetResourceRef() const { return Ref{ *m_resource.Get() }; }
+		Ref<ID3D11ShaderResourceView> GetShaderResourceViewRef() const { return Ref{ *m_shaderResourceView.Get() }; }
+		// テクスチャの参照を取得
+		Ref<ID3D11Texture2D> GetTextureRef() const { return Ref{ *m_texture.Get() }; }
 
 		// 初期化済みかどうかを取得
-		bool IsInitialized() const { return m_texture.Get() && m_resource.Get(); }
+		bool IsInitialized() const { return m_shaderResourceView.Get() && m_texture.Get(); }
 
 
 		/* 静的関数 */
@@ -46,9 +46,9 @@ namespace Renderings
 		/* メンバ変数 */
 
 		// シェーダーリソースビュー
-		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_texture;
-		// リソース
-		Microsoft::WRL::ComPtr<ID3D11Texture2D>          m_resource;
+		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_shaderResourceView;
+		// テクスチャ
+		Microsoft::WRL::ComPtr<ID3D11Texture2D>          m_texture;
 
 	};
 }

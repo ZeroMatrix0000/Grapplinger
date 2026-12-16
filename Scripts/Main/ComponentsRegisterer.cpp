@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentsRegisterer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/15
  *
  * コンポーネント登録者
  */
@@ -48,6 +48,7 @@
 #include "../Commons/Renderings/Image/IImageRenderer.h"
 #include "../Commons/Renderings/Text/Text.h"
 #include "../Commons/Renderings/Text/ITextRenderer.h"
+#include "../Commons/Renderings/TextMesh/TextMesh.h"
 #include "../Commons/Renderings/Particle/ParticleManager.h"
 #include "../Commons/Renderings/CameraScreen.h"
 #include "../Commons/Renderings/Canvas.h"
@@ -67,6 +68,7 @@ void ComponentsRegisterer::RegisterComponents
 	Ref<Renderings::IModel3DRenderer>  iModelRenderer,
 	Ref<Renderings::IImageRenderer>    iImageRenderer,
 	Ref<Renderings::ITextRenderer>     iTextRenderer,
+	Ref<Renderings::ITextMeshRenderer> iTextMeshRenderer,
 	Ref<Renderings::IColliderRenderer> iColliderRenderer,
 	Ref<Systems::IResources>           iResources,
 	Ref<Systems::IFlagManager>         iFlagManager,
@@ -102,6 +104,11 @@ void ComponentsRegisterer::RegisterComponents
 	componentManager->RegisterCreate<Renderings::Text>([iTextRenderer](const ComponentDesc& desc)
 		{
 			return std::make_unique<Renderings::Text>(desc, iTextRenderer);
+		});
+	// テキストメッシュ
+	componentManager->RegisterCreate<Renderings::TextMesh>([iTextMeshRenderer, iResources](const ComponentDesc& desc)
+		{
+			return std::make_unique<Renderings::TextMesh>(desc, iTextMeshRenderer, iResources);
 		});
 	// パーティクル管理
 	componentManager->RegisterCreate<Renderings::ParticleManager>([iResources](const ComponentDesc& desc)
@@ -172,6 +179,8 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(Renderings::Image, "Image");
 	// 文字
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(Renderings::Text, "Text");
+	// 文字
+	REGISTER_GAMEOBJECT_MANAGER_ONLY(Renderings::TextMesh, "TextMesh");
 	// 文字
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(Renderings::ParticleManager, "ParticleManager");
 	// カメラ画面

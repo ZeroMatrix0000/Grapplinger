@@ -1,7 +1,7 @@
 /*
  * FileName:     Renderer.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/19
+ * Last Updated: 2026/12/15
  *
  * 描画
  */
@@ -18,6 +18,7 @@ Renderings::Renderer::Renderer()
 	, m_modelRenderer{}
 	, m_imageRenderer{}
 	, m_textRenderer{}
+	, m_textMeshRenderer{}
 	, m_colliderRenderer{}
 	, m_renderMode{}
 {
@@ -50,91 +51,123 @@ void Renderings::Renderer::Render()
 	// テキストの参照リストをソート
 	m_textRenderer.SortTextRefs();
 	// テキストの参照リスト
-	const auto& pTexts = m_textRenderer.GetTextRefs();
+	const auto& textRefs = m_textRenderer.GetTextRefs();
 
 	// 画像イテレータ
 	auto itImage = imageRefs.begin();
 	// テキストイテレータ
-	auto itText = pTexts.begin();
+	auto itText = textRefs.begin();
 
 	// テキストを描画したか
 	bool wasDrawText = false;
 
-	// 描画開始
+	// 画像を描画
 	m_imageRenderer.Begin();
-	m_textRenderer.Begin();
-
-	// どちらも描画し切るまで
-	while (itImage != imageRefs.end() || itText != pTexts.end())
+	while (itImage != imageRefs.end())
 	{
-		// 画像を描画し終わったなら
-		if (itImage == imageRefs.end())
+		// レイヤーが 0 以上になったら中断
+		if ((*itImage)->GetOrderInLayer() >= 0)
 		{
-			wasDrawText = true;
-			m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
-			itText++;
-			continue;
-		}
-		// テキストを描画し終わったなら
-		if (itText == pTexts.end())
-		{
-			// 一度テキストを描画したならリセット
-			if (wasDrawText)
-			{
-				wasDrawText = false;
-				m_imageRenderer.End();
-				m_textRenderer.End();
-				m_imageRenderer.Begin();
-				m_textRenderer.Begin();
-			}
-
-			m_imageRenderer.Draw(*itImage);
-			itImage++;
-			continue;
+			break;
 		}
 
-		// 画像の描画
-		if ((*itImage)->GetOrderInLayer() <= (*itText)->GetOrderInLayer())
-		{
-			// レイヤーが 0 以上になったら中断
-			if ((*itImage)->GetOrderInLayer() >= 0)
-			{
-				break;
-			}
-
-			// 一度テキストを描画したならリセット
-			if (wasDrawText)
-			{
-				wasDrawText = false;
-				m_imageRenderer.End();
-				m_textRenderer.End();
-				m_imageRenderer.Begin();
-				m_textRenderer.Begin();
-			}
-
-			m_imageRenderer.Draw(*itImage);
-			itImage++;
-			continue;
-		}
-		// テキストの描画
-		else
-		{
-			// レイヤーが 0 以上になったら中断
-			if ((*itText)->GetOrderInLayer() >= 0)
-			{
-				break;
-			}
-
-			wasDrawText = true;
-			m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
-			itText++;
-			continue;
-		}
+		m_imageRenderer.Draw(*itImage);
+		itImage++;
 	}
-
-	// 描画終了
 	m_imageRenderer.End();
+	// テキストを描画
+	m_textRenderer.Begin();
+	while (itText != textRefs.end())
+	{
+		// レイヤーが 0 以上になったら中断
+		if ((*itText)->GetOrderInLayer() >= 0)
+		{
+			break;
+		}
+
+		m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+		itText++;
+	}
 	m_textRenderer.End();
+
+	if constexpr (false)
+	{
+		// 描画開始
+		m_imageRenderer.Begin();
+		m_textRenderer.Begin();
+
+		// どちらも描画し切るまで
+		while (itImage != imageRefs.end() || itText != textRefs.end())
+		{
+			// 画像を描画し終わったなら
+			if (itImage == imageRefs.end())
+			{
+				wasDrawText = true;
+				m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+				itText++;
+				continue;
+			}
+			// テキストを描画し終わったなら
+			if (itText == textRefs.end())
+			{
+				// 一度テキストを描画したならリセット
+				if (wasDrawText)
+				{
+					wasDrawText = false;
+					m_imageRenderer.End();
+					m_textRenderer.End();
+					m_imageRenderer.Begin();
+					m_textRenderer.Begin();
+				}
+
+				m_imageRenderer.Draw(*itImage);
+				itImage++;
+				continue;
+			}
+
+			// 画像の描画
+			if ((*itImage)->GetOrderInLayer() <= (*itText)->GetOrderInLayer())
+			{
+				// レイヤーが 0 以上になったら中断
+				if ((*itImage)->GetOrderInLayer() >= 0)
+				{
+					break;
+				}
+
+				// 一度テキストを描画したならリセット
+				if (wasDrawText)
+				{
+					wasDrawText = false;
+					m_imageRenderer.End();
+					m_textRenderer.End();
+					m_imageRenderer.Begin();
+					m_textRenderer.Begin();
+				}
+
+				m_imageRenderer.Draw(*itImage);
+				itImage++;
+				continue;
+			}
+			// テキストの描画
+			else
+			{
+				// レイヤーが 0 以上になったら中断
+				if ((*itText)->GetOrderInLayer() >= 0)
+				{
+					break;
+				}
+
+				wasDrawText = true;
+				m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+				itText++;
+				continue;
+			}
+		}
+
+		// 描画終了
+		m_imageRenderer.End();
+		m_textRenderer.End();
+	}
 
 	// モデルの描画
 	if (m_renderMode != RenderMode::Collider)
@@ -147,69 +180,89 @@ void Renderings::Renderer::Render()
 		m_colliderRenderer.Render();
 	}
 
-	// 描画開始
+	// 画像を描画
 	m_imageRenderer.Begin();
-	m_textRenderer.Begin();
-
-	// どちらも描画し切るまで
-	while (itImage != imageRefs.end() || itText != pTexts.end())
+	while (itImage != imageRefs.end())
 	{
-		// 画像を描画し終わったなら
-		if (itImage == imageRefs.end())
-		{
-			wasDrawText = true;
-			m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
-			itText++;
-			continue;
-		}
-		// テキストを描画し終わったなら
-		if (itText == pTexts.end())
-		{
-			// 一度テキストを描画したならリセット
-			if (wasDrawText)
-			{
-				wasDrawText = false;
-				m_imageRenderer.End();
-				m_textRenderer.End();
-				m_imageRenderer.Begin();
-				m_textRenderer.Begin();
-			}
-
-			m_imageRenderer.Draw(*itImage);
-			itImage++;
-			continue;
-		}
-
-		// 画像の描画
-		if ((*itImage)->GetOrderInLayer() <= (*itText)->GetOrderInLayer())
-		{
-			// 一度テキストを描画したならリセット
-			if (wasDrawText)
-			{
-				wasDrawText = false;
-				m_imageRenderer.End();
-				m_textRenderer.End();
-				m_imageRenderer.Begin();
-				m_textRenderer.Begin();
-			}
-
-			m_imageRenderer.Draw(*itImage);
-			itImage++;
-			continue;
-		}
-		// テキストの描画
-		else
-		{
-			wasDrawText = true;
-			m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
-			itText++;
-			continue;
-		}
+		m_imageRenderer.Draw(*itImage);
+		itImage++;
 	}
-
-	// 描画終了
 	m_imageRenderer.End();
+	// テキストを描画
+	m_textRenderer.Begin();
+	while (itText != textRefs.end())
+	{
+		m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+		itText++;
+	}
 	m_textRenderer.End();
+
+	if constexpr (false)
+	{
+		// 描画開始
+		m_imageRenderer.Begin();
+		m_textRenderer.Begin();
+
+		// どちらも描画し切るまで
+		while (itImage != imageRefs.end() || itText != textRefs.end())
+		{
+			// 画像を描画し終わったなら
+			if (itImage == imageRefs.end())
+			{
+				wasDrawText = true;
+				m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+				itText++;
+				continue;
+			}
+			// テキストを描画し終わったなら
+			if (itText == textRefs.end())
+			{
+				// 一度テキストを描画したならリセット
+				if (wasDrawText)
+				{
+					wasDrawText = false;
+					m_imageRenderer.End();
+					m_textRenderer.End();
+					m_imageRenderer.Begin();
+					m_textRenderer.Begin();
+				}
+
+				m_imageRenderer.Draw(*itImage);
+				itImage++;
+				continue;
+			}
+
+			// 画像の描画
+			if ((*itImage)->GetOrderInLayer() <= (*itText)->GetOrderInLayer())
+			{
+				// 一度テキストを描画したならリセット
+				if (wasDrawText)
+				{
+					wasDrawText = false;
+					m_imageRenderer.End();
+					m_textRenderer.End();
+					m_imageRenderer.Begin();
+					m_textRenderer.Begin();
+				}
+
+				m_imageRenderer.Draw(*itImage);
+				itImage++;
+				continue;
+			}
+			// テキストの描画
+			else
+			{
+				wasDrawText = true;
+				m_textRenderer.Draw(*itText, m_renderMode != RenderMode::Model);
+				itText++;
+				continue;
+			}
+		}
+
+		// 描画終了
+		m_imageRenderer.End();
+		m_textRenderer.End();
+	}
 }
 
 // 描画モードを返る
