@@ -1,7 +1,7 @@
 /*
  * FileName:     Renderer.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * 描画
  */
@@ -56,7 +56,7 @@ namespace Renderings
 			Ref<const DirectX::CommonStates> commonStatesRef
 		);
 		// 描画処理
-		void Render();
+		void Render(Ref<ID3D11DeviceContext4> contextRef, Ref<const DirectX::CommonStates> commonStatesRef);
 
 		// 描画モードを変更
 		void ChangeRenderMode();
@@ -93,6 +93,9 @@ namespace Renderings
 
 		// 描画モード
 		RenderMode m_renderMode;
+
+		// スプライトバッチ
+		std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
 
 	};
 }

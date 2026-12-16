@@ -1,7 +1,7 @@
 /*
  * FileName:     Font.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * テキストメッシュ
  */
@@ -42,6 +42,22 @@ namespace Renderings
 		// 初期化済みかどうかを取得
 		bool IsInitialized() const { return m_shaderResourceView.Get() && m_texture.Get(); }
 
+		// デフォルトフォントサイズを取得
+		float GetDefaultFontSize() const { return m_defaultFontSize; }
+		// 1em の単位を取得
+		int GetUnitsPerEm() const { return m_unitsPerEm; }
+		// 上位置を取得
+		int GetAscent() const { return m_ascent; }
+		// 下位置を取得
+		int GetDescent() const { return m_descent; }
+		// グリフのポインタを取得
+		const Glyph* GetPGlyph(int codePoint) const;
+
+		// シェーダーリソースビューの参照を取得
+		Ref<ID3D11ShaderResourceView> GetShaderResourceViewRef() const { return Ref{ *m_shaderResourceView.Get() }; }
+		// テクスチャの参照を取得
+		Ref<ID3D11Texture2D> GetTextureRef() const { return Ref{ *m_texture.Get() }; }
+
 
 		/* 静的関数 */
 
@@ -58,6 +74,10 @@ namespace Renderings
 		float m_defaultFontSize;
 		// 1em の単位
 		int m_unitsPerEm;
+		// 上位置
+		int m_ascent;
+		// 下位置
+		int m_descent;
 		// グリフ情報
 		std::unordered_map<int, Glyph> m_glyphs;
 

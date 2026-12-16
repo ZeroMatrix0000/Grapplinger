@@ -1,7 +1,7 @@
 /*
  * FileName:     Font.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * テキストメッシュ
  */
@@ -13,6 +13,8 @@
 Renderings::Font::Font()
 	: m_defaultFontSize{}
 	, m_unitsPerEm{}
+	, m_ascent{}
+	, m_descent{}
 	, m_shaderResourceView{}
 	, m_texture{}
 	, m_glyphs{}
@@ -30,10 +32,16 @@ void Renderings::Font::Initialize(const std::wstring& filePath, Ref<ID3D11Device
 	// テクスチャ
 	Microsoft::WRL::ComPtr<ID3D11Resource> texture;
 	// テクスチャを生成
-	Utility::ThrowIfFailed(DirectX::CreateWICTextureFromFile
+	Utility::ThrowIfFailed(DirectX::CreateWICTextureFromFileEx
 	(
 		deviceRef.Get(),
 		textureFilePath.c_str(),
+		0,
+		D3D11_USAGE_DEFAULT,
+		D3D11_BIND_SHADER_RESOURCE,
+		0,
+		0,
+		DirectX::WIC_LOADER_IGNORE_SRGB,
 		texture.GetAddressOf(),
 		m_shaderResourceView.ReleaseAndGetAddressOf()
 	));
@@ -45,6 +53,10 @@ void Renderings::Font::Initialize(const std::wstring& filePath, Ref<ID3D11Device
 	m_defaultFontSize = json.at("FontSize").get<float>();
 	// 1em の単位
 	m_unitsPerEm = json.at("UnitsPerEm").get<int>();
+	// 上位置
+	m_ascent = json.at("Ascent").get<int>();
+	// 下位置
+	m_descent = json.at("Descent").get<int>();
 	// グリフ
 	for (const auto& glyphJson : json.at("Glyphs"))
 	{
@@ -69,10 +81,22 @@ void Renderings::Font::Initialize(const std::wstring& filePath, Ref<ID3D11Device
 	fileStream.close();
 }
 
+// グリフのポインタを取得
+const Renderings::Font::Glyph* Renderings::Font::GetPGlyph(int codePoint) const
+{
+	auto it = m_glyphs.find(codePoint);
+	if (it == m_glyphs.end())
+	{
+		return nullptr;
+	}
+
+	return &it->second;
+}
+
 // 生成
 Renderings::Font Renderings::Font::Create(const std::wstring& filePath, Ref<ID3D11Device5> deviceRef)
 {
 	Font font{};
 	font.Initialize(filePath, deviceRef);
-	return Font();
+	return font;
 }

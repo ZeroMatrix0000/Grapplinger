@@ -162,26 +162,29 @@
 				"Canvas": "Canvas"
 			},
 			"Text": {
-				"Str": "あいうえお",
+				"IsDecoration": true,
+				//"Str": "この<ruby=ぶんしょう>文章</ruby>は、\n<color=#FFFF88>テスト<ruby=よう>用</ruby></color>の<ruby=ぶんしょう>文章</ruby>です。",
 				"FontName": "GenEi M Gothic v2",
-				"FontSize": 256.0,
+				"FontSize": 64.0,
 				"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
 				"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_CENTER",
-				"OutlineWidth": 10.0,
+				"LineSpace": 1.5,
+				"OutlineWidth": 5.0,
 				"OutlineColor": {
-					"R": 1.0,
-					"G": 0.0,
+					"R": 0.0,
+					"G": 0.2,
 					"B": 0.5,
 					"A": 1.0
 				},
 				"Canvas": "Canvas"
 			},
 			"TextMesh": {
-				"Str": "あいうえお",
+				"Str": "この文章は、\nテスト用の文章です。",
 				"FontName": "GenEiMGothic2-Medium",
-				"FontSize": 256.0,
+				"FontSize": 64.0,
 				"TextAlignment": "Center",
-				"ParagraphAlignment": "Middle"
+				"ParagraphAlignment": "Middle",
+				"Canvas": "Canvas"
 			}
 		}
 	},

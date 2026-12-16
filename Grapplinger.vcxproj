@@ -163,6 +163,7 @@
     <ClCompile Include="Scripts\Commons\Renderings\TextMesh\Font.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMesh.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.cpp" />
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TextMeshRendererHelper.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Text\DecorationString.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\Text\DecorationTextRenderer.cpp" />
     <ClCompile Include="Scripts\Commons\Renderings\DeviceResources2D.cpp" />
@@ -281,6 +282,7 @@
     <ClInclude Include="Scripts\Commons\Renderings\TextMesh\ITextMeshRenderer.h" />
     <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMesh.h" />
     <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMeshRenderer.h" />
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TextMeshRendererHelper.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPoint.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\CheckPoint\CheckPointManager.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Coin\Coin.h" />
@@ -519,7 +521,7 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>
-    <FxCompile Include="Shaders\PixelShaders\FontTest.hlsl">
+    <FxCompile Include="Shaders\PixelShaders\TextMesh.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ObjectFileOutput Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(cso)PixelShaders/%(Filename).cso</ObjectFileOutput>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>

@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * テキストメッシュ
  */
@@ -26,6 +26,8 @@ Renderings::TextMesh::TextMesh(const ComponentDesc& desc, Ref<ITextMeshRenderer>
 	, m_textAlignment{}
 	, m_paragraphAlignment{}
 	, m_orderInLayer{}
+	, m_transformRef{ GetOwner()->GetNullComponent<RectTransform>().Const() }
+	, m_canvasRef{ GetOwner()->GetNullComponent<Canvas>().Const() }
 	, m_iTextMeshRenderer{ iTextMeshRenderer }
 	, m_iResources{ iResources }
 {
@@ -53,6 +55,7 @@ void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json,
 	serializer.AddParameter(Ref{ m_textAlignment }, "TextAlignment");
 	serializer.AddParameter(Ref{ m_paragraphAlignment }, "ParagraphAlignment");
 	serializer.AddParameter(Ref{ m_orderInLayer }, "OrderInLayer");
+	serializer.AddParameter(m_canvasRef.Nest(), "Canvas");
 	serializer.Load(json);
 
 	if (!fontName.empty())
@@ -64,4 +67,5 @@ void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json,
 // 初期化処理
 void Renderings::TextMesh::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 {
+	m_transformRef = GetConstOwner()->GetConstComponent<RectTransform>();
 }

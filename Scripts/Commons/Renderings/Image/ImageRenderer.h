@@ -1,7 +1,7 @@
 /*
  * FileName:     ImageRenderer.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/16
  *
  * 画像描画
  */
@@ -31,20 +31,8 @@ namespace Renderings
 		// コンストラクタ
 		ImageRenderer();
 
-		// 初期化処理
-		void Initialize
-		(
-			Ref<ID3D11Device5> deviceRef,
-			Ref<ID3D11DeviceContext4> contextRef,
-			Ref<const DirectX::CommonStates> commonStatesRef
-		);
-
-		// 描画開始
-		void Begin();
 		// 描画処理
-		void Draw(Ref<const Image> imageRef);
-		// 描画終了
-		void End();
+		void Draw(Ref<const Image> imageRef, Ref<ID3D11DeviceContext4> contextRef, Ref<DirectX::SpriteBatch> spriteBatchRef);
 
 		// 画像の参照を追加
 		void AddImageRef(Ref<const Image> imageRef) override;
@@ -67,21 +55,23 @@ namespace Renderings
 	private:
 
 
-		/* メンバ変数 */
+		/* メンバ関数 */
 
-		// スプライトバッチ
-		std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
+		// 長方形をキャンバス情報とピボットとアンカーに沿って移動
+		Math::Rect AdjustRect
+		(
+			const Math::Vector2& canvasSize,
+			float canvasRatio,
+			const Math::Rect& rect,
+			Utility::AlignmentPoint pivot,
+			Utility::AlignmentPoint anchor
+		);
+
+
+		/* メンバ変数 */
 
 		// 画像の参照リスト
 		std::vector<Ref<const Image>> m_imageRefs;
-
-		// デバイス
-		ID3D11Device5* m_pDevice;
-		// デバイスコンテキスト
-		ID3D11DeviceContext4* m_pContext;
-
-		// コモンステート
-		const DirectX::CommonStates* m_pCommonStates;
 
 		// ピクセルシェーダのポインタ
 		const PixelShader* m_pPixelShader;

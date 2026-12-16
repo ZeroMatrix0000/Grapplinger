@@ -159,7 +159,7 @@ void Renderings::TextRenderer::Draw(Ref<const Text> textRef, bool isDebug)
 
 	// テキストが映るキャンバス
 	Ref<const Canvas> canvasRef = textRef->GetCanvasRef();
-	if (canvasRef == textRef->GetConstOwner()->GetNullComponent<Canvas>().Const())
+	if (canvasRef == owner->GetNullComponent<Canvas>().Const())
 	{
 		return;
 	}

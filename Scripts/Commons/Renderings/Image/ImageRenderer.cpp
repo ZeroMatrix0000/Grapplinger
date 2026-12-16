@@ -1,7 +1,7 @@
 /*
  * FileName:     ImageRenderer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * 画像描画
  */
@@ -21,42 +21,13 @@
 // コンストラクタ
 Renderings::ImageRenderer::ImageRenderer()
 	: IImageRenderer{}
-	, m_spriteBatch{}
 	, m_imageRefs{}
-	, m_pDevice{}
-	, m_pContext{}
-	, m_pCommonStates{}
 	, m_pPixelShader{}
 {
 }
 
-// 初期化処理
-void Renderings::ImageRenderer::Initialize
-(
-	Ref<ID3D11Device5> deviceRef,
-	Ref<ID3D11DeviceContext4> contextRef,
-	Ref<const DirectX::CommonStates> commonStatesRef
-)
-{
-	m_pDevice = deviceRef.Get();
-	m_pContext = contextRef.Get();
-	m_pCommonStates = commonStatesRef.Get();
-	m_spriteBatch = std::make_unique<DirectX::SpriteBatch>(m_pContext);
-}
-
-// 描画開始
-void Renderings::ImageRenderer::Begin()
-{
-	// 描画開始
-	m_spriteBatch->Begin
-	(
-		DirectX::SpriteSortMode_Immediate,
-		m_pCommonStates->NonPremultiplied()
-	);
-}
-
 // 描画処理
-void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef)
+void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef, Ref<ID3D11DeviceContext4> contextRef, Ref<DirectX::SpriteBatch> spriteBatchRef)
 {
 	// 所有者
 	Ref owner = imageRef->GetConstOwner();
@@ -108,93 +79,63 @@ void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef)
 	D3D11_TEXTURE2D_DESC textureDesc;
 	imageSource->GetTextureRef()->GetDesc(&textureDesc);
 
-	// テクスチャの中心
-	Math::Vector2 origin = Math::Vector2
-	{
-		static_cast<float>(textureDesc.Width),
-		static_cast<float>(textureDesc.Height)
-	};
+	// キャンバスの表示倍率
+	float canvasRatio = canvasRef->GetRatio();
 
-	// ピボットにあわせて画像の中心を移動
+	// 長方形をキャンバス情報とピボットとアンカーに沿って移動
+	Math::Rect rect = AdjustRect
+	(
+		canvasRef->GetSize(),
+		canvasRatio,
+		transformRef->GetRect(),
+		transformRef->GetPivot(),
+		transformRef->GetAnchor()
+	);
+
+	// 角度
+	float angleRad = Math::Deg2Rad(transformRef->GetAngle());
+
+	// 原点
+	Math::Vector2 origin = rect.position;
+	// 移動量
+	Math::Vector2 displacement = Math::Vector2::Zero;
 	switch (transformRef->GetPivot())
 	{
 	case Utility::AlignmentPoint::TopLeft:
-		origin.x = 0.0f;
-		origin.y = 0.0f;
+		displacement.x -= rect.size.x / 2.0f;
+		displacement.y -= rect.size.y / 2.0f;
 		break;
 	case Utility::AlignmentPoint::TopCenter:
-		origin.x /= 2.0f;
-		origin.y = 0.0f;
+		displacement.y -= rect.size.y / 2.0f;
 		break;
 	case Utility::AlignmentPoint::TopRight:
-		origin.y = 0.0f;
+		displacement.x += rect.size.x / 2.0f;
+		displacement.y -= rect.size.y / 2.0f;
 		break;
 	case Utility::AlignmentPoint::MiddleLeft:
-		origin.x = 0.0f;
-		origin.y /= 2.0f;
+		displacement.x -= rect.size.x / 2.0f;
 		break;
 	case Utility::AlignmentPoint::MiddleCenter:
-		origin.x /= 2.0f;
-		origin.y /= 2.0f;
 		break;
 	case Utility::AlignmentPoint::MiddleRight:
-		origin.y /= 2.0f;
+		displacement.x += rect.size.x / 2.0f;
 		break;
 	case Utility::AlignmentPoint::BottomLeft:
-		origin.x = 0.0f;
+		displacement.x -= rect.size.x / 2.0f;
+		displacement.y += rect.size.y / 2.0f;
 		break;
 	case Utility::AlignmentPoint::BottomCenter:
-		origin.x /= 2.0f;
-		break;
-	default:
-		break;
-	}
-
-	// 長方形
-	Math::Rect rect = transformRef->GetRect();
-	// キャンバスサイズ
-	Math::Vector2 canvasSize = canvasRef->GetSize();
-
-	// アンカーに合わせて画像を移動
-	switch (transformRef->GetAnchor())
-	{
-	case Utility::AlignmentPoint::TopCenter:
-		rect.position.x += canvasSize.x / 2.0f;
-		break;
-	case Utility::AlignmentPoint::TopRight:
-		rect.position.x += canvasSize.x;
-		break;
-	case Utility::AlignmentPoint::MiddleLeft:
-		rect.position.y += canvasSize.y / 2.0f;
-		break;
-	case Utility::AlignmentPoint::MiddleCenter:
-		rect.position.x += canvasSize.x / 2.0f;
-		rect.position.y += canvasSize.y / 2.0f;
-		break;
-	case Utility::AlignmentPoint::MiddleRight:
-		rect.position.x += canvasSize.x;
-		rect.position.y += canvasSize.y / 2.0f;
-		break;
-	case Utility::AlignmentPoint::BottomLeft:
-		rect.position.y += canvasSize.y;
-		break;
-	case Utility::AlignmentPoint::BottomCenter:
-		rect.position.x += canvasSize.x / 2.0f;
-		rect.position.y += canvasSize.y;
+		displacement.y += rect.size.y / 2.0f;
 		break;
 	case Utility::AlignmentPoint::BottomRight:
-		rect.position.x += canvasSize.x;
-		rect.position.y += canvasSize.y;
+		displacement.x += rect.size.x / 2.0f;
+		displacement.y += rect.size.y / 2.0f;
 		break;
 	default:
 		break;
 	}
-
-	// キャンバスの表示倍率
-	float canvasRatio = canvasRef->GetRatio();
-	// 表示倍率を適用
-	rect.position *= canvasRatio;
-	rect.size *= canvasRatio;
+	origin += displacement;
+	origin -= displacement.x * Math::Vector2{ Math::Cos(angleRad), Math::Sin(angleRad) } + displacement.y * Math::Vector2{ -Math::Sin(angleRad), Math::Cos(angleRad) };
 
 	// ピクセルシェーダ
 	Ref<const Renderings::PixelShader> pixelShader = imageRef->GetPixelShader();
@@ -202,40 +143,33 @@ void Renderings::ImageRenderer::Draw(Ref<const Image> imageRef)
 	if (pixelShader->IsInitialized())
 	{
 		// ピクセルシェーダを設定
-		m_pContext->PSSetShader(pixelShader->GetD3DShaderRef().Get(), nullptr, 0);
+		contextRef->PSSetShader(pixelShader->GetD3DShaderRef().Get(), nullptr, 0);
 		// 定数バッファを設定
-		pixelShader->SetConstantBuffer(0, Ref{ *m_pContext });
+		pixelShader->SetConstantBuffer(0, contextRef);
 	}
 
-	// 描画
-	m_spriteBatch->Draw
+	// テクスチャ情報
+	D3D11_TEXTURE2D_DESC desc{};
+	imageSource->GetTextureRef()->GetDesc(&desc);
+	// テクスチャサイズ
+	Math::Vector2 size{ static_cast<float>(desc.Width), static_cast<float>(desc.Height) };
+
+	spriteBatchRef->Draw
 	(
 		imageSource->GetShaderResourceViewRef().Get(),
-		RECT
-		{
-			Math::RoundInt(rect.position.x),
-			Math::RoundInt(rect.position.y),
-			Math::RoundInt(rect.position.x + rect.size.x),
-			Math::RoundInt(rect.position.y + rect.size.y),
-		},
+		origin,
 		nullptr,
 		imageRef->GetColor(),
-		Math::Deg2Rad(transformRef->GetAngle()),
-		origin
-		);
+		angleRad,
+		size / 2.0f,
+		rect.size / size
+	);
 
 	if (pixelShader->IsInitialized())
 	{
 		// ピクセルシェーダをデフォルトに戻す
-		m_pContext->PSSetShader(m_pPixelShader->GetD3DShaderRef().Get(), nullptr, 0);
+		contextRef->PSSetShader(m_pPixelShader->GetD3DShaderRef().Get(), nullptr, 0);
 	}
-}
-
-// 描画終了
-void Renderings::ImageRenderer::End()
-{
-	// 描画終了
-	m_spriteBatch->End();
 }
 
 // 画像のポインタを追加
@@ -286,4 +220,87 @@ void Renderings::ImageRenderer::SortImageRefs()
 {
 	// レイヤー順にソート
 	std::ranges::sort(m_imageRefs, [](Ref<const Image> ref1, Ref<const Image> ref2) {return ref1->GetOrderInLayer() < ref2->GetOrderInLayer(); });
+}
+
+// 長方形をキャンバス情報とピボットとアンカーに沿って移動
+Math::Rect Renderings::ImageRenderer::AdjustRect(const Math::Vector2& canvasSize, float canvasRatio, const Math::Rect& rect, Utility::AlignmentPoint pivot, Utility::AlignmentPoint anchor)
+{
+	Math::Rect newRect = rect;
+
+	// ピボットに合わせて長方形を移動
+	switch (pivot)
+	{
+	case Utility::AlignmentPoint::TopLeft:
+		newRect.position.x += newRect.size.x / 2.0f;
+		newRect.position.y += newRect.size.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::TopCenter:
+		newRect.position.y += newRect.size.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::TopRight:
+		newRect.position.x -= newRect.size.x / 2.0f;
+		newRect.position.y += newRect.size.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::MiddleLeft:
+		newRect.position.x += newRect.size.x / 2.0f;
+		break;
+	case Utility::AlignmentPoint::MiddleCenter:
+		break;
+	case Utility::AlignmentPoint::MiddleRight:
+		newRect.position.x -= newRect.size.x / 2.0f;
+		break;
+	case Utility::AlignmentPoint::BottomLeft:
+		newRect.position.x += newRect.size.x / 2.0f;
+		newRect.position.y -= newRect.size.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::BottomCenter:
+		newRect.position.y -= newRect.size.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::BottomRight:
+		newRect.position.x -= newRect.size.x / 2.0f;
+		newRect.position.y -= newRect.size.y / 2.0f;
+		break;
+	default:
+		break;
+	}
+	// アンカーに合わせて長方形を移動
+	switch (anchor)
+	{
+	case Utility::AlignmentPoint::TopCenter:
+		newRect.position.x += canvasSize.x / 2.0f;
+		break;
+	case Utility::AlignmentPoint::TopRight:
+		newRect.position.x += canvasSize.x;
+		break;
+	case Utility::AlignmentPoint::MiddleLeft:
+		newRect.position.y += canvasSize.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::MiddleCenter:
+		newRect.position.x += canvasSize.x / 2.0f;
+		newRect.position.y += canvasSize.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::MiddleRight:
+		newRect.position.x += canvasSize.x;
+		newRect.position.y += canvasSize.y / 2.0f;
+		break;
+	case Utility::AlignmentPoint::BottomLeft:
+		newRect.position.y += canvasSize.y;
+		break;
+	case Utility::AlignmentPoint::BottomCenter:
+		newRect.position.x += canvasSize.x / 2.0f;
+		newRect.position.y += canvasSize.y;
+		break;
+	case Utility::AlignmentPoint::BottomRight:
+		newRect.position.x += canvasSize.x;
+		newRect.position.y += canvasSize.y;
+		break;
+	default:
+		break;
+	}
+
+	// 表示倍率を適用
+	newRect.position *= canvasRatio;
+	newRect.size *= canvasRatio;
+
+	return newRect;
 }

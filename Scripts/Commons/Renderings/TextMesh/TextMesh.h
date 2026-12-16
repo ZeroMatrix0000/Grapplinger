@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/16
  *
  * テキストメッシュ
  */
@@ -10,6 +10,10 @@
 
 #include "Scripts/Commons/Components/Component.h"
 
+namespace Components
+{
+	class RectTransform;
+}
 namespace Systems
 {
 	class IResources;
@@ -17,6 +21,7 @@ namespace Systems
 
 namespace Renderings
 {
+	class Canvas;
 	class Font;
 	class ITextMeshRenderer;
 
@@ -58,8 +63,28 @@ namespace Renderings
 		// 初期化処理
 		void Initalize(Ref<IGameObjectFinder> iGameObjectFinder) override;
 
+		// 文字列を取得
+		const std::wstring& GetStr() const { return m_str; }
+
+		// フォントを取得
+		Ref<const Font> GetFont() const { return m_font; }
+		// フォントサイズを取得
+		float GetFontSize() const { return m_fontSize; }
+		// 色を取得
+		Math::Color GetFontColor() const { return m_fontColor; }
+
+		// テキスト配置を取得
+		TextAlignment GetTextAlignment() const { return m_textAlignment; }
+		// 段落配置を取得
+		ParagraphAlignment GetParagraphAlignment() const { return m_paragraphAlignment; }
+
 		// レイヤー順を取得
 		int GetOrderInLayer() const { return m_orderInLayer; }
+
+		// トランスフォームの参照を取得
+		Ref<const RectTransform> GetTransformRef() const { return m_transformRef; }
+		// キャンバスの参照を取得
+		Ref<const Canvas> GetCanvasRef() const { return m_canvasRef; }
 
 
 	private:
@@ -84,6 +109,11 @@ namespace Renderings
 
 		// レイヤー順
 		int m_orderInLayer;
+
+		// トランスフォームの参照
+		Ref<const RectTransform> m_transformRef;
+		// キャンバスの参照
+		Ref<const Canvas> m_canvasRef;
 
 		// テキスト描画インタフェースの参照
 		Ref<ITextMeshRenderer> m_iTextMeshRenderer;

@@ -1,7 +1,7 @@
 /*
  * FileName:     Game.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/18
+ * Last Updated: 2026/12/16
  *
  * ゲーム
  */
@@ -85,6 +85,8 @@ void Game::Initialize(const HWND& hWindow)
 	m_renderer.GetModelRenderer()->SetPixelShader(m_resources.GetPixelShader("InstancingTest"));
 	m_renderer.GetImageRenderer()->SetPixelShader(m_resources.GetPixelShader("UnlitBasic"));
 	m_renderer.GetTextRenderer()->CreateFontCollection(L"Resources\\Fonts");
+	m_renderer.GetTextMeshRenderer()->SetBasicShader(m_resources.GetPixelShader("UnlitBasic"));
+	m_renderer.GetTextMeshRenderer()->SetTextMeshShader(m_resources.GetPixelShader("TextMesh"));
 
 	// タイマーの初期化
 	m_timer.Initialize();
@@ -184,7 +186,7 @@ void Game::Render()
 	m_deviceResources.Clear();
 
 	// 描画
-	m_renderer.Render();
+	m_renderer.Render(m_deviceResources.GetD3DContextRef(), m_renderingResources.GetCommonStatesRef());
 
 	// 画面の表示
 	// デバッグビルドなら同期なし
