@@ -21,9 +21,9 @@
 				"Canvas": "Canvas"
 			},
 			"TextMesh": {
-				"Str": "Aaあア漢☆",
+				"Str": "あ",
 				"FontName": "GenEiMGothic2-Medium",
-				"FontSize": 256.0,
+				"FontSize": 512.0,
 				"FontColor": {
 					"R": 1.0,
 					"G": 1.0,
