@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMeshRenderer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/16
+ * Last Updated: 2026/12/17
  *
  * テキストメッシュ描画
  */
@@ -89,11 +89,23 @@ void Renderings::TextMeshRenderer::Draw
 		transformRef->GetAnchor()
 	);
 
+	// 描画する文字列
+	const std::wstring& str = textMeshRef->GetStr();
+
+	// 文字ごとの情報
+	std::vector<std::vector<TextMeshRendererHelper::CharacterDesc>> characterDescs{};
+	auto& mainDescs = characterDescs.emplace_back();
+	mainDescs.resize(str.size());
+
+	// グリフを取得
+	m_helper.GetGlyphs(str, font, Ref{ mainDescs });
+
 	// フォントサイズ
 	float fontSize = textMeshRef->GetFontSize() * canvasRatio;
-
-	// グリフ
-	std::vector<std::vector<Ref<const Font::Glyph>>> glyphs = m_helper.GetGlyphs(textMeshRef->GetStr(), font);
+	for (auto& desc : mainDescs)
+	{
+		desc.fontSize = fontSize;
+	}
 
 	// 角度
 	float angleRad = Math::Deg2Rad(transformRef->GetAngle());
@@ -102,17 +114,39 @@ void Renderings::TextMeshRenderer::Draw
 	// Y軸
 	Math::Vector2 vy = Math::Vector2{ -Math::Sin(angleRad), Math::Cos(angleRad) };
 
-	// 行ごとの開始位置
-	std::vector<Math::Vector2> basePositions = m_helper.CalcBasePositions
+	// 描画位置を計算
+	m_helper.CalcPositions
 	(
-		glyphs,
-		textMeshRef,
 		font,
 		fontSize,
+		textMeshRef->GetTextAlignment(),
+		textMeshRef->GetParagraphAlignment(),
+		textMeshRef->GetLineSpace(),
 		transformRect,
 		transformRef->GetPivot(),
 		vx,
-		vy
+		vy,
+		Ref{ mainDescs }
+	);
+
+	// フォントの色を計算
+	m_helper.CalcFontColors
+	(
+		textMeshRef->GetFontColor(),
+		textMeshRef->GetTaggedString(*this).GetColorDescList(),
+		Ref{ mainDescs }
+	);
+
+	// ルビの計算
+	m_helper.CalcRubys
+	(
+		textMeshRef,
+		font,
+		fontSize,
+		textMeshRef->GetFontColor(),
+		vx,
+		vy,
+		Ref{ characterDescs }
 	);
 
 	if (isDebug)
@@ -120,19 +154,18 @@ void Renderings::TextMeshRenderer::Draw
 		// テクスチャをそのまま描画
 		m_helper.Draw
 		(
-			glyphs,
-			basePositions,
+			characterDescs,
 			font,
-			fontSize,
-			Math::Color{ 1.0f, 1.0f, 1.0f, 1.0f },
 			angleRad,
 			vx,
 			vy,
-			spriteBatchRef
+			spriteBatchRef,
+			Math::Color{ 1.0f, 1.0f, 1.0f, 1.0f }
 		);
 	}
 	else
 	{
+
 		// ピクセルシェーダを設定
 		contextRef->PSSetShader(m_pTextMeshShader->GetD3DShaderRef().Get(), nullptr, 0);
 
@@ -147,15 +180,13 @@ void Renderings::TextMeshRenderer::Draw
 			// 描画
 			m_helper.Draw
 			(
-				glyphs,
-				basePositions,
+				characterDescs,
 				font,
-				fontSize,
-				textMeshRef->GetOutlineColor(),
 				angleRad,
 				vx,
 				vy,
-				spriteBatchRef
+				spriteBatchRef,
+				textMeshRef->GetOutlineColor()
 			);
 
 			// 定数バッファを元に戻す
@@ -166,11 +197,8 @@ void Renderings::TextMeshRenderer::Draw
 		// 描画
 		m_helper.Draw
 		(
-			glyphs,
-			basePositions,
+			characterDescs,
 			font,
-			fontSize,
-			textMeshRef->GetFontColor(),
 			angleRad,
 			vx,
 			vy,

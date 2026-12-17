@@ -565,6 +565,9 @@
     <ClCompile Include="Scripts\Scenes\SDFSampleScene\SDFSampleScene.cpp">
       <Filter>Scripts\Scenes\SDFSampleScene</Filter>
     </ClCompile>
+    <ClCompile Include="Scripts\Commons\Renderings\TextMesh\TaggedString.cpp">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Pch.h" />
@@ -1101,6 +1104,9 @@
     </ClInclude>
     <ClInclude Include="Scripts\Scenes\SDFSampleScene\SDFSampleScene.h">
       <Filter>Scripts\Scenes\SDFSampleScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\Commons\Renderings\TextMesh\TaggedString.h">
+      <Filter>Scripts\Commons\Renderings\TextMesh</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

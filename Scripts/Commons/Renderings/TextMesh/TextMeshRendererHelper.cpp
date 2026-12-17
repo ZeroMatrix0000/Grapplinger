@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMeshRendererHelper.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/16
+ * Last Updated: 2026/12/17
  *
  * テキストメッシュ描画のヘルパー関数群
  */
@@ -10,6 +10,7 @@
 #include "TextMeshRendererHelper.h"
 
 #include "TextMesh.h"
+#include "TextMeshRenderer.h"
 
 // コンストラクタ
 Renderings::TextMeshRendererHelper::TextMeshRendererHelper(Ref<TextMeshRenderer> renderer)
@@ -109,21 +110,19 @@ Math::Rect Renderings::TextMeshRendererHelper::AdjustRect
 }
 
 // グリフを取得
-std::vector<std::vector<Ref<const Renderings::Font::Glyph>>> Renderings::TextMeshRendererHelper::GetGlyphs
+void Renderings::TextMeshRendererHelper::GetGlyphs
 (
 	const std::wstring& text,
-	Ref<const Font> font
+	Ref<const Font> font,
+	Ref<std::vector<CharacterDesc>> characterDescsRef
 )
 {
-	std::vector<std::vector<Ref<const Renderings::Font::Glyph>>> glyphs{};
-	glyphs.emplace_back();
-
 	for (size_t i = 0; i < text.size(); i++)
 	{
 		// 改行
 		if (text.at(i) == L'\n')
 		{
-			glyphs.emplace_back();
+			characterDescsRef->at(i).isLineBreak = true;
 			continue;
 		}
 
@@ -155,27 +154,23 @@ std::vector<std::vector<Ref<const Renderings::Font::Glyph>>> Renderings::TextMes
 			continue;
 		}
 
-		const auto* pGlyph = font->GetPGlyph(codePoint);
-		if (pGlyph)
-		{
-			glyphs.back().push_back(Ref{ *pGlyph });
-		}
+		characterDescsRef->at(i).pGlyph = font->GetPGlyph(codePoint);
 	}
-
-	return glyphs;
 }
 
-// 行ごとの開始位置を計算
-std::vector<Math::Vector2> Renderings::TextMeshRendererHelper::CalcBasePositions
+// 描画位置を計算
+void Renderings::TextMeshRendererHelper::CalcPositions
 (
-	const std::vector<std::vector<Ref<const Font::Glyph>>>& glyphs,
-	Ref<const TextMesh> textMesh,
 	Ref<const Font> font,
 	float fontSize,
+	TextMesh::TextAlignment textAlignment,
+	TextMesh::ParagraphAlignment paragraphAlignment,
+	float lineSpace,
 	const Math::Rect& rect,
 	Utility::AlignmentPoint pivot,
 	const Math::Vector2& vx,
-	const Math::Vector2& vy
+	const Math::Vector2& vy,
+	Ref<std::vector<CharacterDesc>> characterDescsRef
 )
 {
 	// 原点
@@ -222,40 +217,49 @@ std::vector<Math::Vector2> Renderings::TextMeshRendererHelper::CalcBasePositions
 
 	std::vector<Math::Vector2> basePositions{};
 	
-	// 行数
-	size_t lineCount = glyphs.size();
+	// 改行回数
+	size_t lineBreakCount = std::ranges::count_if(characterDescsRef.GetValue(), [](const CharacterDesc& desc) { return desc.isLineBreak; });
 
 	// 現在位置
 	Math::Vector2 current{};
-	switch (textMesh->GetParagraphAlignment())
+	// 初期位置のy座標をずらす
+	switch (paragraphAlignment)
 	{
 	case TextMesh::ParagraphAlignment::Top:
 		current.y = -rect.size.y / 2.0f;
 		current.y += static_cast<float>(font->GetAscent()) / font->GetUnitsPerEm() * fontSize;
 		break;
 	case TextMesh::ParagraphAlignment::Middle:
-		current.y += ((font->GetAscent() - font->GetDescent()) / 2.0f / font->GetUnitsPerEm() - (lineCount - 1.0f) / 2.0f * textMesh->GetLineSpace()) * fontSize;
+		current.y += ((font->GetAscent() - font->GetDescent()) / 2.0f / font->GetUnitsPerEm() - lineBreakCount / 2.0f * lineSpace) * fontSize;
 		break;
 	case TextMesh::ParagraphAlignment::Bottom:
 		current.y = rect.size.y / 2.0f;
-		current.y += (-static_cast<float>(font->GetDescent()) / font->GetUnitsPerEm() - (lineCount - 1.0f) * textMesh->GetLineSpace()) * fontSize;
+		current.y += (-static_cast<float>(font->GetDescent()) / font->GetUnitsPerEm() - lineBreakCount * lineSpace) * fontSize;
 		break;
 	default:
 		break;
 	}
 
-	for (const auto& line : glyphs)
+	// 文字数
+	size_t count = characterDescsRef->size();
+	for (size_t index = 0; index < count; index++)
 	{
 		// 移動量の合計
 		int advanceSum = 0;
-		for (const auto& glyph : line)
+		// 改行したらストップ
+		for (size_t i = index; i < count && !characterDescsRef->at(i).isLineBreak; i++)
 		{
-			advanceSum += glyph->advance;
+			const auto* pGlyph = characterDescsRef->at(i).pGlyph;
+			if (pGlyph)
+			{
+				advanceSum += pGlyph->advance;
+			}
 		}
 		// 文字列の幅
 		float width = advanceSum * fontSize / font->GetUnitsPerEm();
 
-		switch (textMesh->GetTextAlignment())
+		// 初期位置のx座標をずらす
+		switch (textAlignment)
 		{
 		case TextMesh::TextAlignment::Left:
 			current.x = -rect.size.x / 2.0f;
@@ -270,45 +274,168 @@ std::vector<Math::Vector2> Renderings::TextMeshRendererHelper::CalcBasePositions
 			break;
 		}
 
-		basePositions.emplace_back(origin + current.x * vx + current.y * vy);
-		current.y += textMesh->GetLineSpace() * fontSize;
+		// 改行したらストップ
+		while (index < count && !characterDescsRef->at(index).isLineBreak)
+		{
+			auto& characerDesc = characterDescsRef->at(index);
+			characerDesc.position = origin + current.x * vx + current.y * vy;
+
+			const auto* pGlyph = characterDescsRef->at(index).pGlyph;
+			// 右にずらす
+			if (pGlyph)
+			{
+				current.x += pGlyph->advance * fontSize / font->GetUnitsPerEm();
+			}
+			index++;
+		}
+
+		// 改行
+		if (index < count)
+		{
+			characterDescsRef->at(index).position = origin + current.x * vx + current.y * vy;
+		}
+		current.y += lineSpace * fontSize;
+	}
+}
+
+// フォントの色を計算
+void Renderings::TextMeshRendererHelper::CalcFontColors
+(
+	const Math::Color& fontColor,
+	const std::vector<TaggedString::ColorDesc>& colorDescList,
+	Ref<std::vector<CharacterDesc>> characterDescsRef
+)
+{
+	for (auto& characterDesc : characterDescsRef.GetValue())
+	{
+		characterDesc.fontColor = fontColor;
 	}
 
-	return basePositions;
+	for (const auto& desc : colorDescList)
+	{
+		for (size_t i = desc.beginIndex; i < desc.beginIndex + desc.length; i++)
+		{
+			characterDescsRef->at(i).fontColor = desc.color;
+		}
+	}
+}
+
+// ルビを計算
+void Renderings::TextMeshRendererHelper::CalcRubys
+(
+	Ref<const TextMesh> textMeshRef,
+	Ref<const Font> font,
+	float fontSize,
+	const Math::Color& fontColor,
+	const Math::Vector2& vx,
+	const Math::Vector2& vy,
+	Ref<std::vector<std::vector<CharacterDesc>>> characterDescsRef
+)
+{
+	for (const auto& rubyDesc : textMeshRef->GetTaggedString(m_renderer.GetValue()).GetRubyDescList())
+	{
+		const std::vector<CharacterDesc>& mainDescs = characterDescsRef->front();
+
+		// 描画位置
+		Math::Rect rect{};
+		if (rubyDesc.beginIndex + rubyDesc.length < mainDescs.size())
+		{
+			const auto& desc1 = mainDescs.at(rubyDesc.beginIndex);
+			const auto& desc2 = mainDescs.at(rubyDesc.beginIndex + rubyDesc.length);
+			rect.position = (desc1.position + desc2.position) / 2.0;
+		}
+		else
+		{
+			const auto& desc1 = mainDescs.at(rubyDesc.beginIndex);
+			const auto& desc2 = mainDescs.at(rubyDesc.beginIndex + rubyDesc.length - 1);
+			Math::Vector2 advance = desc2.pGlyph ? desc2.pGlyph->advance * fontSize / font->GetUnitsPerEm() * vx : Math::Vector2::Zero;
+			rect.position = (desc1.position + desc2.position + advance) / 2.0;
+		}
+
+		rect.position -= font->GetAscent() * fontSize / font->GetUnitsPerEm() * 0.8f * vy;
+
+		// 描画する文字列
+		const std::wstring& str = rubyDesc.text;
+
+		auto& characterDescs = characterDescsRef->emplace_back();
+		characterDescs.resize(str.size());
+		for (auto& desc : characterDescs)
+		{
+			desc.fontSize = fontSize * 0.45f;
+		}
+
+		rect.size.x = fontSize * str.size();
+		rect.size.y = fontSize;
+		rect.position.y -= fontSize / 2.0f;
+
+		// グリフを取得
+		GetGlyphs(str, font, Ref{ characterDescs });
+
+		// 描画位置を計算
+		CalcPositions
+		(
+			font,
+			fontSize * 0.45f,
+			TextMesh::TextAlignment::Center,
+			TextMesh::ParagraphAlignment::Bottom,
+			1.0,
+			rect,
+			Utility::AlignmentPoint::BottomCenter,
+			vx,
+			vy,
+			Ref{ characterDescs }
+		);
+
+		for (auto& desc : characterDescs)
+		{
+			desc.fontColor = fontColor;
+		}
+		// 色を設定
+		for (const auto& colorDesc : textMeshRef->GetTaggedString(m_renderer.GetValue()).GetColorDescList())
+		{
+			if (rubyDesc.beginIndex >= colorDesc.beginIndex && rubyDesc.beginIndex <= colorDesc.beginIndex + colorDesc.length)
+			{
+				for (auto& desc : characterDescs)
+				{
+					desc.fontColor = colorDesc.color;
+				}
+			}
+		}
+	}
 }
 
 // 描画
 void Renderings::TextMeshRendererHelper::Draw
 (
-	const std::vector<std::vector<Ref<const Font::Glyph>>>& glyphs,
-	const std::vector<Math::Vector2>& basePositions,
+	const std::vector<std::vector<CharacterDesc>>& characterDescs,
 	Ref<const Font> font,
-	float fontSize,
-	const Math::Color& color,
 	float angleRad,
 	const Math::Vector2& vx,
 	const Math::Vector2& vy,
-	Ref<DirectX::SpriteBatch> spriteBatchRef
+	Ref<DirectX::SpriteBatch> spriteBatchRef,
+	std::optional<Math::Color> fontColor
 )
 {
-	for (size_t i = 0; i < glyphs.size(); i++)
+	for (const auto& descs : characterDescs)
 	{
-		// 描画位置
-		Math::Vector2 position = basePositions[i];
-
-		for (Ref glyph : glyphs[i])
+		for (const auto& desc : descs)
 		{
+			// グリフがなければスキップ
+			if (!desc.pGlyph)
+			{
+				continue;
+			}
+
 			spriteBatchRef->Draw
 			(
 				font->GetShaderResourceViewRef().Get(),
-				position,
-				&glyph->bounds,
-				color,
+				desc.position,
+				&desc.pGlyph->bounds,
+				fontColor ? fontColor.value() : desc.fontColor,
 				angleRad,
-				glyph->origin,
-				fontSize / font->GetDefaultFontSize()
+				desc.pGlyph->origin,
+				desc.fontSize / font->GetDefaultFontSize()
 			);
-			position += static_cast<float>(glyph->advance) / font->GetUnitsPerEm() * fontSize * vx;
 		}
 	}
 }

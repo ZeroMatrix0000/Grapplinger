@@ -48,10 +48,13 @@ Renderings::TextMesh::~TextMesh()
 // 初期値を設定
 void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObjectFinder> iGameObjectFinder)
 {
+	std::wstring str = m_str.GetSourceStr();
+	bool isDecoration = m_str.IsDecoration();
 	std::string fontName{};
 
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
-	serializer.AddParameter(Ref{ m_str }, "Str");
+	serializer.AddParameter(Ref{ str }, "Str");
+	serializer.AddParameter(Ref{ isDecoration }, "IsDecoration");
 	serializer.AddParameter(Ref{ fontName }, "FontName");
 	serializer.AddParameter(Ref{ m_fontSize }, "FontSize");
 	serializer.AddParameter(Ref{ m_fontColor }, "FontColor");
@@ -63,6 +66,9 @@ void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json,
 	serializer.AddParameter(Ref{ m_orderInLayer }, "OrderInLayer");
 	serializer.AddParameter(m_canvasRef.Nest(), "Canvas");
 	serializer.Load(json);
+
+	m_str.SetIsDecoration(isDecoration);
+	m_str.SetStr(str);
 
 	if (!fontName.empty())
 	{

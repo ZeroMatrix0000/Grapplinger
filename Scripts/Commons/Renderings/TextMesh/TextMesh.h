@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "TaggedString.h"
 #include "Scripts/Commons/Components/Component.h"
 
 namespace Components
@@ -64,7 +65,9 @@ namespace Renderings
 		void Initalize(Ref<IGameObjectFinder> iGameObjectFinder) override;
 
 		// 文字列を取得
-		const std::wstring& GetStr() const { return m_str; }
+		const std::wstring& GetStr() const { return m_str.GetStr(); }
+		// タグ付き文字列を取得
+		const TaggedString& GetTaggedString(ITextMeshRenderer&) const { return m_str; }
 
 		// フォントを取得
 		Ref<const Font> GetFont() const { return m_font; }
@@ -101,7 +104,7 @@ namespace Renderings
 		/* メンバ変数 */
 
 		// 文字列
-		std::wstring m_str;
+		TaggedString m_str;
 
 		// フォント
 		Ref<const Font> m_font;

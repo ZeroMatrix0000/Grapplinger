@@ -179,14 +179,15 @@
 				"Canvas": "Canvas"
 			},
 			"TextMesh": {
-				"Str": "この文章は、\nテスト用の文章です。",
+				"Str": "この<ruby=ぶんしょう>文章</ruby>は、\n<color=#0000FF>テスト<ruby=よう>用</ruby></color>の<ruby=ぶんしょう>文章</ruby>です。",
+				"IsDecoration": true,
 				"FontName": "GenEiMGothic2-Medium",
 				"FontSize": 64.0,
 				"FontColor": {
 					"R": 0.0,
 					"G": 0.0,
 					"B": 0.0,
-					"A": 1.5
+					"A": 1.0
 				},
 				"TextAlignment": "Center",
 				"ParagraphAlignment": "Middle",
@@ -197,6 +198,7 @@
 					"B": 1.0,
 					"A": 1.0
 				},
+				"OrderInLayer": 10,
 				"Canvas": "Canvas"
 			}
 		}
