@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/16
+ * Last Updated: 2026/12/17
  *
  * テキストメッシュ
  */
@@ -25,6 +25,9 @@ Renderings::TextMesh::TextMesh(const ComponentDesc& desc, Ref<ITextMeshRenderer>
 	, m_fontColor{ DirectX::Colors::White }
 	, m_textAlignment{}
 	, m_paragraphAlignment{}
+	, m_lineSpace{ 1.5f }
+	, m_outlineRatio{ 0.0f }
+	, m_outlineColor{ DirectX::Colors::Black }
 	, m_orderInLayer{}
 	, m_transformRef{ GetOwner()->GetNullComponent<RectTransform>().Const() }
 	, m_canvasRef{ GetOwner()->GetNullComponent<Canvas>().Const() }
@@ -54,6 +57,9 @@ void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json,
 	serializer.AddParameter(Ref{ m_fontColor }, "FontColor");
 	serializer.AddParameter(Ref{ m_textAlignment }, "TextAlignment");
 	serializer.AddParameter(Ref{ m_paragraphAlignment }, "ParagraphAlignment");
+	serializer.AddParameter(Ref{ m_lineSpace }, "LineSpace");
+	serializer.AddParameter(Ref{ m_outlineRatio }, "OutlineRatio");
+	serializer.AddParameter(Ref{ m_outlineColor }, "OutlineColor");
 	serializer.AddParameter(Ref{ m_orderInLayer }, "OrderInLayer");
 	serializer.AddParameter(m_canvasRef.Nest(), "Canvas");
 	serializer.Load(json);

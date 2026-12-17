@@ -135,8 +135,33 @@ void Renderings::TextMeshRenderer::Draw
 	{
 		// ピクセルシェーダを設定
 		contextRef->PSSetShader(m_pTextMeshShader->GetD3DShaderRef().Get(), nullptr, 0);
-		// 定数バッファを設定
-		m_pTextMeshShader->SetConstantBuffer(0, contextRef);
+
+		// アウトラインがあるなら
+		if (textMeshRef->GetOutlineRatio() > 0.0f)
+		{
+			// 定数バッファを設定
+			m_pTextMeshShader->GetConstantBufferRef()->SetVariable("OutlineRatio", textMeshRef->GetOutlineRatio());
+			m_pTextMeshShader->SetConstantBuffer(0, contextRef);
+
+
+			// 描画
+			m_helper.Draw
+			(
+				glyphs,
+				basePositions,
+				font,
+				fontSize,
+				textMeshRef->GetOutlineColor(),
+				angleRad,
+				vx,
+				vy,
+				spriteBatchRef
+			);
+
+			// 定数バッファを元に戻す
+			m_pTextMeshShader->GetConstantBufferRef()->SetVariable("OutlineRatio", 0.0f);
+			m_pTextMeshShader->SetConstantBuffer(0, contextRef);
+		}
 
 		// 描画
 		m_helper.Draw

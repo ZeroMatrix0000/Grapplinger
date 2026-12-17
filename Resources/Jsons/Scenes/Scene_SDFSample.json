@@ -1,0 +1,46 @@
+[
+	{
+		"Name": "Canvas",
+		"Components": {
+			"Canvas": {
+				"FixedSize": "Vertical"
+			}
+		}
+	},
+	{
+		"Name": "Test",
+		"Components": {
+			"RectTransform": {
+				"Size": {
+					"X": 1600.0,
+					"Y": 800.0
+				}
+			},
+			"Image": {
+				"ImageSourceName": "Box",
+				"Canvas": "Canvas"
+			},
+			"TextMesh": {
+				"Str": "Aaあア漢☆",
+				"FontName": "Test",
+				"FontSize": 256.0,
+				"FontColor": {
+					"R": 1.0,
+					"G": 1.0,
+					"B": 1.0,
+					"A": 1.0
+				},
+				"TextAlignment": "Center",
+				"ParagraphAlignment": "Middle",
+				"OutlineRatio": 0.5,
+				"OutlineColor": {
+					"R": 0.0,
+					"G": 0.0,
+					"B": 0.0,
+					"A": 1.0
+				},
+				"Canvas": "Canvas"
+			}
+		}
+	}
+]

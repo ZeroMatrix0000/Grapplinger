@@ -11,3 +11,4 @@
 #include "SampleScene/SampleScene.h"
 #include "TitleScene/TitleScene.h"
 #include "GamePlayScene/GamePlayScene.h"
+#include "SDFSampleScene/SDFSampleScene.h"

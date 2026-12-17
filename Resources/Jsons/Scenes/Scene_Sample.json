@@ -182,8 +182,21 @@
 				"Str": "この文章は、\nテスト用の文章です。",
 				"FontName": "GenEiMGothic2-Medium",
 				"FontSize": 64.0,
+				"FontColor": {
+					"R": 0.0,
+					"G": 0.0,
+					"B": 0.0,
+					"A": 1.5
+				},
 				"TextAlignment": "Center",
 				"ParagraphAlignment": "Middle",
+				"OutlineRatio": 0.5,
+				"OutlineColor": {
+					"R": 1.0,
+					"G": 1.0,
+					"B": 1.0,
+					"A": 1.0
+				},
 				"Canvas": "Canvas"
 			}
 		}

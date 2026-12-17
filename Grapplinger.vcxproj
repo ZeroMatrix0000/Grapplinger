@@ -275,6 +275,7 @@
     <ClCompile Include="Scripts\Scenes\GamePlayScene\States\GamePlaySceneStateField.cpp" />
     <ClCompile Include="Scripts\Scenes\GamePlayScene\States\GamePlaySceneStatePause.cpp" />
     <ClCompile Include="Scripts\Scenes\SampleScene\SampleScene.cpp" />
+    <ClCompile Include="Scripts\Scenes\SDFSampleScene\SDFSampleScene.cpp" />
     <ClCompile Include="Scripts\Scenes\TitleScene\TitleScene.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\SelectMenu\SelectMenu.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeManager.cpp" />
@@ -333,6 +334,7 @@
     <None Include="Resources\Jsons\Prefabs\Prefab_Z2Talk.json" />
     <None Include="Resources\Jsons\Scenes\Scene_GamePlay.json" />
     <None Include="Resources\Jsons\Scenes\Scene_Sample.json" />
+    <None Include="Resources\Jsons\Scenes\Scene_SDFSample.json" />
     <None Include="Resources\Jsons\Scenes\Scene_Title.json">
       <FileType>Document</FileType>
     </None>
@@ -451,6 +453,7 @@
     <ClInclude Include="Scripts\Scenes\GamePlayScene\States\GamePlaySceneStateField.h" />
     <ClInclude Include="Scripts\Scenes\GamePlayScene\States\GamePlaySceneStatePause.h" />
     <ClInclude Include="Scripts\Scenes\GamePlayScene\States\GamePlaySceneStates.h" />
+    <ClInclude Include="Scripts\Scenes\SDFSampleScene\SDFSampleScene.h" />
     <ClInclude Include="Scripts\Scenes\TitleScene\TitleScene.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\SelectMenu\SelectMenu.h" />
     <None Include="Shaders\Header.hlsli" />

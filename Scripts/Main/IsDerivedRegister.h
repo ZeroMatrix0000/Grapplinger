@@ -22,6 +22,7 @@ typedef Scenes::Scene<GameContext> Scene;
 class SampleScene;
 class TitleScene;
 class GamePlayScene;
+class SDFSampleScene;
 class Action;
 class ActionOpenMessageWindow;
 class ActionCloseMessageWindow;
@@ -87,6 +88,7 @@ struct IsDerivedTrait<T, U> : std::true_type {};
 IS_DERIVED_REGISTER(SampleScene, Component)
 IS_DERIVED_REGISTER(TitleScene, Component)
 IS_DERIVED_REGISTER(GamePlayScene, Component)
+IS_DERIVED_REGISTER(SDFSampleScene, Component)
 IS_DERIVED_REGISTER(Action, Component)
 IS_DERIVED_REGISTER(ActionOpenMessageWindow, Component)
 IS_DERIVED_REGISTER(ActionCloseMessageWindow, Component)
@@ -123,6 +125,7 @@ IS_DERIVED_REGISTER(SideMenu, Component)
 IS_DERIVED_REGISTER(SampleScene, Scene)
 IS_DERIVED_REGISTER(TitleScene, Scene)
 IS_DERIVED_REGISTER(GamePlayScene, Scene)
+IS_DERIVED_REGISTER(SDFSampleScene, Scene)
 
 IS_DERIVED_REGISTER(PlayerStateOnGround, PlayerState)
 IS_DERIVED_REGISTER(PlayerStateOnAir, PlayerState)

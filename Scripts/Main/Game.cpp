@@ -254,6 +254,10 @@ void Game::InitializeSceneManager()
 		{
 			return std::unique_ptr<GamePlayScene>{ static_cast<GamePlayScene*>(iComponentManager->Create<GamePlayScene>(nullGameObject).release()) };
 		});
+	m_sceneManager.AddScene<SDFSampleScene>([iComponentManager, nullGameObject]
+		{
+			return std::unique_ptr<SDFSampleScene>{ static_cast<SDFSampleScene*>(iComponentManager->Create<SDFSampleScene>(nullGameObject).release()) };
+		});
 	// シーン管理の初期化
 	m_sceneManager.Initialize(m_windowController.GetOutputSize(), Ref<IGameObjectInstantiator>{ m_gameObjectManager });
 }

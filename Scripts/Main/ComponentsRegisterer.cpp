@@ -151,6 +151,11 @@ void ComponentsRegisterer::RegisterComponents
 		{
 			return std::make_unique<GamePlayScene>(desc, context);
 		});
+	// SDFサンプルシーン
+	componentManager->RegisterCreate<SDFSampleScene>([context](const ComponentDesc& desc)
+		{
+			return std::make_unique<SDFSampleScene>(desc, context);
+		});
 	// アクション管理
 	componentManager->RegisterCreate<ActionManager>([iResources](const ComponentDesc& desc)
 		{
@@ -194,6 +199,7 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(SampleScene, "SampleScene");
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(TitleScene, "TitleScene");
 	REGISTER_GAMEOBJECT_MANAGER_ONLY(GamePlayScene, "GamePlayScene");
+	REGISTER_GAMEOBJECT_MANAGER_ONLY(SDFSampleScene, "SDFSampleScene");
 	// アクション
 	REGISTER(Action, "Action");
 	REGISTER(ActionOpenMessageWindow, "ActionOpenMessageWindow");

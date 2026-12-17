@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/16
+ * Last Updated: 2026/12/17
  *
  * テキストメッシュ
  */
@@ -78,6 +78,14 @@ namespace Renderings
 		// 段落配置を取得
 		ParagraphAlignment GetParagraphAlignment() const { return m_paragraphAlignment; }
 
+		// 行間を取得
+		float GetLineSpace() const { return m_lineSpace; }
+
+		// アウトラインの割合を取得
+		float GetOutlineRatio() const { return m_outlineRatio; }
+		// アウトライン色を取得
+		Math::Color GetOutlineColor() const { return m_outlineColor; }
+
 		// レイヤー順を取得
 		int GetOrderInLayer() const { return m_orderInLayer; }
 
@@ -106,6 +114,14 @@ namespace Renderings
 		TextAlignment m_textAlignment;
 		// 段落配置
 		ParagraphAlignment m_paragraphAlignment;
+
+		// 行間
+		float m_lineSpace;
+
+		// アウトラインの割合
+		float m_outlineRatio;
+		// アウトライン色
+		Math::Color m_outlineColor;
 
 		// レイヤー順
 		int m_orderInLayer;

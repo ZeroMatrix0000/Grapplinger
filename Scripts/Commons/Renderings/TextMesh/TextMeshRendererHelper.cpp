@@ -234,11 +234,11 @@ std::vector<Math::Vector2> Renderings::TextMeshRendererHelper::CalcBasePositions
 		current.y += static_cast<float>(font->GetAscent()) / font->GetUnitsPerEm() * fontSize;
 		break;
 	case TextMesh::ParagraphAlignment::Middle:
-		current.y += ((font->GetAscent() - font->GetDescent()) / 2.0f / font->GetUnitsPerEm() - (lineCount - 1.0f) / 2.0f) * fontSize;
+		current.y += ((font->GetAscent() - font->GetDescent()) / 2.0f / font->GetUnitsPerEm() - (lineCount - 1.0f) / 2.0f * textMesh->GetLineSpace()) * fontSize;
 		break;
 	case TextMesh::ParagraphAlignment::Bottom:
 		current.y = rect.size.y / 2.0f;
-		current.y += (-static_cast<float>(font->GetDescent()) / font->GetUnitsPerEm() - (lineCount - 1.0f)) * fontSize;
+		current.y += (-static_cast<float>(font->GetDescent()) / font->GetUnitsPerEm() - (lineCount - 1.0f) * textMesh->GetLineSpace()) * fontSize;
 		break;
 	default:
 		break;
@@ -271,7 +271,7 @@ std::vector<Math::Vector2> Renderings::TextMeshRendererHelper::CalcBasePositions
 		}
 
 		basePositions.emplace_back(origin + current.x * vx + current.y * vy);
-		current.y += fontSize;
+		current.y += textMesh->GetLineSpace() * fontSize;
 	}
 
 	return basePositions;

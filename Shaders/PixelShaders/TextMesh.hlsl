@@ -1,6 +1,11 @@
 Texture2D Texture : register(t0);
 SamplerState Sampler : register(s0);
 
+cbuffer ConstBuffer : register(b0)
+{
+	float OutlineRatio;
+}
+
 struct PSInput
 {
 	float4 Color : COLOR0;
@@ -24,7 +29,9 @@ float4 main(PSInput input) : SV_Target
 	
 	float width = fwidth(d);
 	
-	float alpha = smoothstep(0.5f - width, 0.5f + width, d);
+	float base = 0.5f - saturate(OutlineRatio) / 2.0f;
 	
-	return float4(1.0f, 1.0f, 1.0f, alpha);
+	float alpha = smoothstep(base - width, base + width, d);
+	
+	return float4(input.Color.rgb, input.Color.a * alpha);
 }

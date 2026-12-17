@@ -1,12 +1,6 @@
 Texture2D Texture : register(t0);
 SamplerState Sampler : register(s0);
 
-cbuffer ConstBuffer : register(b0)
-{
-	float2 TextureSize;
-	float Time;
-}
-
 struct PSInput
 {
 	float4 Color : COLOR0;
