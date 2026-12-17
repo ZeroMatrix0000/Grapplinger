@@ -17,7 +17,7 @@ namespace Components
 namespace Renderings
 {
 	class ICameraScreen;
-	class Text;
+	class TextMesh;
 }
 
 // Z: はなす
@@ -57,6 +57,6 @@ private:
 	// トランスフォームの参照
 	Ref<RectTransform> m_rectTransformRef;
 	// テキストの参照
-	Ref<Renderings::Text> m_textRef;
+	Ref<Renderings::TextMesh> m_textRef;
 
 };

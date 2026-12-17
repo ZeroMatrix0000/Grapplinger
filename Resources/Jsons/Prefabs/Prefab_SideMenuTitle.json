@@ -7,17 +7,17 @@
 		"Pivot": "MiddleLeft",
 		"Anchor": "MiddleLeft"
 	},
-	"Text": {
-		"FontName": "GenEi POPle Pw",
+	"TextMesh": {
+		"FontName": "GenEiPOPlePw-Bk",
 		"FontSize": 72.0,
-		"OutlineWidth": 4.0,
+		"OutlineRatio": 0.5,
 		"OutlineColor": {
 			"R": 0.3,
 			"G": 0.0,
 			"B": 0.1,
 			"A": 1.0
 		},
-		"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
+		"TextAlignment": "Center",
 		"OrderInLayer": 1010
 	}
 }

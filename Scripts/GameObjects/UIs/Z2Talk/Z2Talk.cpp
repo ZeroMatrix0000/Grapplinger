@@ -14,7 +14,7 @@
 #include "Scripts/Commons/Components/RectTransform.h"
 #include "Scripts/Commons/Renderings/ICameraScreen.h"
 #include "Scripts/Commons/Renderings/Canvas.h"
-#include "Scripts/Commons/Renderings/Text/Text.h"
+#include "Scripts/Commons/Renderings/TextMesh/TextMesh.h"
 #include "Scripts/Commons/Systems/JsonSerializer.h"
 #include "Scripts/Commons/Systems/IsDerivedRegister.h"
 
@@ -24,7 +24,7 @@ Z2Talk::Z2Talk(const ComponentDesc& desc)
 	, m_alpha{}
 	, m_alphaVelocity{}
 	, m_rectTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
-	, m_textRef{ GetOwner()->GetNullComponent<Renderings::Text>() }
+	, m_textRef{ GetOwner()->GetNullComponent<Renderings::TextMesh>() }
 {
 }
 
@@ -41,7 +41,7 @@ void Z2Talk::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 {
 	m_alpha.Initialize(0.0f, 0.0f, 1.0f);
 	m_rectTransformRef = GetOwner()->GetComponent<RectTransform>();
-	m_textRef = GetOwner()->GetComponent<Renderings::Text>();
+	m_textRef = GetOwner()->GetComponent<Renderings::TextMesh>();
 }
 
 // 更新処理
@@ -53,6 +53,10 @@ void Z2Talk::Update(float elapsedTime, bool isFocused)
 	Math::Color color = m_textRef->GetFontColor();
 	color.w = m_alpha;
 	m_textRef->SetFontColor(color);
+
+	color = m_textRef->GetOutlineColor();
+	color.w = m_alpha;
+	m_textRef->SetOutlineColor(color);
 }
 
 // 座標を設定

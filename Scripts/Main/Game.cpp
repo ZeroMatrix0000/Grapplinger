@@ -1,7 +1,7 @@
 /*
  * FileName:     Game.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/16
+ * Last Updated: 2026/12/17
  *
  * ゲーム
  */
@@ -134,8 +134,8 @@ void Game::Initialize(const HWND& hWindow)
 	);
 
 	// 最初のシーンを設定
-	m_sceneManager.SetFirstScene<SampleScene>();
-	//m_sceneManager.SetFirstScene<TitleScene>();
+	//m_sceneManager.SetFirstScene<SampleScene>();
+	m_sceneManager.SetFirstScene<TitleScene>();
 }
 
 // 更新処理

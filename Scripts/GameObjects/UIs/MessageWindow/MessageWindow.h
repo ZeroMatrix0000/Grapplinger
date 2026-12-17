@@ -1,7 +1,7 @@
 /*
  * FileName:     MessageWindow.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/17
  *
  * メッセージウィンドウ
  */
@@ -16,7 +16,7 @@ namespace Components
 }
 namespace Renderings
 {
-	class Text;
+	class TextMesh;
 	class Image;
 	class Canvas;
 }
@@ -100,11 +100,11 @@ private:
 	// テキストのトランスフォームの参照
 	Ref<RectTransform> m_textTransformRef;
 	// テキストの参照
-	Ref<Renderings::Text> m_textRef;
+	Ref<Renderings::TextMesh> m_textRef;
 
 	// キャラクター名のトランスフォームの参照
 	Ref<RectTransform> m_characterTransformRef;
 	// キャラクター名の参照
-	Ref<Renderings::Text> m_characterRef;
+	Ref<Renderings::TextMesh> m_characterRef;
 
 };

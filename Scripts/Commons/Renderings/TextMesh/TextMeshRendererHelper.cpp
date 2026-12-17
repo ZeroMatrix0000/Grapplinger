@@ -313,7 +313,7 @@ void Renderings::TextMeshRendererHelper::CalcFontColors
 
 	for (const auto& desc : colorDescList)
 	{
-		for (size_t i = desc.beginIndex; i < desc.beginIndex + desc.length; i++)
+		for (size_t i = desc.beginIndex; i < desc.beginIndex + desc.length && i < characterDescsRef->size(); i++)
 		{
 			characterDescsRef->at(i).fontColor = desc.color;
 		}

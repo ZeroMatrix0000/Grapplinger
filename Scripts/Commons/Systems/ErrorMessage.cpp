@@ -1,7 +1,7 @@
 /*
  * FileName:     ErrorMessage.h
  * Author:       Takao Hayata
- * Last Updated: 2026/10/27
+ * Last Updated: 2026/12/17
  *
  * エラーメッセージ
  */
@@ -10,7 +10,7 @@
 #include "ErrorMessage.h"
 
 #include "../GameObjects/GameObject.h"
-#include "../Renderings/Text/Text.h"
+#include "../Renderings/TextMesh/TextMesh.h"
 #include "../Renderings/Canvas.h"
 #include "../GameObjects/IGameObjectInstantiator.h"
 #include "../Systems/IsDerivedRegister.h"
@@ -65,7 +65,7 @@ void Systems::ErrorMessage::Update(float elapsedTime)
 void Systems::ErrorMessage::CreateObjects(Ref<IGameObjectInstantiator> iGameObjectInstantiator)
 {
 	// テキストの設定
-	m_pText = iGameObjectInstantiator->Instantiate("Prefab_ErrorMessage", true)->GetComponent<Renderings::Text>().Get();
+	m_pText = iGameObjectInstantiator->Instantiate("Prefab_ErrorMessage", true)->GetComponent<Renderings::TextMesh>().Get();
 	// キャンバスの設定
 	Ref canvas = iGameObjectInstantiator->Instantiate("Prefab_Canvas", true)->GetComponent<Renderings::Canvas>();
 	canvas->Initialize(Renderings::Canvas::FixedSize::None, Math::Vector2{ 1600.0f, 900.0f });

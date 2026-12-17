@@ -1,7 +1,7 @@
 /*
  * FileName:     SelectMenu.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/17
  *
  * 選択メニュー
  */
@@ -14,7 +14,7 @@
 namespace Renderings
 {
 	class Image;
-	class Text;
+	class TextMesh;
 	class Canvas;
 }
 namespace Components
@@ -70,7 +70,7 @@ private:
 	Cycled m_cursorSwayTimer;
 
 	// 選択肢のテキストの参照
-	std::vector<Ref<Renderings::Text>> m_textRefs;
+	std::vector<Ref<Renderings::TextMesh>> m_textRefs;
 	// 選択肢の処理
 	std::vector<std::function<void()>> m_Processes;
 	// 選択肢の表示サイズ

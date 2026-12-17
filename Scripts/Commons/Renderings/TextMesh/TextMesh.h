@@ -64,6 +64,8 @@ namespace Renderings
 		// 初期化処理
 		void Initalize(Ref<IGameObjectFinder> iGameObjectFinder) override;
 
+		// 文字列を設定
+		void SetStr(const std::wstring& str) { m_str.SetStr(str); }
 		// 文字列を取得
 		const std::wstring& GetStr() const { return m_str.GetStr(); }
 		// タグ付き文字列を取得
@@ -71,8 +73,12 @@ namespace Renderings
 
 		// フォントを取得
 		Ref<const Font> GetFont() const { return m_font; }
+		// フォントサイズを設定
+		void SetFontSize(float fontSize) { m_fontSize = fontSize; }
 		// フォントサイズを取得
 		float GetFontSize() const { return m_fontSize; }
+		// フォント色を設定
+		void SetFontColor(const Math::Color& color) { m_fontColor = color; }
 		// 色を取得
 		Math::Color GetFontColor() const { return m_fontColor; }
 
@@ -86,6 +92,8 @@ namespace Renderings
 
 		// アウトラインの割合を取得
 		float GetOutlineRatio() const { return m_outlineRatio; }
+		// アウトライン色を設定
+		void SetOutlineColor(const Math::Color& color) { m_outlineColor = color; }
 		// アウトライン色を取得
 		Math::Color GetOutlineColor() const { return m_outlineColor; }
 
@@ -94,6 +102,8 @@ namespace Renderings
 
 		// トランスフォームの参照を取得
 		Ref<const RectTransform> GetTransformRef() const { return m_transformRef; }
+		// キャンバスの参照を設定
+		void SetCanvasRef(Ref<const Canvas> canvasRef) { m_canvasRef = canvasRef; }
 		// キャンバスの参照を取得
 		Ref<const Canvas> GetCanvasRef() const { return m_canvasRef; }
 

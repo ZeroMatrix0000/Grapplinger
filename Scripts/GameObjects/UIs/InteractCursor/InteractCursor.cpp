@@ -1,7 +1,7 @@
 /*
  * FileName:     InteractCursor.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/10/28
+ * Last Updated: 2026/12/17
  *
  * 話しかける・調べる際のカーソル
  */
@@ -12,7 +12,7 @@
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/GameObjects/IGameObjectFinder.h"
 #include "Scripts/Commons/Components/RectTransform.h"
-#include "Scripts/Commons/Renderings/Text/Text.h"
+#include "Scripts/Commons/Renderings/TextMesh/TextMesh.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
 #include "Scripts/Commons/Systems/JsonSerializer.h"
 #include "Scripts/Commons/Systems/IsDerivedRegister.h"
@@ -23,7 +23,7 @@ InteractCursor::InteractCursor(const ComponentDesc& desc)
 	, m_alphaVelocity{}
 	, m_alpha{}
 	, m_textTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
-	, m_textRef{ GetOwner()->GetNullComponent<Renderings::Text>() }
+	, m_textRef{ GetOwner()->GetNullComponent<Renderings::TextMesh>() }
 	, m_imageTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
 	, m_imageRef{ GetOwner()->GetNullComponent<Renderings::Image>() }
 {
@@ -44,7 +44,7 @@ void InteractCursor::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 
 	Ref<GameObject> objRef = Instantiate("Prefab_InteractCursorText");
 	m_textTransformRef = objRef->GetComponent<RectTransform>();
-	m_textRef = objRef->GetComponent<Renderings::Text>();
+	m_textRef = objRef->GetComponent<Renderings::TextMesh>();
 	objRef = Instantiate("Prefab_InteractCursorImage");
 	m_imageTransformRef = objRef->GetComponent<RectTransform>();
 	m_imageRef = objRef->GetComponent<Renderings::Image>();
@@ -56,13 +56,17 @@ void InteractCursor::Update(float elapsedTime, bool isFocused)
 	// 不透明度を設定
 	m_alpha += m_alphaVelocity * elapsedTime * (isFocused ? 1.0f : -1.0f);
 
-	Math::Color textColor = m_textRef->GetFontColor();
-	textColor.w = m_alpha;
-	m_textRef->SetFontColor(textColor);
+	Math::Color color = m_textRef->GetFontColor();
+	color.w = m_alpha;
+	m_textRef->SetFontColor(color);
+	
+	color = m_textRef->GetOutlineColor();
+	color.w = m_alpha;
+	m_textRef->SetOutlineColor(color);
 
-	Math::Color imageColor = m_imageRef->GetColor();
-	imageColor.w = m_alpha;
-	m_imageRef->SetColor(imageColor);
+	color = m_imageRef->GetColor();
+	color.w = m_alpha;
+	m_imageRef->SetColor(color);
 }
 
 // 名前を設定

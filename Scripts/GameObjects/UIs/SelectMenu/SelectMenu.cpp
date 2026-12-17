@@ -1,7 +1,7 @@
 /*
  * FileName:     SelectMenu.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/20
+ * Last Updated: 2026/12/17
  *
  * 選択メニュー
  */
@@ -13,7 +13,7 @@
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/GameObjects/IGameObjectFinder.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
-#include "Scripts/Commons/Renderings/Text/Text.h"
+#include "Scripts/Commons/Renderings/TextMesh/TextMesh.h"
 #include "Scripts/Commons/Systems/JsonSerializer.h"
 #include "Scripts/Commons/Systems/IsDerivedRegister.h"
 
@@ -104,7 +104,7 @@ void SelectMenu::Update(float elapsedTime)
 void SelectMenu::AddOption(const std::wstring& str, const std::function<void()>& Process)
 {
 	Ref<GameObject> refObj = Instantiate("Prefab_SelectMenuText");
-	Ref text = refObj->AddComponent<Renderings::Text>();
+	Ref text = refObj->AddComponent<Renderings::TextMesh>();
 	text->SetStr(str);
 	text->SetCanvasRef(m_cursorImageRef->GetCanvasRef());
 	text->SetFontSize(m_params.fontSizeBegin);
@@ -126,8 +126,11 @@ void SelectMenu::SelectUp()
 		return;
 	}
 	m_fontSizes.at(m_selectNumber).SetMovement(m_params.fontSizeBegin, m_params.cursorMoveTime, m_params.cursorEasingType, m_params.cursorEasingInOut);
+
 	m_selectNumber = (m_selectNumber + m_Processes.size() - 1) % static_cast<int>(m_Processes.size());
+
 	m_fontSizes.at(m_selectNumber).SetMovement(m_params.fontSizeEnd, m_params.cursorMoveTime, m_params.cursorEasingType, m_params.cursorEasingInOut);
+
 	m_cursorDelayY.SetMovement(static_cast<float>(m_selectNumber), m_params.cursorMoveTime, m_params.cursorEasingType, m_params.cursorEasingInOut);
 }
 

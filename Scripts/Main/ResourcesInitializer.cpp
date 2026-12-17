@@ -38,9 +38,9 @@ void ResourcesInitializer::InitializeResources
 		"Prefab_ErrorMessage",
 		R"(
 {
-	"Text": {
+	"TextMesh": {
 		"Str": "",
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"FontSize": 24.0,
 		"FontColor": {
 			"R": 1.0,
@@ -48,7 +48,7 @@ void ResourcesInitializer::InitializeResources
 			"B": 0.0,
 			"A": 1.0
 		},
-		"OutlineWidth": 2.0,
+		"OutlineRatio": 0.5,
 		"OrderInLayer": 65535
 	},
 	"RectTransform": {

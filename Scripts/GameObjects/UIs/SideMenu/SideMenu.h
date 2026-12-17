@@ -1,7 +1,7 @@
 /*
  * FileName:     SideMenu.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/17
  *
  * サイドメニュー
  */
@@ -17,7 +17,7 @@ namespace Components
 namespace Renderings
 {
 	class Image;
-	class Text;
+	class TextMesh;
 	class Canvas;
 }
 
@@ -112,7 +112,7 @@ private:
 	// メニューバーの基準位置リスト
 	std::vector<Math::Vector2> m_menuBarBasePositionList;
 	// メニューテキストリスト
-	std::vector<Ref<Renderings::Text>> m_menuTextList;
+	std::vector<Ref<Renderings::TextMesh>> m_menuTextList;
 	// メニューフォントサイズリスト
 	std::vector<Easing::Value<float>> m_menuFontSizeList;
 	// 決定時の処理

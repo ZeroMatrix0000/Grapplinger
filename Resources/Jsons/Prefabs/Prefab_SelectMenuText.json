@@ -1,15 +1,15 @@
 {
-	"Text": {
+	"TextMesh": {
 		"IsDecoration": true,
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"FontColor": {
 			"R": 1.0,
 			"G": 0.95,
 			"B": 0.8,
 			"A": 1.0
 		},
-		"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
-		"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_CENTER"
+		"TextAlignment": "Center",
+		"ParagraphAlignment": "Middle"
 	},
 	"RectTransform": {
 		"Anchor": "MiddleCenter"

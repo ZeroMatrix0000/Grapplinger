@@ -7,9 +7,9 @@
 		"Pivot": "BottomCenter",
 		"Anchor": "TopLeft"
 	},
-	"Text": {
+	"TextMesh": {
 		"IsDecoration": true,
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"FontSize": 32.0,
 		"FontColor": {
 			"R": 1.0,
@@ -17,7 +17,7 @@
 			"B": 0.8,
 			"A": 0.0
 		},
-		"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
-		"OutlineWidth": 2.0
+		"TextAlignment": "Center",
+		"OutlineRatio": 0.5
 	}
 }

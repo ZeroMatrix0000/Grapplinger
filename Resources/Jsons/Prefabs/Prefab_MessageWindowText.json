@@ -9,11 +9,11 @@
 			"Y": 105.0
 		}
 	},
-	"Text": {
+	"TextMesh": {
 		"Str": "1行目\n2行目\n3行目",
 		"IsDecoration": true,
 		"FontSize": 32.0,
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"LineSpace": 1.7,
 		"OrderInLayer": 100
 	}

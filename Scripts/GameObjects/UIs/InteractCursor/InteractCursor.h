@@ -1,7 +1,7 @@
 /*
  * FileName:     InteractCursor.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/17
  *
  * 話しかける・調べる際のカーソル
  */
@@ -18,7 +18,7 @@ namespace Renderings
 {
 	class ICameraScreen;
 	class Canvas;
-	class Text;
+	class TextMesh;
 	class Image;
 }
 
@@ -69,7 +69,7 @@ private:
 	// テキストのトランスフォームの参照
 	Ref<RectTransform> m_textTransformRef;
 	// テキストの参照
-	Ref<Renderings::Text> m_textRef;
+	Ref<Renderings::TextMesh> m_textRef;
 
 	// 画像のトランスフォームの参照
 	Ref<RectTransform> m_imageTransformRef;

@@ -197,7 +197,7 @@
 		"Name": "Z2Talk",
 		"Prefab": "Prefab_Z2Talk",
 		"Components": {
-			"Text": {
+			"TextMesh": {
 				"Canvas": "Canvas"
 			}
 		}

@@ -1,7 +1,7 @@
 /*
  * FileName:     ErrorMessage.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/20
+ * Last Updated: 2026/12/17
  *
  * エラーメッセージ
  */
@@ -12,7 +12,7 @@
 
 namespace Renderings
 {
-	class Text;
+	class TextMesh;
 }
 namespace GameObjects
 {
@@ -73,7 +73,7 @@ namespace Systems
 		std::vector<MessageData> m_messages;
 
 		// 表示するテキストコンポーネント
-		Renderings::Text* m_pText;
+		Renderings::TextMesh* m_pText;
 
 		// 表示する秒数
 		float  m_displayTime;

@@ -1,7 +1,7 @@
 /*
  * FileName:     MessageWindow.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/17
  *
  * メッセージウィンドウ
  */
@@ -11,7 +11,7 @@
 
 #include "Scripts/Commons/Components/RectTransform.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
-#include "Scripts/Commons/Renderings/Text/Text.h"
+#include "Scripts/Commons/Renderings/TextMesh/TextMesh.h"
 #include "Scripts/Commons/Systems/JsonSerializer.h"
 #include "Scripts/Commons/Systems/IsDerivedRegister.h"
 
@@ -32,9 +32,9 @@ MessageWindow::MessageWindow(const ComponentDesc& desc)
 	, m_backgroundTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
 	, m_backgroundRef{ GetOwner()->GetNullComponent<Renderings::Image>() }
 	, m_textTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
-	, m_textRef{ GetOwner()->GetNullComponent<Renderings::Text>() }
+	, m_textRef{ GetOwner()->GetNullComponent<Renderings::TextMesh>() }
 	, m_characterTransformRef{ GetOwner()->GetNullComponent<RectTransform>() }
-	, m_characterRef{ GetOwner()->GetNullComponent<Renderings::Text>() }
+	, m_characterRef{ GetOwner()->GetNullComponent<Renderings::TextMesh>() }
 {
 }
 
@@ -57,10 +57,10 @@ void MessageWindow::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	m_backgroundRef = refObj->GetComponent<Renderings::Image>();
 	refObj = Instantiate("Prefab_MessageWindowText");
 	m_textTransformRef = refObj->GetComponent<RectTransform>();
-	m_textRef = refObj->GetComponent<Renderings::Text>();
+	m_textRef = refObj->GetComponent<Renderings::TextMesh>();
 	refObj = Instantiate("Prefab_MessageWindowCharacter");
 	m_characterTransformRef = refObj->GetComponent<RectTransform>();
-	m_characterRef = refObj->GetComponent<Renderings::Text>();
+	m_characterRef = refObj->GetComponent<Renderings::TextMesh>();
 
 	// キャンバスを設定
 	m_backgroundRef->SetCanvasRef(m_canvasRef);
@@ -173,7 +173,7 @@ void MessageWindow::Update(float elapsedTime)
 		{
 			rubyStr = rubyStr.substr(0, rubyIndex);
 		}
-		Renderings::DecorationString::DeleteTag(Ref{ rubyStr });
+		Renderings::TaggedString::DeleteTag(Ref{ rubyStr });
 
 		std::wstring str = m_text.substr(0, Math::RoundInt(m_textCount));
 		str.append(L"<color=#00000000>");

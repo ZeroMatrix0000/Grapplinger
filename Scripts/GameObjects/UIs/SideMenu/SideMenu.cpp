@@ -1,7 +1,7 @@
 /*
  * FileName:     SideMenu.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/17
  *
  * ポーズ画面
  */
@@ -12,7 +12,7 @@
 #include "Scripts/Commons/Components/RectTransform.h"
 #include "Scripts/Commons/GameObjects/GameObject.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
-#include "Scripts/Commons/Renderings/Text/Text.h"
+#include "Scripts/Commons/Renderings/TextMesh/TextMesh.h"
 #include "Scripts/Commons/Renderings/Shader/PixelShader.h"
 #include "Scripts/Commons/Renderings/Canvas.h"
 #include "Scripts/Commons/Systems/IsDerivedRegister.h"
@@ -82,7 +82,7 @@ void SideMenu::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 	obj = Instantiate("Prefab_SideMenuTitle");
 	m_title = obj->GetComponent<RectTransform>();
 	m_title->SetPosition(Math::Vector2{ -m_sideBeltWidth, 0.0f });
-	Ref titleText = obj->GetComponent<Renderings::Text>();
+	Ref titleText = obj->GetComponent<Renderings::TextMesh>();
 	titleText->SetStr(m_titleStr);
 	titleText->SetCanvasRef(m_canvasRef.Const());
 }
@@ -152,7 +152,7 @@ void SideMenu::AddMenu(const std::wstring& str, const std::function<void()>& onD
 	Ref obj = Instantiate("Prefab_SideMenuMenu");
 	Ref menu = m_menuList.emplace_back(obj->GetComponent<RectTransform>());
 	menu->SetPosition(m_menuBasePosition + Math::Vector2::UnitY * m_menuInterval * static_cast<float>(size));
-	Ref text = m_menuTextList.emplace_back(obj->GetComponent<Renderings::Text>());
+	Ref text = m_menuTextList.emplace_back(obj->GetComponent<Renderings::TextMesh>());
 	text->SetStr(str);
 	text->SetCanvasRef(m_canvasRef.Const());
 	auto& fontSize = m_menuFontSizeList.emplace_back();

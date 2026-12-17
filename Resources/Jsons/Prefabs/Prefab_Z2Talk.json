@@ -7,19 +7,19 @@
 		"Pivot": "TopCenter",
 		"Anchor": "TopLeft"
 	},
-	"Text": {
+	"TextMesh": {
 		"Str": "Z: はなす",
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"FontSize": 32.0,
 		"FontColor": {
 			"R": 1.0,
 			"G": 0.95,
 			"B": 0.8,
-			"A": 0.0
+			"A": 1.0
 		},
-		"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
-		"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_FAR",
-		"OutlineWidth": 2.0
+		"TextAlignment": "Center",
+		"ParagraphAlignment": "Bottom",
+		"OutlineRatio": 0.5
 	},
 	"Z2Talk": {
 		"AlphaVelocity": 8.0

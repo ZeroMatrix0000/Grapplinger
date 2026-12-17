@@ -165,7 +165,6 @@ void Renderings::TextMeshRenderer::Draw
 	}
 	else
 	{
-
 		// ピクセルシェーダを設定
 		contextRef->PSSetShader(m_pTextMeshShader->GetD3DShaderRef().Get(), nullptr, 0);
 
@@ -188,11 +187,11 @@ void Renderings::TextMeshRenderer::Draw
 				spriteBatchRef,
 				textMeshRef->GetOutlineColor()
 			);
-
-			// 定数バッファを元に戻す
-			m_pTextMeshShader->GetConstantBufferRef()->SetVariable("OutlineRatio", 0.0f);
-			m_pTextMeshShader->SetConstantBuffer(0, contextRef);
 		}
+
+		// 定数バッファを元に戻す
+		m_pTextMeshShader->GetConstantBufferRef()->SetVariable("OutlineRatio", 0.0f);
+		m_pTextMeshShader->SetConstantBuffer(0, contextRef);
 
 		// 描画
 		m_helper.Draw

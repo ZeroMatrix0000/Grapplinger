@@ -9,10 +9,10 @@
 			"Y": 200.0
 		}
 	},
-	"Text": {
+	"TextMesh": {
 		"Str": "キャラクター名",
 		"IsDecoration": true,
-		"FontName": "GenEi M Gothic v2",
+		"FontName": "GenEiMGothic2-Medium",
 		"OrderInLayer": 100
 	}
 }
