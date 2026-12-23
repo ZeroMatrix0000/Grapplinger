@@ -1,7 +1,7 @@
 /*
  * FileName:     TaggedString.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/17
+ * Last Updated: 2026/12/23
  *
  * タグ付き文字列
  */
@@ -12,8 +12,6 @@
 
 namespace Renderings
 {
-	class TextColorEffect;
-
 	// デコレーション付き文字列
 	class TaggedString
 	{

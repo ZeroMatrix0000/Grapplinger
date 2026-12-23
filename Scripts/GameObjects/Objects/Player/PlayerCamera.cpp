@@ -130,6 +130,8 @@ void PlayerCamera::MeshCorrect(const Mesh& mesh, const Math::Vector3& centerPosi
 		{
 			// メッシュの三角形を取得
 			Math::Triangle triangle = Math::Triangle{ vertices.at(face.at(0)), vertices.at(face.at(1)), vertices.at(face.at(2)) };
+			// 地面から少し離れさせるために法線方向に移動させる
+			triangle += triangle.GetNormal() * 0.05f;
 
 			float newDistance = Math::Geometry::AngledDistance(m_target, triangle, direction);
 

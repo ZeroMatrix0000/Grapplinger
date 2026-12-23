@@ -1,7 +1,7 @@
 /*
  * FileName:     MeshCollider.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/23
  *
  * メッシュの当たり判定
  */
@@ -71,6 +71,9 @@ namespace Colliders
 
 		// 色を取得
 		const Math::Color& GetColor() const { return m_color; }
+
+		// トランスフォームの参照を取得
+		Ref<const Transform> GetTransformRef() const { return m_transformRef; }
 
 		// 映るカメラ画面の参照リストを取得
 		const std::vector<Ref<const Renderings::ICameraScreen>>& GetICameraScreenRefs() const { return m_iCameraScreenRefs; }

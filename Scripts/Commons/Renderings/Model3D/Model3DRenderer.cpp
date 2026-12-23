@@ -153,7 +153,7 @@ void Renderings::Model3DRenderer::Render(bool isInstance)
 			for (Ref modelRef : renderObjectsRef.modelRefs)
 			{
 				// モデルの所有者のトランスフォーム
-				Ref transform{ modelRef->GetConstOwner()->GetConstComponent<Transform>() };
+				Ref transform = modelRef->GetTransformRef();
 				if (transform == modelRef->GetConstOwner()->GetNullComponent<Transform>().Const())
 				{
 					// エラーメッセージを追加

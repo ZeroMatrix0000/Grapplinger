@@ -1,7 +1,7 @@
 /*
  * FileName:     Model3D.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/20
+ * Last Updated: 2026/12/23
  *
  * 3Dモデル
  */
@@ -14,10 +14,12 @@
 #include "Scripts/Commons/GameObjects/IGameObjectFinder.h"
 #include "Scripts/Commons/Systems/IResources.h"
 #include "Scripts/Commons/Systems/JsonSerializer.h"
+#include "Scripts/Commons/Systems/IsDerivedRegister.h"
 
 Renderings::Model3D::Model3D(const ComponentDesc& desc, Ref<Systems::IResources> iResources)
 	: Component{ desc }
 	, m_color{ DirectX::Colors::White }
+	, m_transformRef{ GetOwner()->GetNullComponent<Transform>().Const() }
 	, m_modelSource{ iResources->GetNullModelSource() }
 	, m_iCameraScreenRefs{}
 	, m_iResources{ iResources }
@@ -52,6 +54,7 @@ void Renderings::Model3D::SetSerializeField(const nlohmann::ordered_json& json, 
 // 初期化処理
 void Renderings::Model3D::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 {
+	m_transformRef = GetOwner()->GetConstComponent<Transform>();
 }
 
 // モデルソースを設定

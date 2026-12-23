@@ -1,7 +1,7 @@
 /*
  * FileName:     TextOutLineRenderer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/09/25
+ * Last Updated: 2026/12/23
  *
  * テキストのアウトライン描画
  */
@@ -9,7 +9,6 @@
 #include "Pch.h"
 #include "TextOutlineRenderer.h"
 #include "Text.h"
-#include "../Components/RectTransform.h"
 
 std::unordered_map<Renderings::TextOutlineRenderer::GlyphKey, Microsoft::WRL::ComPtr<ID2D1PathGeometry>, Renderings::TextOutlineRenderer::GlyphKeyHash> Renderings::TextOutlineRenderer::s_glyphCache{};
 

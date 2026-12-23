@@ -1,7 +1,7 @@
 /*
  * FileName:     Model3D.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/11
+ * Last Updated: 2026/12/23
  *
  * 3Dモデル
  */
@@ -10,6 +10,10 @@
 
 #include "Scripts/Commons/Components/Component.h"
 
+namespace Components
+{
+	class Transform;
+}
 namespace Systems
 {
 	class IResources;
@@ -53,6 +57,9 @@ namespace Renderings
 		// 色を取得
 		const Math::Color& GetColor() const { return m_color; }
 
+		// トランスフォームの参照を取得
+		Ref<const Transform> GetTransformRef() const { return m_transformRef; }
+
 		// モデルソースを取得
 		Ref<const Model3DSource> GetModelSource() const { return m_modelSource; }
 
@@ -64,6 +71,9 @@ namespace Renderings
 
 		// 色
 		Math::Color m_color;
+
+		// トランスフォームの参照
+		Ref<const Transform> m_transformRef;
 
 		// モデルソースの参照
 		Ref<const Model3DSource> m_modelSource;

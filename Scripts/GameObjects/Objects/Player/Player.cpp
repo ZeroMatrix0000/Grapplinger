@@ -154,6 +154,7 @@ void Player::MeshCorrect(const Mesh& mesh)
 		{
 			// メッシュの三角形を取得
 			Math::Triangle triangle = Math::Triangle{ vertices.at(face.at(0)), vertices.at(face.at(1)) , vertices.at(face.at(2)) };
+			// 壁で押し出したあと床の判定を拾わないように少し余分に押し出すために法線方向に移動させる
 			triangle += triangle.GetNormal() * 0.01f;
 			// 外接する非回転直方体が触れていなければ何もしない
 			if (!Math::Geometry::IsCollide(nonRotatingBox, triangle.CreateNonRotatingBox()))
