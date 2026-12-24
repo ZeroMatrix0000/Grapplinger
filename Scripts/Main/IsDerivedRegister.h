@@ -1,7 +1,7 @@
 /*
  * FileName:     IsDerivedRegister.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/24
  *
  * 継承関係の登録
  */
@@ -41,6 +41,7 @@ class PlayerCamera;
 class NPC;
 class NPCManager;
 class Slime;
+class SlimeModel;
 class SlimeManager;
 class CheckPoint;
 class CheckPointManager;
@@ -76,6 +77,7 @@ class PoppingParticle;
 class SparklingParticle;
 class WindCutParticle;
 class SlimeDefeatParticle;
+class SlimeMoveParticle;
 class PlayerDefeatParticle;
 class GoalParticle;
 class GoalDefeatParticle;
@@ -107,6 +109,7 @@ IS_DERIVED_REGISTER(PlayerCamera, Component)
 IS_DERIVED_REGISTER(NPC, Component)
 IS_DERIVED_REGISTER(NPCManager, Component)
 IS_DERIVED_REGISTER(Slime, Component)
+IS_DERIVED_REGISTER(SlimeModel, Component)
 IS_DERIVED_REGISTER(SlimeManager, Component)
 IS_DERIVED_REGISTER(CheckPoint, Component)
 IS_DERIVED_REGISTER(CheckPointManager, Component)
@@ -141,6 +144,7 @@ IS_DERIVED_REGISTER(PoppingParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(SparklingParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(WindCutParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(SlimeDefeatParticle, Renderings::Particle)
+IS_DERIVED_REGISTER(SlimeMoveParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(PlayerDefeatParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(GoalParticle, Renderings::Particle)
 IS_DERIVED_REGISTER(GoalDefeatParticle, Renderings::Particle)

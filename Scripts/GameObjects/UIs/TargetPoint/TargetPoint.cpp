@@ -1,7 +1,7 @@
 /*
  * FileName:     TargetPoint.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/21
+ * Last Updated: 2026/12/24
  *
  * ターゲット照準
  */
@@ -33,6 +33,7 @@ TargetPoint::TargetPoint(const ComponentDesc& desc)
 	, m_playerRef{ GetOwner()->GetNullComponent<Colliders::BoxCollider>() }
 	, m_iCameraScreenRef{ GetOwner()->GetNullComponent<Renderings::ICameraScreen>() }
 	, m_targetObjectRefs{}
+	, m_nearTargetPtr{}
 	, m_groundsRef{}
 {
 }
@@ -82,6 +83,7 @@ void TargetPoint::Update(float elapsedTime)
 
 	// 距離の最小
 	float distanceMin = 0.0f;
+	m_nearTargetPtr = nullptr;
 
 	// 画面の中心に最も近いオブジェクトを探す
 	{
@@ -107,6 +109,7 @@ void TargetPoint::Update(float elapsedTime)
 					distanceMin = distance;
 					m_info.position = sphere.centerPosition;
 					m_info.type = Type::Object;
+					m_nearTargetPtr = targetObjectRef.Get();
 				}
 			}
 		}
@@ -128,6 +131,7 @@ void TargetPoint::Update(float elapsedTime)
 	}
 
 	distanceMin = m_targetDistance;
+	m_nearTargetPtr = nullptr;
 
 	// 地面なら探す
 	for (Ref groundRef : m_groundsRef)
@@ -238,9 +242,16 @@ const TargetPoint::Info& TargetPoint::GetTargetInfo()
 					distanceMin = distance;
 					m_info.position = playerPosition + direction * distance;
 					m_info.type = Type::Ground;
+					m_nearTargetPtr = nullptr;
 				}
 			}
 		}
+	}
+
+	// ターゲットオブジェクトを見ているならメッセージを送信
+	if (m_nearTargetPtr)
+	{
+		m_nearTargetPtr->GetOwner()->AcceptMessage("Targeted");
 	}
 
 	return m_info;

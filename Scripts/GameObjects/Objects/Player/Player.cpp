@@ -1,7 +1,7 @@
 /*
  * FileName:     Player.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/03
+ * Last Updated: 2026/12/24
  * 
  *
  * プレイヤー
@@ -26,9 +26,8 @@
 Player::Player(const ComponentDesc& desc)
 	: Component{ desc }
 	, m_internals{ GetOwner() }
+	, m_currentState{}
 {
-	// 現在の状態を初期化
-	SetState(std::make_unique<PlayerStateOnGround>());
 }
 
 // 初期値を設定
@@ -91,6 +90,9 @@ void Player::Initalize(Ref<IGameObjectFinder> iGameObjectFinder)
 
 	// 影を追加
 	iGameObjectFinder->Find("ShadowManager")->AcceptMessage("AddShadow", Shadow{ m_internals.transformRef, 0.75f });
+
+	// 現在の状態を初期化
+	SetState(std::make_unique<PlayerStateOnGround>());
 }
 
 // 更新処理

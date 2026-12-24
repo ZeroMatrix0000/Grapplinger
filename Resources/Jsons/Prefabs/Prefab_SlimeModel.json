@@ -1,0 +1,10 @@
+{
+	"Transform": {},
+	"Model3D": {
+		"ModelSourceName": "Slime"
+	},
+	"SlimeModel": {
+		"BreathingCycle": 1.5,
+		"BreathingIntensity": 0.05
+	}
+}

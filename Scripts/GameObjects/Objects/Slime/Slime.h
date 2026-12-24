@@ -28,6 +28,8 @@ public:
 
 	// コンストラクタ
 	Slime(const ComponentDesc& desc);
+	// デストラクタ
+	~Slime();
 
 	// 初期値を設定
 	void SetSerializeField(const nlohmann::ordered_json& json, Ref<IGameObjectFinder> iGameObjectFinder) override;
@@ -36,9 +38,18 @@ public:
 
 	// 更新処理
 	void Update(float elapsedTime);
+	// モデルの更新
+	void UpdateModel(float elapsedTime = 0.0);
 
 	// 当たり判定を取得
 	const Math::Box& GetBox() const;
+
+	// 状態が一致しているか
+	template<typename T> requires IsDerived<T, Systems::State<SlimeInternals>>
+	bool IsState() const { return dynamic_cast<T*>(m_currentState.get()); }
+
+	// メッセージを受け取る
+	void AcceptMessage(const std::string& message, const std::any& value) override;
 
 
 private:
@@ -57,8 +68,5 @@ private:
 
 	// 状態
 	std::unique_ptr<Systems::State<SlimeInternals>> m_currentState;
-
-	// カメラ画面のインタフェースの参照
-	Ref<const Renderings::ICameraScreen> m_iCameraScreenRef;
 
 };

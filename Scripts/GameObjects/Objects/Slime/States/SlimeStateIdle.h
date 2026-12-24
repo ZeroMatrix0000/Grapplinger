@@ -21,7 +21,7 @@ public:
 	/* メンバ関数 */
 
 	// コンストラクタ
-	SlimeStateIdle();
+	SlimeStateIdle(float time = Math::INFTY);
 
 	// 開始処理
 	void Enter(Ref<SlimeInternals> internalsRef) override;
@@ -29,5 +29,14 @@ public:
 	void Update(Ref<SlimeInternals> internalsRef, float elapsedTime) override;
 	// 終了処理
 	void Exit(Ref<SlimeInternals> internalsRef) override;
+
+
+private:
+
+
+	/* メンバ変数 */
+
+	// 待ち時間
+	Limited m_timer;
 
 };

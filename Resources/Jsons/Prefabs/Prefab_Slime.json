@@ -1,8 +1,5 @@
 {
 	"Transform": {},
-	"Model3D": {
-		"ModelSourceName": "Slime"
-	},
 	"BoxCollider": {
 		"Position": {
 			"X": 0.0,
@@ -35,5 +32,14 @@
 			"A": 1.0
 		}
 	},
-	"Slime": {}
+	"Slime": {
+		"IdleTimeMin": 3.0,
+		"IdleTimeMax": 4.0,
+		"MoveTimeMin": 2.5,
+		"MoveTimeMax": 3.0,
+		"MoveAreaRadius": 5.0,
+		"MoveVelocity": 1.0,
+		"MoveParticleInterval": 0.1
+	},
+	"ParticleManager": {}
 }

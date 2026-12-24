@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentsRegisterer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/15
+ * Last Updated: 2026/12/24
  *
  * コンポーネント登録者
  */
@@ -18,6 +18,7 @@
 #include "../GameObjects/Objects/NPC/NPC.h"
 #include "../GameObjects/Objects/NPC/NPCManager.h"
 #include "../GameObjects/Objects/Slime/Slime.h"
+#include "../GameObjects/Objects/Slime/SlimeModel.h"
 #include "../GameObjects/Objects/Slime/SlimeManager.h"
 #include "../GameObjects/Objects/CheckPoint/CheckPoint.h"
 #include "../GameObjects/Objects/CheckPoint/CheckPointManager.h"
@@ -223,6 +224,7 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER(NPCManager, "NPCManager");
 	// スライム
 	REGISTER(Slime, "Slime");
+	REGISTER(SlimeModel, "SlimeModel");
 	REGISTER(SlimeManager, "SlimeManager");
 	// チェックポイント
 	REGISTER(CheckPoint, "CheckPoint");

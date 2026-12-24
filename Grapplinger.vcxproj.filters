@@ -571,6 +571,15 @@
     <ClCompile Include="Scripts\Commons\Renderings\Text\TextRendererHelper.cpp">
       <Filter>Scripts\Commons\Renderings\Text%28Legacy%29</Filter>
     </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeModel.cpp">
+      <Filter>Scripts\GameObjects\Objects\Slime</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateMove.cpp">
+      <Filter>Scripts\GameObjects\Objects\Slime\States</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\Particles\SlimeMoveParticle.cpp">
+      <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Pch.h" />
@@ -1114,6 +1123,15 @@
     <ClInclude Include="Scripts\Commons\Renderings\Text\TextRendererHelper.h">
       <Filter>Scripts\Commons\Renderings\Text%28Legacy%29</Filter>
     </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Objects\Slime\SlimeModel.h">
+      <Filter>Scripts\GameObjects\Objects\Slime</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateMove.h">
+      <Filter>Scripts\GameObjects\Objects\Slime\States</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\Particles\SlimeMoveParticle.h">
+      <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -1248,6 +1266,9 @@
     </None>
     <None Include="Resources\Jsons\Scenes\Scene_SDFSample.json">
       <Filter>Jsons\Scenes</Filter>
+    </None>
+    <None Include="Resources\Jsons\Prefabs\Prefab_SlimeModel.json">
+      <Filter>Jsons\Prefabs</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

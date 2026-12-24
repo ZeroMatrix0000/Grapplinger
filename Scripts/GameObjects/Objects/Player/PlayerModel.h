@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerModel.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/24
  *
  * プレイヤーのモデル
  */
@@ -43,10 +43,10 @@ public:
 
 	// 移動
 	void Translate(float elapsedTime, Ref<const Player> playerRef);
-	// スケーリング
-	void Scaling(float elapsedTime, Ref<const Player> playerRef);
 	// 回転
 	void Rotate(float elapsedTime, Ref<const Player> playerRef);
+	// スケーリング
+	void Scaling(float elapsedTime, Ref<const Player> playerRef);
 
 	// 映るカメラ画面の参照を追加
 	void AddICameraScreenRef(Ref<const Renderings::ICameraScreen> iCameraScreenRef);

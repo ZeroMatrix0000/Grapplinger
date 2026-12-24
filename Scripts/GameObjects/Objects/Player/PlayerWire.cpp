@@ -1,7 +1,7 @@
 /*
  * FileName:     PlayerWire.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/10
+ * Last Updated: 2026/12/24
  *
  * プレイヤーの糸
  */
@@ -159,7 +159,6 @@ void PlayerWire::Translate(float elapsedTime)
 		// 糸が短くなったら
 		if (m_length <= MIN_LENGTH)
 		{
-			m_playerPosition = m_currentPosition - m_direction * MIN_LENGTH;
 			m_currentState = State::None;
 		}
 		break;

@@ -231,7 +231,9 @@
     <ClCompile Include="Scripts\GameObjects\Objects\Shadow\ShadowManager.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\Slime.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeInternals.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Slime\SlimeModel.cpp" />
     <ClCompile Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateIdle.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateMove.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\BrightParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\GoalDefeatParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\GoalParticle.cpp" />
@@ -240,6 +242,7 @@
     <ClCompile Include="Scripts\GameObjects\Particles\PlayerDefeatParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\PoppingParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\SlimeDefeatParticle.cpp" />
+    <ClCompile Include="Scripts\GameObjects\Particles\SlimeMoveParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\SparklingParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\WindCutParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\BlackBelt\BlackBelt.cpp" />
@@ -342,6 +345,7 @@
     <None Include="Resources\Jsons\Prefabs\Prefab_SelectMenuCursor.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_SelectMenuText.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_Slime.json" />
+    <None Include="Resources\Jsons\Prefabs\Prefab_SlimeModel.json" />
     <None Include="Resources\Jsons\Prefabs\Prefab_Z2Talk.json" />
     <None Include="Resources\Jsons\Scenes\Scene_GamePlay.json" />
     <None Include="Resources\Jsons\Scenes\Scene_Sample.json" />
@@ -412,7 +416,9 @@
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateExpandWire.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Player\States\PlayerStateStick.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\Slime.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Slime\SlimeModel.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateIdle.h" />
+    <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStateMove.h" />
     <ClInclude Include="Scripts\GameObjects\Objects\Slime\States\SlimeStates.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\BrightParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\GoalDefeatParticle.h" />
@@ -422,6 +428,7 @@
     <ClInclude Include="Scripts\GameObjects\Particles\PlayerDefeatParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\PoppingParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\SlimeDefeatParticle.h" />
+    <ClInclude Include="Scripts\GameObjects\Particles\SlimeMoveParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\SparklingParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\WindCutParticle.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\BlackBelt\BlackBelt.h" />

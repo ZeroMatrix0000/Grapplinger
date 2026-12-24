@@ -54,6 +54,7 @@ void SlimeManager::Update(float elapsedTime)
 	for (Ref slimeRef : m_slimeRefs)
 	{
 		slimeRef->Update(elapsedTime);
+		slimeRef->UpdateModel(elapsedTime);
 	}
 
 	// パーティクル管理の更新

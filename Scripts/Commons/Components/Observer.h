@@ -23,7 +23,7 @@ namespace Components
 		virtual ~Observer() = default;
 
 		// メッセージを受け取る
-		virtual void AcceptMessage(const std::string& message, const std::any& value) {}
+		virtual void AcceptMessage(const std::string& message, const std::any& value = {}) {}
 
 	};
 }

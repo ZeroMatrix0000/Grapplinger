@@ -1,7 +1,7 @@
 /*
  * FileName:     TargetPoint.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/18
+ * Last Updated: 2026/12/24
  *
  * ターゲット照準
  */
@@ -116,6 +116,8 @@ private:
 
 	// ターゲットの参照リスト
 	std::vector<Ref<Colliders::SphereCollider>> m_targetObjectRefs;
+	// 画面の中心に最も近いターゲットのポインタ
+	Colliders::SphereCollider* m_nearTargetPtr;
 
 	// 地面の参照リスト
 	std::vector<Ref<Colliders::MeshCollider>> m_groundsRef;
