@@ -1,7 +1,7 @@
 /*
  * FileName:     Image.h
  * Author:       Takao Hayata
- * Last Updated: 2026/11/19
+ * Last Updated: 2026/12/26
  *
  * 画像
  */
@@ -45,9 +45,9 @@ void Renderings::Image::SetSerializeField(const nlohmann::ordered_json& json, Re
 	std::string pixelShaderName{};
 
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
-	serializer.AddParameter(Ref{ imageSourceName }, "ImageSourceName");
+	serializer.AddParameter(Ref{ imageSourceName }, "ImageSource");
 	serializer.AddParameter(Ref{ m_color }, "Color");
-	serializer.AddParameter(Ref{ pixelShaderName }, "PixelShaderName");
+	serializer.AddParameter(Ref{ pixelShaderName }, "PixelShader");
 	serializer.AddParameter(Ref{ m_orderInLayer }, "OrderInLayer");
 	serializer.AddParameter(m_canvasRef.Nest(), "Canvas");
 	serializer.Load(json);

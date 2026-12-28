@@ -8,7 +8,7 @@
 		"Anchor": "TopLeft"
 	},
 	"Image": {
-		"ImageSourceName": "FocusCursor",
+		"ImageSource": "FocusCursor",
 		"Color": {
 			"R": 1.0,
 			"G": 0.95,

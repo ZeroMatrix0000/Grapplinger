@@ -22,7 +22,7 @@
 			},
 			"TextMesh": {
 				"Str": "あ",
-				"FontName": "GenEiMGothic2-Medium",
+				"Font": "GenEiMGothic2-Medium",
 				"FontSize": 512.0,
 				"FontColor": {
 					"R": 1.0,

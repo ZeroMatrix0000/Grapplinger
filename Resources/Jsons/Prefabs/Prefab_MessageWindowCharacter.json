@@ -12,7 +12,7 @@
 	"TextMesh": {
 		"Str": "キャラクター名",
 		"IsDecoration": true,
-		"FontName": "GenEiMGothic2-Medium",
+		"Font": "GenEiMGothic2-Medium",
 		"OrderInLayer": 100
 	}
 }

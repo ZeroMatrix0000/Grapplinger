@@ -8,7 +8,7 @@
 		"Anchor": "MiddleLeft"
 	},
 	"TextMesh": {
-		"FontName": "GenEiPOPlePw-Bk",
+		"Font": "GenEiPOPlePw-Bk",
 		"OutlineRatio": 0.5,
 		"OutlineColor": {
 			"R": 0.3,

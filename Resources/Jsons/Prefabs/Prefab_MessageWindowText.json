@@ -13,7 +13,7 @@
 		"Str": "1行目\n2行目\n3行目",
 		"IsDecoration": true,
 		"FontSize": 32.0,
-		"FontName": "GenEiMGothic2-Medium",
+		"Font": "GenEiMGothic2-Medium",
 		"LineSpace": 1.7,
 		"OrderInLayer": 100
 	}

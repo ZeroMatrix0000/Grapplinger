@@ -1,7 +1,7 @@
 {
 	"TextMesh": {
 		"IsDecoration": true,
-		"FontName": "GenEiMGothic2-Medium",
+		"Font": "GenEiMGothic2-Medium",
 		"FontColor": {
 			"R": 1.0,
 			"G": 0.95,

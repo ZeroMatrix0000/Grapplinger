@@ -6,7 +6,7 @@
 		}
 	},
 	"Image": {
-		"ImageSourceName": "Box",
+		"ImageSource": "Box",
 		"Color": {
 			"R": 0.0,
 			"G": 0.0,

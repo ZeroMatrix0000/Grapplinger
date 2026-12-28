@@ -8,8 +8,8 @@
 		"Anchor": "MiddleLeft"
 	},
 	"Image": {
-		"ImageSourceName": "Box",
-		"PixelShaderName": "TitleLogo2",
+		"ImageSource": "Box",
+		"PixelShader": "TitleLogo2",
 		"Color": {
 			"R": 1.0,
 			"G": 0.5,

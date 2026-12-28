@@ -172,7 +172,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "TestStage",
+				"ModelSource": "TestStage",
 				"CameraScreens": [
 					"PlayerCamera"
 				]
@@ -231,7 +231,7 @@
 				}
 			},
 			"Image": {
-				"ImageSourceName": "Reticle",
+				"ImageSource": "Reticle",
 				"OrderInLayer": 99,
 				"Canvas": "Canvas"
 			}
@@ -252,7 +252,7 @@
 				"Anchor": "TopLeft"
 			},
 			"Image": {
-				"ImageSourceName": "Reticle",
+				"ImageSource": "Reticle",
 				"Color": {
 					"R": 1.0,
 					"G": 0.0,
@@ -474,7 +474,7 @@
 		"Components": {
 			"RectTransform": {},
 			"Image": {
-				"ImageSourceName": "Box",
+				"ImageSource": "Box",
 				"Color": {
 					"R": 0.3,
 					"G": 0.0,
@@ -491,8 +491,8 @@
 		"Components": {
 			"RectTransform": {},
 			"Image": {
-				"ImageSourceName": "Box",
-				"PixelShaderName": "BackGround",
+				"ImageSource": "Box",
+				"PixelShader": "BackGround",
 				"OrderInLayer": -1000,
 				"Canvas": "Canvas"
 			}
@@ -509,7 +509,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "Goal"
+				"ModelSource": "Goal"
 			},
 			"BoxCollider": {
 				"Size": {
@@ -625,6 +625,35 @@
 		"Name": "ShadowManager",
 		"Components": {
 			"ShadowManager": {}
+		}
+	},
+	{
+		"Name": "HowTo",
+		"Components": {
+			"RectTransform": {
+				"Pivot": "BottomCenter",
+				"Anchor": "BottomCenter"
+			},
+			"Image": {
+				"ImageSource": "Box",
+				"Color": {
+					"R": 0.0,
+					"G": 0.0,
+					"B": 0.0,
+					"A": 0.5
+				},
+				"OrderInLayer": 2000,
+				"Canvas": "Canvas"
+			},
+			"TextMesh": {
+				"Str": "New Text ",
+				"Font": "GenEiMGothic2-Medium",
+				"FontSize": 24.0,
+				"TextAlignment": "Right",
+				"ParagraphAlignment": "Middle",
+				"OrderInLayer": 2001,
+				"Canvas": "Canvas"
+			}
 		}
 	}
 ]

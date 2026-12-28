@@ -25,8 +25,8 @@
 		"Name": "Title",
 		"Components": {
 			"Image": {
-				"ImageSourceName": "TitleLogo",
-				"PixelShaderName": "TitleLogo2",
+				"ImageSource": "TitleLogo",
+				"PixelShader": "TitleLogo2",
 				"Canvas": "Canvas"
 			},
 			"RectTransform": {
@@ -74,7 +74,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "NewGrounds",
+				"ModelSource": "NewGrounds",
 				"CameraScreens": [
 					"TitleCamera"
 				]

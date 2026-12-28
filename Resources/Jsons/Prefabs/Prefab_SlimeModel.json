@@ -1,7 +1,7 @@
 {
 	"Transform": {},
 	"Model3D": {
-		"ModelSourceName": "Slime"
+		"ModelSource": "Slime"
 	},
 	"SlimeModel": {
 		"BreathingCycle": 1.5,

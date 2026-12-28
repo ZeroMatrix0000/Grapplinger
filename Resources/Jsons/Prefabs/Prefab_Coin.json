@@ -1,7 +1,7 @@
 {
 	"Transform": {},
 	"Model3D": {
-		"ModelSourceName": "Coin"
+		"ModelSource": "Coin"
 	},
 	"BoxCollider": {
 		"Size": {

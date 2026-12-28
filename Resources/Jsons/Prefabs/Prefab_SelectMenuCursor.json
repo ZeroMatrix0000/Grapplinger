@@ -1,6 +1,6 @@
 {
 	"Image": {
-		"ImageSourceName": "MenuRight",
+		"ImageSource": "MenuRight",
 		"Color": {
 			"R": 1.0,
 			"G": 0.95,

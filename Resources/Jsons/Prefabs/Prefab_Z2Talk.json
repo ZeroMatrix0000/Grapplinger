@@ -9,7 +9,7 @@
 	},
 	"TextMesh": {
 		"Str": "Z: はなす",
-		"FontName": "GenEiMGothic2-Medium",
+		"Font": "GenEiMGothic2-Medium",
 		"FontSize": 32.0,
 		"FontColor": {
 			"R": 1.0,

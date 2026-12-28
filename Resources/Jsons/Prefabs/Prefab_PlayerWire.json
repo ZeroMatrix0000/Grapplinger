@@ -7,7 +7,7 @@
 		}
 	},
 	"Model3D": {
-		"ModelSourceName": "Box"
+		"ModelSource": "Box"
 	},
 	"PlayerWire": {
 		"Thickness": 0.2,

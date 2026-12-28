@@ -40,7 +40,7 @@ void ResourcesInitializer::InitializeResources
 {
 	"TextMesh": {
 		"Str": "",
-		"FontName": "GenEiMGothic2-Medium",
+		"Font": "GenEiMGothic2-Medium",
 		"FontSize": 24.0,
 		"FontColor": {
 			"R": 1.0,
@@ -82,7 +82,7 @@ void ResourcesInitializer::InitializeResources
 		R"(
 {
 	"Image": {
-		"ImageSourceName": "Box",
+		"ImageSource": "Box",
 		"Color": {
 			"R": 0.0,
 			"G": 0.0,

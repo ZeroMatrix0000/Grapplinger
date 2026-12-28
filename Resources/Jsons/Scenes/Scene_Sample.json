@@ -39,7 +39,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "Player",
+				"ModelSource": "Player",
 				"CameraScreens": [
 					"DebugCamera"
 				]
@@ -83,7 +83,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "NewGrounds",
+				"ModelSource": "NewGrounds",
 				"CameraScreens": [
 					"DebugCamera"
 				]
@@ -112,7 +112,7 @@
 				}
 			},
 			"Model3D": {
-				"ModelSourceName": "Box",
+				"ModelSource": "Box",
 				"CameraScreens": [
 					"DebugCamera"
 				]
@@ -164,7 +164,7 @@
 			"Text": {
 				"IsDecoration": true,
 				//"Str": "この<ruby=ぶんしょう>文章</ruby>は、\n<color=#FFFF88>テスト<ruby=よう>用</ruby></color>の<ruby=ぶんしょう>文章</ruby>です。",
-				"FontName": "GenEi M Gothic v2",
+				"Font": "GenEi M Gothic v2",
 				"FontSize": 64.0,
 				"TextAlignment": "DWRITE_TEXT_ALIGNMENT_CENTER",
 				"ParagraphAlignment": "DWRITE_PARAGRAPH_ALIGNMENT_CENTER",
@@ -181,7 +181,7 @@
 			"TextMesh": {
 				"Str": "この<ruby=ぶんしょう>文章</ruby>は、\n<color=#0000FF>テスト<ruby=よう>用</ruby></color>の<ruby=ぶんしょう>文章</ruby>です。",
 				"IsDecoration": true,
-				"FontName": "GenEiMGothic2-Medium",
+				"Font": "GenEiMGothic2-Medium",
 				"FontSize": 64.0,
 				"FontColor": {
 					"R": 0.0,

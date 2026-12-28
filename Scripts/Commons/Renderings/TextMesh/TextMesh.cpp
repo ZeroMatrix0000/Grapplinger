@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/17
+ * Last Updated: 2026/12/26
  *
  * テキストメッシュ
  */
@@ -55,7 +55,7 @@ void Renderings::TextMesh::SetSerializeField(const nlohmann::ordered_json& json,
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
 	serializer.AddParameter(Ref{ str }, "Str");
 	serializer.AddParameter(Ref{ isDecoration }, "IsDecoration");
-	serializer.AddParameter(Ref{ fontName }, "FontName");
+	serializer.AddParameter(Ref{ fontName }, "Font");
 	serializer.AddParameter(Ref{ m_fontSize }, "FontSize");
 	serializer.AddParameter(Ref{ m_fontColor }, "FontColor");
 	serializer.AddParameter(Ref{ m_textAlignment }, "TextAlignment");

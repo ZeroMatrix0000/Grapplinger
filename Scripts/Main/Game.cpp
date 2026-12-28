@@ -1,7 +1,7 @@
 /*
  * FileName:     Game.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/17
+ * Last Updated: 2026/12/26
  *
  * ゲーム
  */
@@ -99,6 +99,7 @@ void Game::Initialize(const HWND& hWindow)
 	m_flagManager.AddFlag("CheckPointNumber", 0);
 	m_flagManager.AddFlag("IsDefeatSlimes", false);
 	m_flagManager.AddFlag("IsTalk2NPC4", false);
+	m_flagManager.AddFlag("GotCoins", std::array<bool, 3>{ false, false, false });
 
 	// コンポーネントの登録
 	ComponentsRegisterer::RegisterComponents

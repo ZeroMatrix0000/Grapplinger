@@ -1,7 +1,7 @@
 /*
  * FileName:     Model3D.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/23
+ * Last Updated: 2026/12/26
  *
  * 3Dモデル
  */
@@ -40,7 +40,7 @@ void Renderings::Model3D::SetSerializeField(const nlohmann::ordered_json& json, 
 	std::string modelSourceName{};
 
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
-	serializer.AddParameter(Ref{ modelSourceName }, "ModelSourceName");
+	serializer.AddParameter(Ref{ modelSourceName }, "ModelSource");
 	serializer.AddParameter(Ref{ m_color }, "Color");
 	serializer.AddParameter(Ref{ m_iCameraScreenRefs }, "CameraScreens");
 	serializer.Load(json);

@@ -10,7 +10,7 @@
 		}
 	},
 	"Image": {
-		"ImageSourceName": "MessageWindow",
+		"ImageSource": "MessageWindow",
 		"OrderInLayer": 100
 	}
 }

@@ -52,7 +52,7 @@ void Renderings::Text::SetSerializeField(const nlohmann::ordered_json& json, Ref
 	Systems::JsonSerializer serializer{ iGameObjectFinder };
 	serializer.AddParameter(Ref{ str }, "Str");
 	serializer.AddParameter(Ref{ isDecoration }, "IsDecoration");
-	serializer.AddParameter(Ref{ m_fontName }, "FontName");
+	serializer.AddParameter(Ref{ m_fontName }, "Font");
 	serializer.AddParameter(Ref{ m_fontSize }, "FontSize");
 	serializer.AddParameter(Ref{ m_fontColor }, "FontColor");
 	serializer.AddParameter(Ref{ m_textAlignment }, "TextAlignment");
