@@ -1,7 +1,7 @@
 /*
  * FileName:     IsDerivedRegister.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/24
+ * Last Updated: 2026/12/29
  *
  * 継承関係の登録
  */
@@ -56,6 +56,8 @@ class BlackBelt;
 class MessageWindow;
 class TargetPoint;
 class SideMenu;
+class HideAndDisplay;
+class SideUI;
 
 class PlayerState;
 class PlayerStateOnGround;
@@ -124,6 +126,8 @@ IS_DERIVED_REGISTER(BlackBelt, Component)
 IS_DERIVED_REGISTER(MessageWindow, Component)
 IS_DERIVED_REGISTER(TargetPoint, Component)
 IS_DERIVED_REGISTER(SideMenu, Component)
+IS_DERIVED_REGISTER(HideAndDisplay, Component)
+IS_DERIVED_REGISTER(SideUI, Component)
 
 IS_DERIVED_REGISTER(SampleScene, Scene)
 IS_DERIVED_REGISTER(TitleScene, Scene)

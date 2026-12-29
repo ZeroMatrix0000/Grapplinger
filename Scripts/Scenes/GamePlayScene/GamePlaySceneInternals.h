@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInternals.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/02
+ * Last Updated: 2026/12/29
  *
  * ゲームプレイシーンの内部データ
  */
@@ -40,6 +40,8 @@ class BlackBelt;
 class MessageWindow;
 class TargetPoint;
 class SideMenu;
+class SideUI;
+class HideAndDisplay;
 class ActionManager;
 
 // ゲームプレイシーンの内部データ
@@ -113,6 +115,14 @@ struct GamePlaySceneInternals
 
 	// クリア画面
 	Ref<SideMenu> clearScreenRef;
+
+	// [Esc]: ポーズ
+	Ref<SideUI> escToPauseRef;
+
+	// 操作方法
+	Ref<HideAndDisplay> howToRef;
+	// 操作方法ヘッダー
+	Ref<HideAndDisplay> howToHeaderRef;
 
 	// 背景
 	Ref<Renderings::Image> backGroundRef;

@@ -1,7 +1,7 @@
 /*
  * FileName:     ComponentsRegisterer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/24
+ * Last Updated: 2026/12/29
  *
  * コンポーネント登録者
  */
@@ -33,6 +33,8 @@
 #include "../GameObjects/UIs/MessageWindow/MessageWindow.h"
 #include "../GameObjects/UIs/TargetPoint/TargetPoint.h"
 #include "../GameObjects/UIs/SideMenu/SideMenu.h"
+#include "../GameObjects/UIs/HideAndDisplay/HideAndDisplay.h"
+#include "../GameObjects/UIs/SideUI/SideUI.h"
 #include "../Scenes/Scenes.h"
 #include "../Scenes/GamePlayScene/Actions/Actions.h"
 #include "../Scenes/GamePlayScene/Actions/ActionManager.h"
@@ -250,4 +252,8 @@ void ComponentsRegisterer::RegisterComponents
 	REGISTER(TargetPoint, "TargetPoint");
 	// ポーズ画面
 	REGISTER(SideMenu, "SideMenu");
+	// 操作方法
+	REGISTER(HideAndDisplay, "HideAndDisplay");
+	// 画面端UI
+	REGISTER(SideUI, "SideUI");
 }

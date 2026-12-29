@@ -628,31 +628,116 @@
 		}
 	},
 	{
+		"Name": "EscToPause",
+		"Components": {
+			"RectTransform": {
+				"Pivot": "BottomLeft",
+				"Anchor": "BottomLeft"
+			},
+			"TextMesh": {
+				"Str": "[Esc]: ポーズ",
+				"Font": "GenEiMGothic2-Medium",
+				"FontSize": 32.0,
+				"ParagraphAlignment": "Bottom",
+				"OutlineRatio": 0.5,
+				"OutlineColor": {
+					"R": 0.3,
+					"G": 0.0,
+					"B": 0.1,
+					"A": 1.0
+				},
+				"OrderInLayer": 999,
+				"Canvas": "Canvas"
+			},
+			"SideUI": {
+				"HideTime": 1.5
+			},
+			"HideAndDisplay": {
+				"MoveTime": 0.5,
+				"DisplayPosition": {
+					"X": 10.0,
+					"Y": -10.0
+				},
+				"HidePosition": {
+					"X": -100.0,
+					"Y": -10.0
+				}
+			}
+		}
+	},
+	{
 		"Name": "HowTo",
 		"Components": {
 			"RectTransform": {
-				"Pivot": "BottomCenter",
-				"Anchor": "BottomCenter"
-			},
-			"Image": {
-				"ImageSource": "Box",
-				"Color": {
-					"R": 0.0,
-					"G": 0.0,
-					"B": 0.0,
-					"A": 0.5
-				},
-				"OrderInLayer": 2000,
-				"Canvas": "Canvas"
+				"Pivot": "BottomRight",
+				"Anchor": "BottomRight"
 			},
 			"TextMesh": {
-				"Str": "New Text ",
+				"Str": "[WASD / <ruby=やじるし>矢印</ruby>]: <ruby=いどう>移動</ruby>\n[Space]: ジャンプ\n<ruby=いどうちゅう>移動中</ruby>に [Shift]: ダッシュ\n[マウス<ruby=いどう>移動</ruby>]: カメラを<ruby=うご>動</ruby>かす\n[<ruby=ひだり>左</ruby>クリック]: ワイヤーを<ruby=の>伸</ruby>ばす\nNPC と<ruby=かいわちゅう>会話中</ruby> [Z / X]: テキストを<ruby=おく>送</ruby>る\n[F3]: <ruby=ひょうじ>表示</ruby>モード<ruby=きりかえ>切替</ruby>\n[F4]: スクリーンモード<ruby=きりかえ>切替</ruby>",
+				"IsDecoration": true,
 				"Font": "GenEiMGothic2-Medium",
-				"FontSize": 24.0,
+				"FontSize": 32.0,
 				"TextAlignment": "Right",
-				"ParagraphAlignment": "Middle",
-				"OrderInLayer": 2001,
+				"ParagraphAlignment": "Bottom",
+				"LineSpace": 1.7,
+				"OutlineRatio": 0.5,
+				"OutlineColor": {
+					"R": 0.3,
+					"G": 0.0,
+					"B": 0.1,
+					"A": 1.0
+				},
+				"OrderInLayer": 1001,
 				"Canvas": "Canvas"
+			},
+			"HideAndDisplay": {
+				"MoveTime": 0.5,
+				"DisplayPosition": {
+					"X": -10.0,
+					"Y": -10.0
+				},
+				"HidePosition": {
+					"X": 200.0,
+					"Y": -10.0
+				}
+			}
+		}
+	},
+	{
+		"Name": "HowToHeader",
+		"Components": {
+			"RectTransform": {
+				"Pivot": "BottomRight",
+				"Anchor": "BottomRight"
+			},
+			"TextMesh": {
+				"Str": "<ruby=そうさほうほう>操作方法</ruby>",
+				"IsDecoration": true,
+				"Font": "GenEiPOPlePw-Bk",
+				"FontSize": 48.0,
+				"TextAlignment": "Right",
+				"ParagraphAlignment": "Bottom",
+				"LineSpace": 1.7,
+				"OutlineRatio": 0.5,
+				"OutlineColor": {
+					"R": 0.3,
+					"G": 0.0,
+					"B": 0.1,
+					"A": 1.0
+				},
+				"OrderInLayer": 1001,
+				"Canvas": "Canvas"
+			},
+			"HideAndDisplay": {
+				"MoveTime": 0.5,
+				"DisplayPosition": {
+					"X": -10.0,
+					"Y": -450.0
+				},
+				"HidePosition": {
+					"X": 200.0,
+					"Y": -450.0
+				}
 			}
 		}
 	}

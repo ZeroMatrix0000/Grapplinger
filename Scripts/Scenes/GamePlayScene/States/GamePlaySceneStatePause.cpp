@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStatePause.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/11/22
+ * Last Updated: 2026/12/29
  *
  * ゲームプレイシーンのポーズ状態
  */
@@ -13,6 +13,8 @@
 #include "../GamePlaySceneInternals.h"
 #include "Scripts/GameObjects/UIs/TargetPoint/TargetPoint.h"
 #include "Scripts/GameObjects/UIs/SideMenu/SideMenu.h"
+#include "Scripts/GameObjects/UIs/SideUI/SideUI.h"
+#include "Scripts/GameObjects/UIs/HideAndDisplay/HideAndDisplay.h"
 #include "Scripts/Main/GameContext.h"
 #include "Scripts/Main/IGameInput.h"
 #include "Scripts/Commons/Renderings/Image/Image.h"
@@ -72,6 +74,13 @@ void GamePlaySceneStatePause::Update(Ref<GamePlaySceneInternals> internalsRef, f
 	internalsRef->pauseScreenRef->UpdateConstantBuffer(elapsedTime);
 	// クリア画面の更新
 	internalsRef->clearScreenRef->Update(elapsedTime);
+
+	// [Esc]: ポーズの更新
+	internalsRef->escToPauseRef->Update(elapsedTime, true);
+
+	// 操作方法の更新
+	internalsRef->howToRef->Update(elapsedTime, true);
+	internalsRef->howToHeaderRef->Update(elapsedTime, true);
 
 	// ポーズ中でないなら終了
 	if (!internalsRef->pauseScreenRef->IsPausing())

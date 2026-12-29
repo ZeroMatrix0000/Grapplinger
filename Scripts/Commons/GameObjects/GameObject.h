@@ -1,7 +1,7 @@
 /*
  * FileName:     GameObject.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/24
+ * Last Updated: 2026/12/29
  *
  * ゲームオブジェクト
  */
@@ -62,6 +62,28 @@ namespace GameObjects
 				return m_iComponentManager->GetNullComponent<TComponent>(true).Const();
 			}
 			return it->second.ReinterpretCast<TComponent>().Const();
+		}
+		// コンポーネント取得を試みる
+		template<typename TComponent> requires IsDerived<TComponent, Component>
+		TComponent* TryGetComponent()
+		{
+			auto it = m_componentRefs.find(typeid(Ref<TComponent>));
+			if (it == m_componentRefs.end())
+			{
+				return nullptr;
+			}
+			return it->second.ReinterpretCast<TComponent>().Get();
+		}
+		// 変更コンポーネント取得を試みる
+		template<typename TComponent> requires IsDerived<TComponent, Component>
+		const TComponent* TryGetConstComponent() const
+		{
+			auto it = m_componentRefs.find(typeid(Ref<TComponent>));
+			if (it == m_componentRefs.end())
+			{
+				return nullptr;
+			}
+			return it->second.ReinterpretCast<TComponent>().Get();
 		}
 
 		// コンポーネントを追加

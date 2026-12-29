@@ -1,7 +1,7 @@
 /*
  * FileName:     TextMesh.h
  * Author:       Takao Hayata
- * Last Updated: 2026/12/17
+ * Last Updated: 2026/12/29
  *
  * テキストメッシュ
  */
@@ -79,6 +79,8 @@ namespace Renderings
 		float GetFontSize() const { return m_fontSize; }
 		// フォント色を設定
 		void SetFontColor(const Math::Color& color) { m_fontColor = color; }
+		// フォント色の不透明度を設定
+		void SetFontAlpha(float alpha) { m_fontColor.w = alpha; }
 		// 色を取得
 		Math::Color GetFontColor() const { return m_fontColor; }
 
@@ -94,6 +96,8 @@ namespace Renderings
 		float GetOutlineRatio() const { return m_outlineRatio; }
 		// アウトライン色を設定
 		void SetOutlineColor(const Math::Color& color) { m_outlineColor = color; }
+		// 不透明度を設定
+		void SetOutlineAlpha(float alpha) { m_outlineColor.w = alpha; }
 		// アウトライン色を取得
 		Math::Color GetOutlineColor() const { return m_outlineColor; }
 

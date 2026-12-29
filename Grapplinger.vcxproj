@@ -246,9 +246,11 @@
     <ClCompile Include="Scripts\GameObjects\Particles\SparklingParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\Particles\WindCutParticle.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\BlackBelt\BlackBelt.cpp" />
+    <ClCompile Include="Scripts\GameObjects\UIs\HideAndDisplay\HideAndDisplay.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\InteractCursor\InteractCursor.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\MessageWindow\MessageWindow.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\SideMenu\SideMenu.cpp" />
+    <ClCompile Include="Scripts\GameObjects\UIs\SideUI\SideUI.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\TargetPoint\TargetPoint.cpp" />
     <ClCompile Include="Scripts\GameObjects\UIs\Z2Talk\Z2Talk.cpp" />
     <ClCompile Include="Scripts\Main\ComponentsRegisterer.cpp" />
@@ -432,10 +434,12 @@
     <ClInclude Include="Scripts\GameObjects\Particles\SparklingParticle.h" />
     <ClInclude Include="Scripts\GameObjects\Particles\WindCutParticle.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\BlackBelt\BlackBelt.h" />
+    <ClInclude Include="Scripts\GameObjects\UIs\HideAndDisplay\HideAndDisplay.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\InteractCursor\InteractCursor.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\MessageWindow\MessageWindow.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\SideMenu\SideMenu.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\SelectMenu\SelectMenuParams.h" />
+    <ClInclude Include="Scripts\GameObjects\UIs\SideUI\SideUI.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\TargetPoint\TargetPoint.h" />
     <ClInclude Include="Scripts\GameObjects\UIs\Z2Talk\Z2Talk.h" />
     <ClInclude Include="Scripts\Main\ComponentsRegisterer.h" />

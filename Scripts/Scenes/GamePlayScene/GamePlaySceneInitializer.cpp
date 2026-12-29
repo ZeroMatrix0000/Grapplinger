@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInitializer.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/29
  *
  * ゲームプレイシーンの初期化関数
  */
@@ -158,6 +158,13 @@ void GamePlaySceneInitializer::operator()(Ref<GamePlaySceneInternals> internalsR
 			// チェックポイントをリセット
 			internalsRef->gameContextRef->GetIFlagManager()->GetFlagRef<int>("CheckPointNumber").GetValue() = 0;
 		});
+
+	// [Esc]: ポーズを取得
+	internalsRef->escToPauseRef = iGameObjectManager->Find("EscToPause")->GetComponent<SideUI>();
+
+	// 操作方法を取得
+	internalsRef->howToRef = iGameObjectManager->Find("HowTo")->GetComponent<HideAndDisplay>();
+	internalsRef->howToHeaderRef = iGameObjectManager->Find("HowToHeader")->GetComponent<HideAndDisplay>();
 
 	// 背景を取得
 	internalsRef->backGroundRef = iGameObjectManager->Find("BackGround")->GetComponent<Renderings::Image>();

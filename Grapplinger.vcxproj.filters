@@ -163,6 +163,12 @@
     <Filter Include="Scripts\Commons\Renderings\Text%28Legacy%29">
       <UniqueIdentifier>{6cdd33d6-3a4e-44fb-8158-6b5a6d7f3bde}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\GameObjects\UIs\SideUI">
+      <UniqueIdentifier>{4dfd2ca4-894f-4844-9d73-32e3520f9051}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\GameObjects\UIs\HideAndDisplay">
+      <UniqueIdentifier>{315bcd5d-b7eb-4b56-91bf-89a864260bb6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts\Main\WinMain.cpp">
@@ -579,6 +585,12 @@
     </ClCompile>
     <ClCompile Include="Scripts\GameObjects\Particles\SlimeMoveParticle.cpp">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\UIs\SideUI\SideUI.cpp">
+      <Filter>Scripts\GameObjects\UIs\SideUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Scripts\GameObjects\UIs\HideAndDisplay\HideAndDisplay.cpp">
+      <Filter>Scripts\GameObjects\UIs\HideAndDisplay</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1131,6 +1143,12 @@
     </ClInclude>
     <ClInclude Include="Scripts\GameObjects\Particles\SlimeMoveParticle.h">
       <Filter>Scripts\GameObjects\Particles</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\UIs\SideUI\SideUI.h">
+      <Filter>Scripts\GameObjects\UIs\SideUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Scripts\GameObjects\UIs\HideAndDisplay\HideAndDisplay.h">
+      <Filter>Scripts\GameObjects\UIs\HideAndDisplay</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

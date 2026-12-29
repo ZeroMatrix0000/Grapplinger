@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneStateClear.cpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/01
+ * Last Updated: 2026/12/29
  *
  * ゲームプレイシーンのクリア状態
  */
@@ -22,6 +22,8 @@
 #include "Scripts/GameObjects/UIs/MessageWindow/MessageWindow.h"
 #include "Scripts/GameObjects/UIs/TargetPoint/TargetPoint.h"
 #include "Scripts/GameObjects/UIs/SideMenu/SideMenu.h"
+#include "Scripts/GameObjects/UIs/SideUI/SideUI.h"
+#include "Scripts/GameObjects/UIs/HideAndDisplay/HideAndDisplay.h"
 #include "Scripts/Main/GameContext.h"
 #include "Scripts/Main/IGameInput.h"
 #include "Scripts/Commons/Colliders/MeshCollider.h"
@@ -120,6 +122,13 @@ void GamePlaySceneStateClear::Update(Ref<GamePlaySceneInternals> internalsRef, f
 	internalsRef->pauseScreenRef->UpdateConstantBuffer(elapsedTime);
 	// クリア画面の更新
 	internalsRef->clearScreenRef->Update(elapsedTime);
+
+	// [Esc]: ポーズの更新
+	internalsRef->escToPauseRef->Update(elapsedTime, true);
+
+	// 操作方法の更新
+	internalsRef->howToRef->Update(elapsedTime, false);
+	internalsRef->howToHeaderRef->Update(elapsedTime, false);
 
 	// 背景の更新
 	internalsRef->backGroundRef->GetPixelShader()->GetConstantBufferRef()->SetVariable

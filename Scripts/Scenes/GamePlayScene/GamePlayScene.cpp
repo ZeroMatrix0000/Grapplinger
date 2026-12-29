@@ -108,13 +108,15 @@ void GamePlayScene::AcceptMessage(const std::string& message, const std::any& va
 		// キャンバスのサイズを設定
 		m_internals.canvasRef->SetSize(outputSize);
 
+		const Math::Vector2& canvasSize = m_internals.canvasRef->GetSize();
+
 		// UIの設定
 		m_internals.nPCManagerRef->SetCursor(m_internals.iCameraScreenRef.Const());
 		m_internals.z2TalkRef->SetPosition(m_internals.playerRef->GetBox(), m_internals.iCameraScreenRef.Const());
-		m_internals.blackBeltRef->SetWidth(m_internals.canvasRef->GetSize().x);
+		m_internals.blackBeltRef->SetWidth(canvasSize.x);
 		m_internals.pauseScreenRef->SetCanvasSize(outputSize);
-		m_internals.backGroundRef->GetTransformRef()->SetSize(m_internals.canvasRef->GetSize());
-		m_internals.backGroundRef->GetPixelShader()->GetConstantBufferRef()->SetVariable("TextureSize", m_internals.canvasRef->GetSize());
+		m_internals.backGroundRef->GetTransformRef()->SetSize(canvasSize);
+		m_internals.backGroundRef->GetPixelShader()->GetConstantBufferRef()->SetVariable("TextureSize", canvasSize);
 	}
 }
 

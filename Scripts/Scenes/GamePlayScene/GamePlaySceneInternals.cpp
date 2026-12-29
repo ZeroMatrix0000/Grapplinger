@@ -1,7 +1,7 @@
 /*
  * FileName:     GamePlaySceneInternals.hpp
  * Author:       Takao Hayata
- * Last Updated: 2026/12/02
+ * Last Updated: 2026/12/29
  *
  * ゲームプレイシーンの内部データ
  */
@@ -38,6 +38,9 @@ GamePlaySceneInternals::GamePlaySceneInternals
 	, targetPointRef{ owner->GetNullComponent<TargetPoint>() }
 	, pauseScreenRef{ owner->GetNullComponent<SideMenu>() }
 	, clearScreenRef{ owner->GetNullComponent<SideMenu>() }
+	, escToPauseRef{ owner->GetNullComponent<SideUI>() }
+	, howToRef{ owner->GetNullComponent<HideAndDisplay>() }
+	, howToHeaderRef{ owner->GetNullComponent<HideAndDisplay>() }
 	, backGroundRef{ owner->GetNullComponent<Renderings::Image>() }
 	, iCameraScreenRef{ owner->GetNullComponent<Renderings::ICameraScreen>() }
 	, canvasRef{ owner->GetNullComponent<Renderings::Canvas>() }
